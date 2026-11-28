@@ -2,6 +2,7 @@ from matplotlib.ticker import MaxNLocator
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib import pyplot as plt
 import numpy as np
+from collections.abc import Callable
 from dataclasses import dataclass
 
 import torch
@@ -14,18 +15,16 @@ class DataModel:
     model: nn.Module
     train_loader: DataLoader
     val_loader: DataLoader
+    optimizer: optim.Optimizer
+    loss_fn: Callable[[torch.Tensor, torch.Tensor], torch.Tensor]
     test_loader: DataLoader | None = None
-    lr: float = 1e-4
-    decay: float = 0
     device: str | torch.device = "cuda" if torch.cuda.is_available() else "cpu"
 
     def __post_init__(self):
         self.device = torch.device(self.device)
         self.model.to(self.device)
-        self.optimizer = optim.SGD(
-            self.model.parameters(), lr=self.lr, weight_decay=self.decay
-        )
-        self.loss_fn = nn.CrossEntropyLoss().to(self.device)
+        if isinstance(self.loss_fn, nn.Module):
+            self.loss_fn.to(self.device)
         self.metrics = {"train": [], "val": [], "test": []}
 
     def train(self, epochs: int):
