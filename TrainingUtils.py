@@ -27,20 +27,25 @@ class DataModel:
             self.loss_fn.to(self.device)
         self.metrics = {"train": [], "val": [], "test": []}
 
-    def train(self, epochs: int):
+    def train(self, epochs: int, *, plotter: "MetricsPlotter | None" = None):
         if epochs < 1:
             raise ValueError("epochs must be at least 1")
 
+        displays = {}
         for _ in range(epochs):
             epoch = len(self.metrics["train"]) + 1
             train_metrics = self._run_split(self.train_loader, training=True)
             val_metrics = self._run_split(self.val_loader)
             self.metrics["train"].append({"epoch": epoch, **train_metrics})
             self.metrics["val"].append({"epoch": epoch, **val_metrics})
+            if plotter is not None:
+                plotter._update_display(displays)
 
         if self.test_loader is not None:
             test_metrics = self._run_split(self.test_loader)
             self.metrics["test"].append({"epoch": epoch, **test_metrics})
+            if plotter is not None:
+                plotter._update_display(displays)
 
         return self.metrics
 
@@ -136,6 +141,7 @@ class MetricsPlotter:
     Args:
         metrics_by_model: Dictionary mapping each model name to its
             train, val, and test histories, as returned by DataModel.get_metrics.
+        more_models: Additional dictionaries in the same format.
     """
 
     metric_names = (
@@ -143,15 +149,24 @@ class MetricsPlotter:
         "F1 macro", "dF1", "hR", "hP",
     )
 
-    def __init__(self, metrics_by_model: dict):
-        self.metrics_by_model = metrics_by_model
+    def __init__(self, metrics_by_model: dict, *more_models: dict):
+        self.metrics_by_model = dict(metrics_by_model)
+        for models in more_models:
+            duplicates = self.metrics_by_model.keys() & models.keys()
+            if duplicates:
+                raise ValueError(f"Duplicate model names: {', '.join(sorted(duplicates))}")
+            self.metrics_by_model.update(models)
 
-    def plot(self):
+    def plot(self, *model_names: str, show: bool = True):
+        selected = {
+            name: self.metrics_by_model[name]
+            for name in (model_names or self.metrics_by_model)
+        }
         figures = {}
         for split in ("train", "val", "test"):
             histories = {
                 name: history[split]
-                for name, history in self.metrics_by_model.items()
+                for name, history in selected.items()
                 if history.get(split)
             }
             if not histories:
@@ -177,9 +192,24 @@ class MetricsPlotter:
 
             figures[split] = fig
 
-        if figures:
+        if show and figures:
             plt.show()
         return figures
+
+    def _update_display(self, displays):
+        from IPython.display import display
+
+        with plt.ioff():
+            figures = self.plot(show=False)
+        try:
+            for split, figure in figures.items():
+                if split in displays:
+                    displays[split].update(figure)
+                else:
+                    displays[split] = display(figure, display_id=True)
+        finally:
+            for figure in figures.values():
+                plt.close(figure)
 
     def plot_confusion(self, model_name: str, split: str = "val", class_names=None):
         """Plot the latest recorded confusion matrix for the selected split."""
