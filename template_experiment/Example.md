@@ -36,3 +36,9 @@ test_images = Flowers(test_data, data_dir / "test", image_format)
 images, labels = next(iter(train_dl))
 print(images.shape, labels.shape)  # [24, 1, 80, 80] и [24] для grayscale
 ```
+
+## Импорт классов для обучения
+
+Последняя ячейка импортирует `DataModel` для обучения и расчёта метрик и `MetricsPlotter` для построения графиков из модуля [TrainingUtils.py](../TrainingUtils.py).
+
+Ячейка ищет модуль в рабочей папке ядра, затем в её родительской папке. Корень проекта добавляется в `sys.path`, поэтому импорт работает при запуске ядра из корня проекта или из папки `template_experiment`.
