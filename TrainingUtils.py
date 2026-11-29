@@ -3,11 +3,16 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib import pyplot as plt
 import numpy as np
 from collections.abc import Callable
+from contextlib import contextmanager
+from copy import deepcopy
 from dataclasses import dataclass
+from math import isfinite
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import torch
 from torch import nn, optim
-from torch.utils.data import DataLoader
+from torch.utils.data import DataLoader, Dataset
 
 
 @dataclass
@@ -26,16 +31,54 @@ class DataModel:
         if isinstance(self.loss_fn, nn.Module):
             self.loss_fn.to(self.device)
         self.metrics = {"train": [], "val": [], "test": []}
+        self.best_checkpoint = None
 
-    def train(self, epochs: int, *, plotter: "MetricsPlotter | None" = None):
+    def train(
+        self,
+        epochs: int,
+        *,
+        plotter: "MetricsPlotter | None" = None,
+        best_metric: str | None = None,
+        checkpoint_path: str | Path | None = None,
+    ):
         if epochs < 1:
             raise ValueError("epochs must be at least 1")
+        if best_metric is not None and best_metric not in MetricsPlotter.metric_names:
+            raise ValueError(f"Unknown validation metric: {best_metric!r}")
+        if checkpoint_path is not None and best_metric is None:
+            raise ValueError("checkpoint_path requires best_metric")
+
+        best = getattr(self, "best_checkpoint", None)
+        if best_metric is not None:
+            if best is not None and best["metric"] != best_metric:
+                best = None
+                self.best_checkpoint = None
+            if checkpoint_path is not None:
+                checkpoint_path = Path(checkpoint_path)
+                checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+                if best is not None:
+                    self._save_checkpoint(best, checkpoint_path)
 
         displays = {}
         for _ in range(epochs):
             epoch = len(self.metrics["train"]) + 1
             train_metrics = self._run_split(self.train_loader, training=True)
             val_metrics = self._run_split(self.val_loader)
+            if best_metric is not None:
+                score = val_metrics[best_metric]
+                improved = best is None or (
+                    score < best["score"] if best_metric == "Loss" else score > best["score"]
+                )
+                if isfinite(score) and improved:
+                    best = {
+                        "epoch": epoch,
+                        "metric": best_metric,
+                        "score": score,
+                        "model_state_dict": self._copy_model_state(),
+                    }
+                    if checkpoint_path is not None:
+                        self._save_checkpoint(best, checkpoint_path)
+                    self.best_checkpoint = best
             self.metrics["train"].append({"epoch": epoch, **train_metrics})
             self.metrics["val"].append({"epoch": epoch, **val_metrics})
             if plotter is not None:
@@ -49,11 +92,62 @@ class DataModel:
 
         return self.metrics
 
+    def _copy_model_state(self):
+        state = self.model.state_dict()
+        for name, value in state.items():
+            state[name] = (
+                value.detach().to("cpu", copy=True)
+                if isinstance(value, torch.Tensor) else deepcopy(value)
+            )
+        return state
+
+    @staticmethod
+    def _save_checkpoint(checkpoint, path: Path):
+        with NamedTemporaryFile(dir=path.parent, delete=False) as file:
+            temporary_path = Path(file.name)
+        try:
+            torch.save(checkpoint, temporary_path)
+            temporary_path.replace(path)
+        finally:
+            temporary_path.unlink(missing_ok=True)
+
     def get_metrics(self, model_name: str) -> dict:
         """Return the recorded metrics grouped under the model name."""
         return {model_name: self.metrics}
 
-    def evaluate(self, split: str = "test"):
+    def save(
+        self, path: str | Path, *, save_last: bool = False, save_best: bool = False
+    ) -> None:
+        """Save metric history and optionally the current and best model weights."""
+        best = getattr(self, "best_checkpoint", None)
+        if save_best and best is None:
+            raise ValueError("No best checkpoint. Train with best_metric first.")
+
+        result = {
+            "metrics": {
+                split: [
+                    {
+                        name: value.detach().cpu() if isinstance(value, torch.Tensor) else value
+                        for name, value in record.items()
+                    }
+                    for record in history
+                ]
+                for split, history in self.metrics.items()
+            },
+        }
+        if save_last:
+            result["last"] = {
+                "epoch": len(self.metrics["train"]),
+                "model_state_dict": self._copy_model_state(),
+            }
+        if save_best:
+            result["best"] = best
+
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self._save_checkpoint(result, path)
+
+    def evaluate(self, split: str = "test", *, use_best: bool = False):
         loaders = {
             "train": self.train_loader,
             "val": self.val_loader,
@@ -65,10 +159,45 @@ class DataModel:
         if loader is None:
             raise ValueError(f"No loader configured for split {split!r}")
 
+        with self._evaluation_weights(use_best):
+            return self._run_split(loader)
+
+    def predict(
+        self, dataset: Dataset | DataLoader, *, batch_size: int = 48, use_best: bool = True
+    ) -> torch.Tensor:
+        """Return CPU class indices in iteration order for images or (image, ID) pairs."""
+        loader = dataset if isinstance(dataset, DataLoader) else DataLoader(
+            dataset, batch_size=batch_size, shuffle=False
+        )
+        predictions = []
+        with self._evaluation_weights(use_best), torch.no_grad():
+            self.model.eval()
+            for batch in loader:
+                images = batch if isinstance(batch, torch.Tensor) else batch[0]
+                images = images.to(self.device)
+                with torch.autocast(device_type=self.device.type, dtype=torch.bfloat16):
+                    logits = self.model(images)
+                predictions.append(logits.argmax(dim=1).cpu())
+
+        return torch.cat(predictions) if predictions else torch.empty(0, dtype=torch.long)
+
+    @contextmanager
+    def _evaluation_weights(self, use_best: bool):
+        current_state = None
+        if use_best:
+            best = getattr(self, "best_checkpoint", None)
+            if best is None:
+                raise ValueError("No best checkpoint. Train with best_metric first.")
+            current_state = self._copy_model_state()
+
         was_training = self.model.training
         try:
-            return self._run_split(loader)
+            if use_best:
+                self.model.load_state_dict(best["model_state_dict"])
+            yield
         finally:
+            if current_state is not None:
+                self.model.load_state_dict(current_state)
             self.model.train(was_training)
 
     def _run_split(self, loader: DataLoader, training: bool = False):
