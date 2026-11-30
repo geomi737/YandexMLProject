@@ -147,7 +147,11 @@ class DataModel:
         path.parent.mkdir(parents=True, exist_ok=True)
         self._save_checkpoint(result, path)
 
-    def evaluate(self, split: str = "test", *, use_best: bool = False):
+    def evaluate(
+        self, split: str = "test", *, use_best: bool = False,
+        error_pair: tuple[int, int] | None = None, max_examples: int = 12,
+        collect_errors: bool = False,
+    ):
         loaders = {
             "train": self.train_loader,
             "val": self.val_loader,
@@ -158,9 +162,18 @@ class DataModel:
         loader = loaders[split]
         if loader is None:
             raise ValueError(f"No loader configured for split {split!r}")
+        if error_pair is not None:
+            actual, predicted = error_pair
+            if actual == predicted or min(actual, predicted) < 0:
+                raise ValueError("error_pair requires two different, non-negative class indices")
+            if max_examples < 1:
+                raise ValueError("max_examples must be at least 1")
 
         with self._evaluation_weights(use_best):
-            return self._run_split(loader)
+            return self._run_split(
+                loader, error_pair=error_pair, max_examples=max_examples,
+                collect_errors=collect_errors,
+            )
 
     def predict(
         self, dataset: Dataset | DataLoader, *, batch_size: int = 48, use_best: bool = True
@@ -200,11 +213,18 @@ class DataModel:
                 self.model.load_state_dict(current_state)
             self.model.train(was_training)
 
-    def _run_split(self, loader: DataLoader, training: bool = False):
+    def _run_split(
+        self, loader: DataLoader, training: bool = False, *,
+        error_pair: tuple[int, int] | None = None, max_examples: int = 12,
+        collect_errors: bool = False,
+    ):
         self.model.train(training)
         loss_sum = torch.zeros((), device=self.device, dtype=torch.float32)
         sample_count = 0
         confusion = None
+        examples = []
+        errors_by_pair = {}
+        class_examples = {}
 
         with torch.set_grad_enabled(training):
             for images, targets in loader:
@@ -227,6 +247,17 @@ class DataModel:
                 # Строки — истинные классы, столбцы — предсказанные.
                 n_classes = logits.size(1)
                 predictions = logits.detach().argmax(dim=1)
+                if collect_errors:
+                    pairs = torch.stack((targets, predictions), dim=1).tolist()
+                    for (actual, predicted), image in zip(pairs, images.detach().cpu()):
+                        class_examples.setdefault(actual, []).append(image)
+                        if actual != predicted:
+                            errors_by_pair.setdefault((actual, predicted), []).append(image)
+                if error_pair is not None and len(examples) < max_examples:
+                    actual, predicted = error_pair
+                    matches = (targets == actual) & (predictions == predicted)
+                    selected = images[matches][:max_examples - len(examples)]
+                    examples.extend(selected.detach().cpu().unbind())
                 indices = targets * n_classes + predictions
                 batch_counts = torch.bincount(
                     indices, minlength=n_classes ** 2
@@ -246,7 +277,7 @@ class DataModel:
             torch.finfo(precision.dtype).tiny
         )
 
-        return {
+        metrics = {
             "Loss": (loss_sum / sample_count).item(),
             "Recall macro": recall.mean().item(),
             "Precision macro": precision.mean().item(),
@@ -257,6 +288,20 @@ class DataModel:
             "hP": self._harmonic_mean(precision),
             "confusion_matrix": confusion,
         }
+        if error_pair is not None:
+            actual, predicted = error_pair
+            if max(error_pair) >= confusion.size(0):
+                raise ValueError("error_pair contains a class index outside model outputs")
+            metrics["error_examples"] = {
+                "actual": actual,
+                "predicted": predicted,
+                "count": int(confusion[actual, predicted].item()),
+                "images": examples,
+            }
+        if collect_errors:
+            metrics["errors_by_pair"] = errors_by_pair
+            metrics["class_examples"] = class_examples
+        return metrics
 
     @staticmethod
     def _harmonic_mean(scores):
@@ -383,10 +428,14 @@ class MetricsPlotter:
         self, model_name: str, split: str = "val", class_names=None, *, top_n: int | None = None
     ):
         """Rank classes by total errors and optionally return only the first top_n."""
+        record = self._latest_record(model_name, split)
+        return self._summarize_confusion(record["confusion_matrix"], class_names, top_n)
+
+    @staticmethod
+    def _summarize_confusion(confusion, class_names, top_n=None):
         if top_n is not None and top_n < 0:
             raise ValueError("top_n must be non-negative")
-        record = self._latest_record(model_name, split)
-        counts = record["confusion_matrix"].detach().cpu().numpy()
+        counts = confusion.detach().cpu().numpy()
         names = range(len(counts)) if class_names is None else class_names
         if len(names) != len(counts) or len(set(names)) != len(counts):
             raise ValueError("Provide one unique name per class")
@@ -422,8 +471,41 @@ class MetricsPlotter:
         return records[-1]
 
     @staticmethod
-    def display_confusion_dict(confusions, cached_dataset, class_names):
-        """Show per-class metrics and representative images in the notebook."""
+    def display_error_examples(evaluation, class_names=None, *, value_range=(-1.0, 1.0)):
+        """Show the input images behind one cell of an evaluation confusion matrix."""
+        examples = evaluation["error_examples"]
+        images = examples["images"]
+        names = range(evaluation["confusion_matrix"].size(0)) if class_names is None else class_names
+        pair = f"{names[examples['actual']]} → {names[examples['predicted']]}"
+        if not images:
+            print(f"{pair} · ошибок: 0")
+            return None
+
+        low, high = value_range
+        if high <= low:
+            raise ValueError("value_range must be increasing")
+        columns = min(4, len(images))
+        rows = (len(images) + columns - 1) // columns
+        fig, axes = plt.subplots(rows, columns, squeeze=False, figsize=(3 * columns, 3 * rows))
+        fig.suptitle(f"{pair} · показано {len(images)} из {examples['count']}")
+        for ax in axes.flat:
+            ax.axis("off")
+        for ax, image in zip(axes.flat, images):
+            image = ((image.float() - low) / (high - low)).clamp(0, 1)
+            if image.size(0) == 1:
+                ax.imshow(image[0], cmap="gray", vmin=0, vmax=1)
+            else:
+                ax.imshow(image.permute(1, 2, 0))
+        fig.tight_layout()
+        plt.show()
+        return fig
+
+    @staticmethod
+    def display_confusion_dict(
+        confusions=None, cached_dataset=None, class_names=None, *,
+        evaluation=None, top_n=None, value_range=(-1.0, 1.0),
+    ):
+        """Show class summaries with one preview per class."""
         from base64 import b64encode
         from html import escape
         from io import BytesIO
@@ -431,27 +513,43 @@ class MetricsPlotter:
         from IPython.display import HTML, display
         from torchvision.transforms.functional import to_pil_image
 
-        images, labels = cached_dataset.tensors
         first_image = {}
-        for index, label in enumerate(labels.tolist()):
-            first_image.setdefault(label, index)
+        if evaluation is None:
+            images, labels = cached_dataset.tensors
+            for index, label in enumerate(labels.tolist()):
+                first_image.setdefault(label, images[index])
+        else:
+            low, high = value_range
+            if high <= low:
+                raise ValueError("value_range must be increasing")
+            first_image = {index: images[0] for index, images in evaluation["class_examples"].items()}
+            confusion = evaluation["confusion_matrix"]
+            if class_names is None:
+                class_names = range(confusion.size(0))
+            confusions = MetricsPlotter._summarize_confusion(confusion, class_names, top_n)
         class_indices = {name: index for index, name in enumerate(class_names)}
         thumbnails = {}
 
+        def thumbnail(image, name):
+            image = image.detach().cpu()
+            if evaluation is not None:
+                image = ((image.float() - low) / (high - low)).clamp(0, 1)
+            picture = to_pil_image(image)
+            picture.thumbnail((96, 96))
+            with BytesIO() as buffer:
+                picture.save(buffer, format="JPEG")
+                encoded = b64encode(buffer.getvalue()).decode("ascii")
+            return (
+                f'<img src="data:image/jpeg;base64,{encoded}" alt="{name}" '
+                'style="width:96px;height:96px;object-fit:contain">'
+            )
+
         def class_card(key, error_count=None):
             index = class_indices[key] if isinstance(key, str) else key
-            name = escape(class_names[index])
+            name = escape(str(class_names[index]))
             if index not in thumbnails:
                 if index in first_image:
-                    picture = to_pil_image(images[first_image[index]].detach().cpu())
-                    picture.thumbnail((96, 96))
-                    with BytesIO() as buffer:
-                        picture.save(buffer, format="JPEG")
-                        encoded = b64encode(buffer.getvalue()).decode("ascii")
-                    thumbnails[index] = (
-                        f'<img src="data:image/jpeg;base64,{encoded}" alt="{name}" '
-                        'style="width:96px;height:96px;object-fit:contain">'
-                    )
+                    thumbnails[index] = thumbnail(first_image[index], name)
                 else:
                     thumbnails[index] = '<div style="height:96px">Фото нет</div>'
 
@@ -463,6 +561,8 @@ class MetricsPlotter:
 
         sections = []
         for actual, details in confusions.items():
+            if evaluation is not None and not details["confused_with"]:
+                continue
             cards = "".join(class_card(other, count)
                             for other, count in details["confused_with"].items())
             sections.append(
@@ -473,7 +573,7 @@ class MetricsPlotter:
                 f'support: {details["support"]}<br>'
                 f'recall: {details["recall"]:.2f}<br>'
                 f'precision: {details["precision"]:.2f}</div>'
-                '<div style="flex:1;min-width:230px"><strong>confused_with</strong>'
+                '<div style="flex:1;min-width:230px"><strong>С чем перепутала модель</strong>'
                 '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">'
                 f'{cards or "Ошибок нет"}</div></div></div></section>'
             )
