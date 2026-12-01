@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from math import isfinite
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from typing import Optional, Union
 
 import torch
 from torch import nn, optim
@@ -22,8 +23,8 @@ class DataModel:
     val_loader: DataLoader
     optimizer: optim.Optimizer
     loss_fn: Callable[[torch.Tensor, torch.Tensor], torch.Tensor]
-    test_loader: DataLoader | None = None
-    device: str | torch.device = "cuda" if torch.cuda.is_available() else "cpu"
+    test_loader: Optional[DataLoader] = None
+    device: Union[str, torch.device] = "cuda" if torch.cuda.is_available() else "cpu"
 
     def __post_init__(self):
         self.device = torch.device(self.device)
@@ -37,9 +38,9 @@ class DataModel:
         self,
         epochs: int,
         *,
-        plotter: "MetricsPlotter | None" = None,
-        best_metric: str | None = None,
-        checkpoint_path: str | Path | None = None,
+        plotter: Optional["MetricsPlotter"] = None,
+        best_metric: Optional[str] = None,
+        checkpoint_path: Optional[Union[str, Path]] = None,
     ):
         if epochs < 1:
             raise ValueError("epochs must be at least 1")
@@ -102,7 +103,9 @@ class DataModel:
         return state
 
     @staticmethod
-    def _save_checkpoint(checkpoint, path: Path):
+    def _save_checkpoint(checkpoint, path: Union[str, Path]):
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
         with NamedTemporaryFile(dir=path.parent, delete=False) as file:
             temporary_path = Path(file.name)
         try:
@@ -115,41 +118,37 @@ class DataModel:
         """Return the recorded metrics grouped under the model name."""
         return {model_name: self.metrics}
 
-    def save(
-        self, path: str | Path, *, save_last: bool = False, save_best: bool = False
-    ) -> None:
-        """Save metric history and optionally the current and best model weights."""
+    def save_last(self, path: Union[str, Path]) -> None:
+        """Save the current model weights and the number of completed epochs."""
+        self._save_checkpoint({
+            "epoch": len(self.metrics["train"]),
+            "model_state_dict": self._copy_model_state(),
+        }, path)
+
+    def save_best(self, path: Union[str, Path]) -> None:
+        """Save the checkpoint selected by the validation metric."""
         best = getattr(self, "best_checkpoint", None)
-        if save_best and best is None:
+        if best is None:
             raise ValueError("No best checkpoint. Train with best_metric first.")
+        self._save_checkpoint(best, path)
 
-        result = {
-            "metrics": {
-                split: [
-                    {
-                        name: value.detach().cpu() if isinstance(value, torch.Tensor) else value
-                        for name, value in record.items()
-                    }
-                    for record in history
-                ]
-                for split, history in self.metrics.items()
-            },
+    def save_metrics(self, path: Union[str, Path]) -> None:
+        """Save the full metric history, including confusion matrices, on CPU."""
+        metrics = {
+            split: [
+                {
+                    name: value.detach().cpu() if isinstance(value, torch.Tensor) else value
+                    for name, value in record.items()
+                }
+                for record in history
+            ]
+            for split, history in self.metrics.items()
         }
-        if save_last:
-            result["last"] = {
-                "epoch": len(self.metrics["train"]),
-                "model_state_dict": self._copy_model_state(),
-            }
-        if save_best:
-            result["best"] = best
-
-        path = Path(path)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        self._save_checkpoint(result, path)
+        self._save_checkpoint(metrics, path)
 
     def evaluate(
         self, split: str = "test", *, use_best: bool = False,
-        error_pair: tuple[int, int] | None = None, max_examples: int = 12,
+        error_pair: Optional[tuple[int, int]] = None, max_examples: int = 12,
         collect_errors: bool = False,
     ):
         loaders = {
@@ -176,7 +175,7 @@ class DataModel:
             )
 
     def predict(
-        self, dataset: Dataset | DataLoader, *, batch_size: int = 48, use_best: bool = True
+        self, dataset: Union[Dataset, DataLoader], *, batch_size: int = 48, use_best: bool = True
     ) -> torch.Tensor:
         """Return CPU class indices in iteration order for images or (image, ID) pairs."""
         loader = dataset if isinstance(dataset, DataLoader) else DataLoader(
@@ -215,7 +214,7 @@ class DataModel:
 
     def _run_split(
         self, loader: DataLoader, training: bool = False, *,
-        error_pair: tuple[int, int] | None = None, max_examples: int = 12,
+        error_pair: Optional[tuple[int, int]] = None, max_examples: int = 12,
         collect_errors: bool = False,
     ):
         self.model.train(training)
@@ -425,7 +424,7 @@ class MetricsPlotter:
         return fig
 
     def confusion_dict(
-        self, model_name: str, split: str = "val", class_names=None, *, top_n: int | None = None
+        self, model_name: str, split: str = "val", class_names=None, *, top_n: Optional[int] = None
     ):
         """Rank classes by total errors and optionally return only the first top_n."""
         record = self._latest_record(model_name, split)

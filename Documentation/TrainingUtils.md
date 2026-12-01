@@ -25,7 +25,7 @@
 - `get_metrics(model_name)` возвращает историю в формате `{model_name: {"train": [...], "val": [...], "test": [...]}}`. В словаре используется текущая история модели, поэтому последующие вызовы `train()` дополняют и её.
 - `predict(dataset, *, batch_size=48, use_best=True)` принимает датасет или готовый `DataLoader` и возвращает одномерный CPU-тензор индексов классов `torch.long` в порядке обхода. Поддерживаются подготовленные тензоры изображений и пары `(image, Id)`. Параметр `batch_size` применяется при создании загрузчика из датасета. Для готового загрузчика сохраняются его размер батча и порядок выборки. Метод использует веса лучшей эпохи по умолчанию и восстанавливает текущие веса и режим модели после прохода. Для использования текущих весов предусмотрен `use_best=False`. Запрос лучших весов без чекпоинта вызывает `ValueError`.
 
-### Сохранение лучшей эпохи
+### Выбор лучшей эпохи
 
 `best_metric` задаёт метрику валидации для выбора эпохи. Для `"Loss"` выбирается минимум, для остальных скалярных метрик — максимум. Равные значения сохраняют более раннюю эпоху. При повторном вызове с той же метрикой сравнение продолжается с найденным результатом. Смена метрики начинает новый отбор.
 
@@ -37,23 +37,34 @@ best_val_metrics = trainer.evaluate("val", use_best=True)
 predicted_classes = trainer.predict(test_dl, use_best=True)
 ```
 
-`trainer.best_checkpoint` хранит номер эпохи, имя и значение метрики и копию весов на CPU. `checkpoint_path` дополнительно сохраняет эти данные в файл. `evaluate(..., use_best=True)` и `predict(..., use_best=True)` используют чекпоинт из памяти. Автоматическая оценка теста в конце `train()` использует веса последней эпохи.
+`trainer.best_checkpoint` хранит номер эпохи, имя и значение метрики и копию весов на CPU. При заданном `checkpoint_path` метод `train()` записывает чекпоинт на диск по мере улучшения метрики. `evaluate(..., use_best=True)` и `predict(..., use_best=True)` используют чекпоинт из памяти. Автоматическая оценка теста в конце `train()` использует веса последней эпохи.
 
 ### Сохранение результатов
 
-`save(path, *, save_last=False, save_best=False)` записывает историю `train`, `val` и `test` вместе с матрицами ошибок в один файл PyTorch. Путь указывает на файл. При необходимости создаются родительские папки. Существующий файл по этому пути заменяется.
+Каждый метод записывает отдельный файл PyTorch по указанному пути, создаёт родительские папки при необходимости и заменяет существующий файл.
 
-- `save_last=True` добавляет текущие веса модели и число завершённых эпох в поле `last`.
-- `save_best=True` добавляет чекпоинт лучшей эпохи в поле `best`. Для этого требуется вызов `train(..., best_metric=...)`, сохранивший лучшую эпоху.
+- `save_last(path)` записывает словарь с текущими весами на CPU в `model_state_dict` и числом завершённых эпох в `epoch`.
+- `save_best(path)` записывает словарь с номером лучшей эпохи в `epoch`, именем метрики в `metric`, её значением в `score` и весами лучшей эпохи на CPU в `model_state_dict`. Формат совпадает с файлом, который записывает `checkpoint_path`. Если обучение ещё не выбрало лучшую эпоху через `best_metric`, метод вызывает `ValueError`.
+- `save_metrics(path)` записывает словарь с ключами `train`, `val` и `test` на верхнем уровне. Каждый ключ содержит список записей с номером эпохи, метриками и матрицей ошибок. Тензоры записываются на CPU. Если `test_loader` не задан, список `test` пуст.
+
+После обучения с `best_metric` файлы можно сохранить и прочитать так.
 
 ```python
-trainer.save("results/resnet.pt", save_last=True, save_best=True)
+trainer.save_last("results/resnet_last.pt")
+trainer.save_best("results/resnet_best.pt")
+trainer.save_metrics("results/resnet_metrics.pt")
 
-result = torch.load("results/resnet.pt", map_location="cpu", weights_only=True)
-history = result["metrics"]
+last = torch.load("results/resnet_last.pt", map_location="cpu", weights_only=True)
+best = torch.load("results/resnet_best.pt", map_location="cpu", weights_only=True)
+history = torch.load("results/resnet_metrics.pt", map_location="cpu", weights_only=True)
+
+best_val = next(record for record in history["val"] if record["epoch"] == best["epoch"])
+print(last["epoch"], best["epoch"], best_val[best["metric"]])
+model.load_state_dict(best["model_state_dict"])
 plotter = MetricsPlotter({"ResNet": history})
-model.load_state_dict(result["best"]["model_state_dict"])
 ```
+
+Чтобы получить тестовые метрики лучшей эпохи, вызовите `trainer.evaluate("test", use_best=True)` с настроенным `test_loader`. История `test` содержит записи только за последние эпохи вызовов `train()`.
 
 Состояние оптимизатора в файл не записывается.
 
