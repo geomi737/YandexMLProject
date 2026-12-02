@@ -3,10 +3,14 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib import pyplot as plt
 import numpy as np
 from collections.abc import Callable
-from contextlib import contextmanager
+from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures.process import BrokenProcessPool
+from contextlib import contextmanager, nullcontext
 from copy import deepcopy
 from dataclasses import dataclass
+from io import BytesIO
 from math import isfinite
+from multiprocessing import get_context
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Optional, Union
@@ -60,36 +64,37 @@ class DataModel:
                 if best is not None:
                     self._save_checkpoint(best, checkpoint_path)
 
-        displays = {}
-        for _ in range(epochs):
-            epoch = len(self.metrics["train"]) + 1
-            train_metrics = self._run_split(self.train_loader, training=True)
-            val_metrics = self._run_split(self.val_loader)
-            if best_metric is not None:
-                score = val_metrics[best_metric]
-                improved = best is None or (
-                    score < best["score"] if best_metric == "Loss" else score > best["score"]
-                )
-                if isfinite(score) and improved:
-                    best = {
-                        "epoch": epoch,
-                        "metric": best_metric,
-                        "score": score,
-                        "model_state_dict": self._copy_model_state(),
-                    }
-                    if checkpoint_path is not None:
-                        self._save_checkpoint(best, checkpoint_path)
-                    self.best_checkpoint = best
-            self.metrics["train"].append({"epoch": epoch, **train_metrics})
-            self.metrics["val"].append({"epoch": epoch, **val_metrics})
-            if plotter is not None:
-                plotter._update_display(displays)
+        live_display = plotter._live_display() if plotter is not None else nullcontext()
+        with live_display as update_display:
+            for step in range(epochs):
+                epoch = len(self.metrics["train"]) + 1
+                train_metrics = self._run_split(self.train_loader, training=True)
+                val_metrics = self._run_split(self.val_loader)
+                if best_metric is not None:
+                    score = val_metrics[best_metric]
+                    improved = best is None or (
+                        score < best["score"] if best_metric == "Loss" else score > best["score"]
+                    )
+                    if isfinite(score) and improved:
+                        best = {
+                            "epoch": epoch,
+                            "metric": best_metric,
+                            "score": score,
+                            "model_state_dict": self._copy_model_state(),
+                        }
+                        if checkpoint_path is not None:
+                            self._save_checkpoint(best, checkpoint_path)
+                        self.best_checkpoint = best
+                self.metrics["train"].append({"epoch": epoch, **train_metrics})
+                self.metrics["val"].append({"epoch": epoch, **val_metrics})
+                if update_display is not None:
+                    update_display(final=step == epochs - 1 and self.test_loader is None)
 
-        if self.test_loader is not None:
-            test_metrics = self._run_split(self.test_loader)
-            self.metrics["test"].append({"epoch": epoch, **test_metrics})
-            if plotter is not None:
-                plotter._update_display(displays)
+            if self.test_loader is not None:
+                test_metrics = self._run_split(self.test_loader)
+                self.metrics["test"].append({"epoch": epoch, **test_metrics})
+                if update_display is not None:
+                    update_display(final=True)
 
         return self.metrics
 
@@ -258,13 +263,14 @@ class DataModel:
                     selected = images[matches][:max_examples - len(examples)]
                     examples.extend(selected.detach().cpu().unbind())
                 indices = targets * n_classes + predictions
-                batch_counts = torch.bincount(
-                    indices, minlength=n_classes ** 2
-                ).reshape(n_classes, n_classes)
                 if confusion is None:
-                    confusion = batch_counts
+                    confusion = indices.new_zeros((n_classes, n_classes))
+                if indices.device.type in ("cpu", "cuda"):
+                    confusion.view(-1).scatter_add_(0, indices, torch.ones_like(indices))
                 else:
-                    confusion += batch_counts
+                    confusion += torch.bincount(
+                        indices, minlength=n_classes ** 2
+                    ).reshape(n_classes, n_classes)
 
         if sample_count == 0:
             raise ValueError("Cannot calculate metrics for an empty loader")
@@ -369,20 +375,80 @@ class MetricsPlotter:
             plt.show()
         return figures
 
-    def _update_display(self, displays):
-        from IPython.display import display
+    @contextmanager
+    def _live_display(self):
+        from IPython import get_ipython
+        from IPython.display import Image
 
+        displays = {}
+
+        def update_inline(*, final):
+            self._update_display(displays)
+
+        if type(self) is not MetricsPlotter or getattr(get_ipython(), "kernel", None) is None:
+            yield update_inline
+            return
+
+        try:
+            renderer = ProcessPoolExecutor(max_workers=1, mp_context=get_context("spawn"))
+        except OSError:
+            yield update_inline
+            return
+
+        with renderer:
+            pending = None
+            background = True
+
+            def show_rendered(result):
+                figures = {split: Image(data=png) for split, png in result.items()}
+                self._show_figures(figures, displays)
+
+            def update(*, final):
+                nonlocal pending, background
+                if background:
+                    try:
+                        if pending is not None:
+                            if not final and not pending.done():
+                                return
+                            show_rendered(pending.result())
+                        pending = renderer.submit(_render_metric_plots, self._plot_history())
+                        if final:
+                            show_rendered(pending.result())
+                        return
+                    except (BrokenProcessPool, OSError):
+                        background = False
+                update_inline(final=final)
+
+            yield update
+
+    def _plot_history(self):
+        fields = ("epoch", *self.metric_names)
+        return {
+            model: {
+                split: [{name: record[name] for name in fields} for record in history[split]]
+                for split in ("train", "val", "test") if history.get(split)
+            }
+            for model, history in self.metrics_by_model.items()
+        }
+
+    def _update_display(self, displays):
         with plt.ioff():
             figures = self.plot(show=False)
         try:
-            for split, figure in figures.items():
-                if split in displays:
-                    displays[split].update(figure)
-                else:
-                    displays[split] = display(figure, display_id=True)
+            self._show_figures(figures, displays)
         finally:
             for figure in figures.values():
                 plt.close(figure)
+
+    @staticmethod
+    def _show_figures(figures, displays):
+        from IPython.display import display
+
+        for split, figure in figures.items():
+            if split in displays:
+                displays[split].update(figure)
+            else:
+                displays[split] = display(figure, display_id=True)
 
     def plot_confusion(self, model_name: str, split: str = "val", class_names=None):
         """Plot the latest recorded confusion matrix for the selected split."""
@@ -577,3 +643,18 @@ class MetricsPlotter:
                 f'{cards or "Ошибок нет"}</div></div></div></section>'
             )
         display(HTML("".join(sections) or "<p>Нет классов для вывода.</p>"))
+
+
+def _render_metric_plots(history):
+    plt.switch_backend("Agg")
+    figures = MetricsPlotter(history).plot(show=False)
+    images = {}
+    try:
+        for split, figure in figures.items():
+            with BytesIO() as buffer:
+                figure.savefig(buffer, format="png")
+                images[split] = buffer.getvalue()
+    finally:
+        for figure in figures.values():
+            plt.close(figure)
+    return images
