@@ -1,0 +1,69 @@
+{
+  "teacher_run": "no_maxpool_layer4_stride1_onecycle_112_two_conv_stem",
+  "teacher_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "teacher_checkpoint_epochs": [
+    398,
+    371,
+    489,
+    308,
+    402
+  ],
+  "retained_run": "no_maxpool_layer4_stride1_onecycle_112_two_conv_stem_pseudo_1746",
+  "crop_seed": 48,
+  "image_size": 112,
+  "min_confidence": 0.7,
+  "min_votes": 4,
+  "max_new_per_bouquet": 6,
+  "max_overlap_iou": 0.6,
+  "previous_crops": 1746,
+  "total_crops": 4000,
+  "target_by_type": {
+    "mixed": 1328,
+    "mono": 926
+  },
+  "new_by_type": {
+    "mono": 766,
+    "mixed": 1488
+  },
+  "new_by_class": {
+    "14": 148,
+    "13": 147,
+    "2": 146,
+    "17": 126,
+    "1": 121,
+    "28": 106,
+    "20": 106,
+    "7": 104,
+    "10": 102,
+    "16": 89,
+    "26": 89,
+    "15": 88,
+    "18": 85,
+    "29": 78,
+    "3": 73,
+    "27": 73,
+    "4": 71,
+    "11": 66,
+    "9": 62,
+    "21": 60,
+    "24": 59,
+    "23": 54,
+    "19": 52,
+    "12": 41,
+    "0": 35,
+    "25": 34,
+    "22": 15,
+    "6": 15,
+    "5": 5,
+    "8": 4
+  },
+  "new_bouquets": 659,
+  "min_selected_score": 0.7001861929893494,
+  "max_selected_score": 1.0
+}
