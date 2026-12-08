@@ -13,6 +13,7 @@
 - [`plotter.py`](training_utils/plotter.md) — `MetricsPlotter` (графики метрик и матрица ошибок)
 - [`live_display.py`](training_utils/live_display.md) — фоновый live-рендеринг графиков в Jupyter
 - [`errors.py`](training_utils/errors.md) — коллекторы ошибок и визуализация проблемных примеров
+- [`ensemble.py`](training_utils/ensemble.md) — `ModelEnsemble` (обёртка для ансамбля моделей)
 
 В новом коде рекомендуется импортировать напрямую из `training_utils`:
 

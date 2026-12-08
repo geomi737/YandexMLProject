@@ -13,6 +13,7 @@
 | [`plotter.py`](../../training_utils/plotter.py) | [plotter.md](plotter.md) | `MetricsPlotter` — графики метрик по эпохам и матрица ошибок. |
 | [`live_display.py`](../../training_utils/live_display.py) | [live_display.md](live_display.md) | Фоновый рендеринг графиков для Jupyter в отдельном процессе. |
 | [`errors.py`](../../training_utils/errors.py) | [errors.md](errors.md) | Коллекторы ошибок и визуализация проблемных примеров в Jupyter/Matplotlib. |
+| [`ensemble.py`](../../training_utils/ensemble.py) | [ensemble.md](ensemble.md) | `ModelEnsemble` — `nn.Module`-обёртка для soft-voting ансамбля поверх `DataModel`. |
 
 ## Быстрый старт
 
