@@ -1,0 +1,17 @@
+{
+  "target_crops": 100,
+  "seed": 42,
+  "training_bouquets": 892,
+  "heldout_bouquets": 439,
+  "classified_candidates": 892,
+  "candidates_passing_membership": 142,
+  "accepted_crops": 100,
+  "selected_bouquets": 100,
+  "teacher_checkpoint_epochs": [
+    418,
+    434,
+    415,
+    461,
+    365
+  ]
+}

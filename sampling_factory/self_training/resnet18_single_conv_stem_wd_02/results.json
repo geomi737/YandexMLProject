@@ -1,0 +1,90 @@
+{
+  "config": {
+    "pooling": "avg",
+    "seed": 42,
+    "epochs": 500,
+    "image_size": 112,
+    "dropout": 0.0,
+    "weight_decay": 0.2,
+    "selection_metric": "Recall macro",
+    "validation_fold": 0,
+    "batch_size": 24,
+    "steps_per_epoch": 32,
+    "pseudo_batch_size": 4,
+    "pseudo_loss_weight": 0.2,
+    "original_samples": 2287,
+    "pseudo_samples": 4000,
+    "validation_samples": 1144,
+    "num_classes": 30,
+    "lr_scheduler": {
+      "max_lr": 0.001,
+      "total_steps": 16000,
+      "pct_start": 0.1,
+      "anneal_strategy": "cos",
+      "cycle_momentum": false,
+      "div_factor": 10.0,
+      "final_div_factor": 10.0
+    },
+    "torch": "2.15.0+cu132",
+    "device": "cuda",
+    "train_csv_sha256": "879d9a44594646aab994a0b1b53936e5e64757180edc188b07c908aaede009bc",
+    "pseudo_csv_sha256": "9e6bcafb0542db0cc44f250a457578fe3383fbf4466d660d2f62efcd5f582c09",
+    "stem": "single-conv"
+  },
+  "stages": [
+    {
+      "epochs": 200,
+      "best": {
+        "epoch": 196,
+        "Loss": 1.3889446258544922,
+        "Recall macro": 0.6619990734764125,
+        "Precision macro": 0.6537366311106654,
+        "F1 macro": 0.6408835201812406,
+        "Accuracy": 0.6398601398601399,
+        "dF1": 0.624670844991672,
+        "hR": 0.6388440171550339,
+        "hP": 0.6111129622155976,
+        "Learning rate": 0.0007643730234551893
+      },
+      "last": {
+        "epoch": 200,
+        "Loss": 1.3398975133895874,
+        "Recall macro": 0.6210533031316764,
+        "Precision macro": 0.6801771232523472,
+        "F1 macro": 0.6234752247017368,
+        "Accuracy": 0.6547202797202797,
+        "dF1": 0.5913605586071896,
+        "hR": 0.5534420050661185,
+        "hP": 0.6348573918084078,
+        "Learning rate": 0.0007525
+      }
+    },
+    {
+      "epochs": 500,
+      "best": {
+        "epoch": 490,
+        "Loss": 1.0704774856567383,
+        "Recall macro": 0.7415695229163357,
+        "Precision macro": 0.7450236438889961,
+        "F1 macro": 0.7382639247226791,
+        "Accuracy": 0.7438811188811189,
+        "dF1": 0.7251212694874984,
+        "hR": 0.7181504346354026,
+        "hP": 0.7322287728368135,
+        "Learning rate": 1.1205795121387023e-05
+      },
+      "last": {
+        "epoch": 500,
+        "Loss": 1.0898075103759766,
+        "Recall macro": 0.734731027554643,
+        "Precision macro": 0.7426394492809886,
+        "F1 macro": 0.731558151102003,
+        "Accuracy": 0.7386363636363636,
+        "dF1": 0.719238406109071,
+        "hR": 0.7085202373680746,
+        "hP": 0.730285859107036,
+        "Learning rate": 1e-05
+      }
+    }
+  ]
+}

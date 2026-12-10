@@ -1,0 +1,23 @@
+[
+  {
+    "round": 1,
+    "run": "confident_070",
+    "balanced_accuracy": 0.5691818560802432,
+    "pseudo_crops": 582,
+    "improved": true
+  },
+  {
+    "round": 2,
+    "run": "round_02",
+    "balanced_accuracy": 0.580343121241201,
+    "pseudo_crops": 1164,
+    "improved": true
+  },
+  {
+    "round": 3,
+    "run": "round_03",
+    "balanced_accuracy": 0.5763370262059051,
+    "pseudo_crops": 1746,
+    "improved": false
+  }
+]

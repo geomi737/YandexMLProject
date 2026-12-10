@@ -1,0 +1,43 @@
+{
+  "teacher": "no_maxpool_layer4_stride1_onecycle_112_two_conv_stem_pseudo_4000_pool_after_each_layer",
+  "teacher_seeds": [
+    44,
+    45,
+    42,
+    43,
+    46
+  ],
+  "teacher_epochs": [
+    398,
+    447,
+    480,
+    388,
+    393
+  ],
+  "teacher_balanced_accuracy": 0.7248273121915882,
+  "quota_per_class": 100,
+  "crop_seed": 8510,
+  "rounds": [
+    [
+      160,
+      96
+    ],
+    [
+      384,
+      256
+    ],
+    [
+      768,
+      384
+    ],
+    [
+      1280,
+      512
+    ]
+  ],
+  "minimum_confidence": 0.85,
+  "minimum_votes": 4,
+  "max_per_bouquet_per_class": 4,
+  "training_bouquets": 892,
+  "heldout_bouquets": 439
+}

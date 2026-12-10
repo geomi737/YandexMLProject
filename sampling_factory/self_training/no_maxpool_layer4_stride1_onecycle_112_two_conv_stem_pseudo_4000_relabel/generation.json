@@ -1,0 +1,68 @@
+{
+  "teacher_run": "no_maxpool_layer4_stride1_onecycle_112_two_conv_stem",
+  "teacher_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "teacher_checkpoint_epochs": [
+    398,
+    371,
+    489,
+    308,
+    402
+  ],
+  "audited_run": "no_maxpool_layer4_stride1_onecycle_112_two_conv_stem_pseudo_4000",
+  "audited_crops": 4000,
+  "retained": 3949,
+  "relabeled": 0,
+  "rejected": 51,
+  "requested_replacements_by_type": {
+    "mono": 10,
+    "mixed": 41
+  },
+  "replacements_by_type": {
+    "mono": 10,
+    "mixed": 41
+  },
+  "total_crops": 4000,
+  "image_size": 112,
+  "replacement_crop_seed": 49,
+  "min_confidence": 0.7,
+  "min_votes": 4,
+  "replacement_max_overlap_iou": 0.6,
+  "class_counts": {
+    "5": 224,
+    "16": 220,
+    "2": 220,
+    "17": 220,
+    "20": 219,
+    "7": 218,
+    "8": 215,
+    "28": 209,
+    "14": 175,
+    "13": 164,
+    "1": 160,
+    "10": 158,
+    "15": 150,
+    "18": 150,
+    "26": 138,
+    "27": 114,
+    "29": 114,
+    "21": 105,
+    "3": 100,
+    "9": 96,
+    "11": 93,
+    "4": 91,
+    "24": 85,
+    "23": 71,
+    "19": 62,
+    "12": 61,
+    "0": 61,
+    "25": 48,
+    "22": 38,
+    "6": 21
+  }
+}

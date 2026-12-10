@@ -1,0 +1,22 @@
+{
+  "min_confidence": 0.7,
+  "min_votes": 4,
+  "max_per_bouquet": 4,
+  "passing_by_type": {
+    "mono": 636,
+    "mixed": 354
+  },
+  "selected_by_type": {
+    "mixed": 343,
+    "mono": 239
+  },
+  "selected_bouquets": 289,
+  "selected_classes": 29,
+  "teacher_checkpoint_epochs": [
+    418,
+    434,
+    415,
+    461,
+    365
+  ]
+}

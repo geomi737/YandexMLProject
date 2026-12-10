@@ -1,0 +1,67 @@
+{
+  "teacher_run": "no_maxpool_layer4_stride1_onecycle_112_two_conv_stem",
+  "teacher_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "teacher_checkpoint_epochs": [
+    398,
+    371,
+    489,
+    308,
+    402
+  ],
+  "image_size": 112,
+  "retained_run": "round_02",
+  "crop_seed": 47,
+  "min_confidence": 0.7,
+  "min_votes": 4,
+  "max_new_per_bouquet": 4,
+  "target_by_type": {
+    "mixed": 343,
+    "mono": 239
+  },
+  "previous_crops": 1164,
+  "total_crops": 1746,
+  "new_by_type": {
+    "mixed": 343,
+    "mono": 239
+  },
+  "new_by_class": {
+    "5": 85,
+    "8": 64,
+    "16": 45,
+    "17": 44,
+    "28": 41,
+    "7": 32,
+    "20": 30,
+    "2": 27,
+    "21": 24,
+    "15": 23,
+    "29": 17,
+    "10": 16,
+    "14": 16,
+    "18": 15,
+    "26": 13,
+    "1": 13,
+    "24": 11,
+    "13": 10,
+    "12": 10,
+    "27": 10,
+    "9": 9,
+    "3": 6,
+    "23": 6,
+    "11": 4,
+    "0": 4,
+    "22": 4,
+    "25": 1,
+    "6": 1,
+    "4": 1
+  },
+  "new_bouquets": 286,
+  "min_selected_score": 0.9687833786010742,
+  "max_selected_score": 0.9999999403953552
+}

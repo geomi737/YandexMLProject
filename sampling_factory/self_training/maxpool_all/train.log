@@ -1,0 +1,73 @@
+GPU available: 6649 MiB free
+MaxPool · seed 42 · train 2287 + 4000 pseudo · val 1144 · steps 16000
+seed 42 · epoch 1/200 · BA 3.33% · best 3.33% · lr 0.000101
+seed 42 · epoch 10/200 · BA 3.38% · best 3.88% · lr 0.000186
+seed 42 · epoch 20/200 · BA 3.76% · best 3.88% · lr 0.00041
+seed 42 · epoch 30/200 · BA 3.50% · best 4.97% · lr 0.000689
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/lesh/Projects/YandexMLProject/best_current/maxpool_experiment.py", line 119, in <module>
+  File "/home/lesh/Projects/YandexMLProject/best_current/maxpool_experiment.py", line 115, in main
+  File "/home/lesh/Projects/YandexMLProject/best_current/maxpool_experiment.py", line 91, in run
+  File "/home/lesh/Projects/YandexMLProject/ansamble_experiment/overfix_experiment.py", line 99, in train_member
+    trainer.train(1, best_metric=BEST_METRIC)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lesh/Projects/YandexMLProject/training_utils/trainer.py", line 59, in train
+    val_metrics = self._run_split(self.val_loader)
+  File "/home/lesh/Projects/YandexMLProject/training_utils/trainer.py", line 247, in _run_split
+    images = images.to(self.device, non_blocking=loader.pin_memory)
+KeyboardInterrupt
+MaxPool · seed 42 · train 2287 + 4000 pseudo · val 1144 · steps 16000
+seed 42 · epoch 26/200 · BA 4.79% · best 4.79% · lr 0.000578
+seed 42 · epoch 30/200 · BA 3.50% · best 4.97% · lr 0.000689
+seed 42 · epoch 40/200 · BA 4.79% · best 6.01% · lr 0.000914
+seed 42 · epoch 50/200 · BA 4.76% · best 15.96% · lr 0.001
+seed 42 · epoch 60/200 · BA 11.90% · best 15.96% · lr 0.000999
+seed 42 · epoch 70/200 · BA 15.51% · best 15.96% · lr 0.000995
+seed 42 · epoch 80/200 · BA 11.11% · best 19.33% · lr 0.000989
+seed 42 · epoch 90/200 · BA 13.15% · best 19.33% · lr 0.000981
+seed 42 · epoch 100/200 · BA 15.75% · best 20.39% · lr 0.00097
+seed 42 · epoch 110/200 · BA 16.78% · best 20.39% · lr 0.000957
+seed 42 · epoch 120/200 · BA 11.38% · best 23.23% · lr 0.000942
+seed 42 · epoch 130/200 · BA 13.13% · best 23.23% · lr 0.000925
+seed 42 · epoch 140/200 · BA 15.79% · best 30.35% · lr 0.000905
+seed 42 · epoch 150/200 · BA 17.63% · best 30.35% · lr 0.000884
+seed 42 · epoch 160/200 · BA 19.78% · best 30.35% · lr 0.000861
+seed 42 · epoch 170/200 · BA 9.71% · best 30.35% · lr 0.000836
+seed 42 · epoch 180/200 · BA 18.98% · best 30.35% · lr 0.00081
+seed 42 · epoch 190/200 · BA 12.65% · best 30.35% · lr 0.000782
+seed 42 · epoch 200/200 · BA 25.37% · best 30.35% · lr 0.000753
+Stage 200: best 30.35% at epoch 131 · last 25.37%
+seed 42 · epoch 201/500 · BA 22.43% · best 30.35% · lr 0.00075
+seed 42 · epoch 210/500 · BA 20.20% · best 30.35% · lr 0.000722
+seed 42 · epoch 220/500 · BA 15.79% · best 30.35% · lr 0.00069
+seed 42 · epoch 230/500 · BA 29.08% · best 30.35% · lr 0.000658
+seed 42 · epoch 240/500 · BA 19.00% · best 31.48% · lr 0.000625
+seed 42 · epoch 250/500 · BA 17.80% · best 31.48% · lr 0.000591
+seed 42 · epoch 260/500 · BA 14.60% · best 31.48% · lr 0.000557
+seed 42 · epoch 270/500 · BA 23.21% · best 31.48% · lr 0.000522
+seed 42 · epoch 280/500 · BA 20.23% · best 31.48% · lr 0.000488
+seed 42 · epoch 290/500 · BA 18.09% · best 31.48% · lr 0.000453
+seed 42 · epoch 300/500 · BA 21.03% · best 31.91% · lr 0.000419
+seed 42 · epoch 310/500 · BA 20.65% · best 31.91% · lr 0.000385
+seed 42 · epoch 320/500 · BA 24.96% · best 31.91% · lr 0.000352
+seed 42 · epoch 330/500 · BA 16.46% · best 31.91% · lr 0.00032
+seed 42 · epoch 340/500 · BA 17.74% · best 31.91% · lr 0.000288
+seed 42 · epoch 350/500 · BA 18.10% · best 31.91% · lr 0.000258
+seed 42 · epoch 360/500 · BA 23.16% · best 31.91% · lr 0.000228
+seed 42 · epoch 370/500 · BA 27.56% · best 31.91% · lr 0.0002
+seed 42 · epoch 380/500 · BA 17.66% · best 31.91% · lr 0.000174
+seed 42 · epoch 390/500 · BA 21.92% · best 31.91% · lr 0.000149
+seed 42 · epoch 400/500 · BA 20.93% · best 31.91% · lr 0.000126
+seed 42 · epoch 410/500 · BA 22.72% · best 31.91% · lr 0.000105
+seed 42 · epoch 420/500 · BA 23.19% · best 31.91% · lr 8.52e-05
+seed 42 · epoch 430/500 · BA 19.96% · best 31.91% · lr 6.79e-05
+seed 42 · epoch 440/500 · BA 28.63% · best 31.91% · lr 5.28e-05
+seed 42 · epoch 450/500 · BA 26.72% · best 31.91% · lr 3.99e-05
+seed 42 · epoch 460/500 · BA 28.98% · best 31.91% · lr 2.92e-05
+seed 42 · epoch 470/500 · BA 26.92% · best 31.91% · lr 2.08e-05
+seed 42 · epoch 480/500 · BA 26.75% · best 31.91% · lr 1.48e-05
+seed 42 · epoch 490/500 · BA 26.70% · best 31.91% · lr 1.12e-05
+seed 42 · epoch 500/500 · BA 26.63% · best 31.91% · lr 1e-05
+Stage 500: best 31.91% at epoch 293 · last 26.63%

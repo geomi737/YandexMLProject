@@ -1,0 +1,120 @@
+{
+  "scored": 253,
+  "candidates": [
+    {
+      "Id": "sf_bqt_fff6042835f5be4d_8510_00082",
+      "bouquet_id": "bqt_fff6042835f5be4d",
+      "Target": 11,
+      "box": [
+        838,
+        1480,
+        1100,
+        1798
+      ],
+      "confidence": 0.9200045466423035,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_fff6042835f5be4d_8510_00104",
+      "bouquet_id": "bqt_fff6042835f5be4d",
+      "Target": 11,
+      "box": [
+        345,
+        1016,
+        720,
+        1400
+      ],
+      "confidence": 0.8644100427627563,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_fff6042835f5be4d_8510_00162",
+      "bouquet_id": "bqt_fff6042835f5be4d",
+      "Target": 11,
+      "box": [
+        1241,
+        1448,
+        1437,
+        1631
+      ],
+      "confidence": 0.9107261896133423,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_fff6042835f5be4d_8510_00181",
+      "bouquet_id": "bqt_fff6042835f5be4d",
+      "Target": 11,
+      "box": [
+        606,
+        1233,
+        832,
+        1469
+      ],
+      "confidence": 0.880115807056427,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_fff6042835f5be4d_8510_00185",
+      "bouquet_id": "bqt_fff6042835f5be4d",
+      "Target": 11,
+      "box": [
+        447,
+        1136,
+        812,
+        1489
+      ],
+      "confidence": 0.938588559627533,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_fff6042835f5be4d_8510_00207",
+      "bouquet_id": "bqt_fff6042835f5be4d",
+      "Target": 11,
+      "box": [
+        432,
+        1105,
+        784,
+        1414
+      ],
+      "confidence": 0.9470494389533997,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_fff6042835f5be4d_8510_00224",
+      "bouquet_id": "bqt_fff6042835f5be4d",
+      "Target": 11,
+      "box": [
+        492,
+        1318,
+        820,
+        1628
+      ],
+      "confidence": 0.962582528591156,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_fff6042835f5be4d_8510_00225",
+      "bouquet_id": "bqt_fff6042835f5be4d",
+      "Target": 11,
+      "box": [
+        379,
+        1119,
+        598,
+        1356
+      ],
+      "confidence": 0.9483557939529419,
+      "votes": 5,
+      "proposal": "near_anchor"
+    }
+  ],
+  "classes": [
+    11
+  ]
+}

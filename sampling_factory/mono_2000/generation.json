@@ -1,0 +1,18 @@
+{
+  "target_crops": 2000,
+  "seed": 42,
+  "training_bouquets": 145,
+  "heldout_bouquets": 439,
+  "mono_only": true,
+  "classified_candidates": 16240,
+  "candidates_passing_membership": 2004,
+  "accepted_crops": 2000,
+  "selected_bouquets": 141,
+  "teacher_checkpoint_epochs": [
+    418,
+    434,
+    415,
+    461,
+    365
+  ]
+}

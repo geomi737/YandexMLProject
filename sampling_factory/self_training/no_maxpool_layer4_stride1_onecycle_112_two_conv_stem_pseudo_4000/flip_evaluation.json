@@ -1,0 +1,30 @@
+{
+  "no_maxpool_layer4_stride1_onecycle_112_two_conv_stem": {
+    "plain": {
+      "Recall macro": 0.7041299346606193,
+      "Accuracy": 0.7001748251748252
+    },
+    "horizontal": {
+      "Recall macro": 0.7032647182268935,
+      "Accuracy": 0.6993006993006993
+    },
+    "four_views": {
+      "Recall macro": 0.7097483928457813,
+      "Accuracy": 0.7027972027972028
+    }
+  },
+  "no_maxpool_layer4_stride1_onecycle_112_two_conv_stem_pseudo_4000": {
+    "plain": {
+      "Recall macro": 0.6999851404315687,
+      "Accuracy": 0.7027972027972028
+    },
+    "horizontal": {
+      "Recall macro": 0.6958626899889943,
+      "Accuracy": 0.6984265734265734
+    },
+    "four_views": {
+      "Recall macro": 0.6992218035248225,
+      "Accuracy": 0.7036713286713286
+    }
+  }
+}

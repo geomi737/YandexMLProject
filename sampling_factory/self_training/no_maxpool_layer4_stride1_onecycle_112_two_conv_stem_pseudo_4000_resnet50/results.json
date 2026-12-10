@@ -1,0 +1,137 @@
+{
+  "config": {
+    "dropout": 0.4,
+    "weight_decay": 0.0,
+    "epochs": 500,
+    "image_size": 112,
+    "batch_size": 24,
+    "steps_per_epoch": 32,
+    "learning_rate": 0.001,
+    "sampling_power": 0.75,
+    "validation_fold": 0,
+    "selection_metric": "Recall macro",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "train_csv_sha256": "879d9a44594646aab994a0b1b53936e5e64757180edc188b07c908aaede009bc",
+    "seeds": [
+      42
+    ],
+    "pseudo_batch_size": 4,
+    "pseudo_loss_weight": 0.2,
+    "new_samples_sha256": "9e6bcafb0542db0cc44f250a457578fe3383fbf4466d660d2f62efcd5f582c09",
+    "maxpool": "identity",
+    "layer4_stride": 1,
+    "lr_scheduler": {
+      "name": "OneCycleLR",
+      "max_lr": 0.001,
+      "total_steps": 16000,
+      "pct_start": 0.1,
+      "anneal_strategy": "cos",
+      "cycle_momentum": false,
+      "div_factor": 10.0,
+      "final_div_factor": 10.0
+    },
+    "stem": {
+      "kernels": [
+        3,
+        3
+      ],
+      "strides": [
+        1,
+        2
+      ],
+      "channels": [
+        3,
+        32,
+        64
+      ]
+    },
+    "backbone": "resnet50",
+    "blocks": [
+      3,
+      4,
+      6,
+      3
+    ]
+  },
+  "baseline_dir": "no_maxpool_layer4_stride1_onecycle_112_two_conv_stem_pseudo_4000",
+  "wide_maps_baseline_dir": "no_maxpool_layer4_stride1_onecycle_112_two_conv_stem_pseudo_4000_layer3_stride1",
+  "profiles": {
+    "resnet18": {
+      "parameters": 11201854,
+      "multiply_accumulates": 2997328896,
+      "layer4_shape": [
+        512,
+        14,
+        14
+      ]
+    },
+    "resnet18_28x28": {
+      "parameters": 11201854,
+      "multiply_accumulates": 9162955776,
+      "layer4_shape": [
+        512,
+        28,
+        28
+      ]
+    },
+    "resnet50": {
+      "parameters": 23579454,
+      "multiply_accumulates": 6157258752,
+      "layer4_shape": [
+        2048,
+        14,
+        14
+      ]
+    }
+  },
+  "original_training_samples": 2287,
+  "generated_training_samples": 4000,
+  "validation_samples": 1144,
+  "stages": [
+    {
+      "epochs": 60,
+      "resnet18": {
+        "epoch": 60,
+        "Loss": 2.301036834716797,
+        "Recall macro": 0.3565536477448431,
+        "Precision macro": 0.3715544128260947,
+        "F1 macro": 0.32006572916071185,
+        "Accuracy": 0.32342657342657344,
+        "dF1": 2.8996644842968236e-05,
+        "hR": 2.8996255388987605e-05,
+        "hP": 2.8997034316632273e-05,
+        "Learning rate": 0.000998794204878613
+      },
+      "resnet18_28x28": {
+        "epoch": 59,
+        "Loss": 2.5704097747802734,
+        "Recall macro": 0.3236046848248826,
+        "Precision macro": 0.32075641666047106,
+        "F1 macro": 0.2587657117032194,
+        "Accuracy": 0.28321678321678323,
+        "dF1": 6.499747988527971e-06,
+        "hR": 6.499667594578029e-06,
+        "hP": 6.499828388680387e-06,
+        "Learning rate": 0.0009990232305719944
+      },
+      "resnet50": {
+        "epoch": 49,
+        "Loss": 12.030484199523926,
+        "Recall macro": 0.07101449275362319,
+        "Precision macro": 0.02259433061614159,
+        "F1 macro": 0.028483174955777693,
+        "Accuracy": 0.04632867132867133,
+        "dF1": 1.1111005542113063e-07,
+        "hR": 1.1111088492896218e-07,
+        "hP": 1.1110922594516911e-07,
+        "Learning rate": 0.0009991109171519907
+      },
+      "last_50_mean": {
+        "resnet18": 0.20125186940377057,
+        "resnet18_28x28": 0.19755874412979635,
+        "resnet50": 0.04588524921346927
+      }
+    }
+  ]
+}

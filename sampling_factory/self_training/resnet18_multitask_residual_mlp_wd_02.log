@@ -1,0 +1,47 @@
+nohup: ignoring input
+multitask resnet18 (residual-mlp) · params 11,278,695 · seed 42 · wd 0.2 · ls 0 · mixup 0 · aux {'object_type': 0.2, 'arrangement_type': 0.1, 'difficulty': 0.1} · train 2287 + 4000 pseudo · val 1144 · start ep 1/500
+seed 42 · epoch 1/500 · val BA 15.76% · trn BA 11.77% · best 15.76% (ep 1) · lr 0.000101
+seed 42 · epoch 10/500 · val BA 21.88% · trn BA 26.08% · best 25.16% (ep 6) · lr 0.000186
+seed 42 · epoch 20/500 · val BA 24.08% · trn BA 28.88% · best 28.31% (ep 12) · lr 0.00041
+seed 42 · epoch 30/500 · val BA 28.31% · trn BA 33.23% · best 29.49% (ep 26) · lr 0.000689
+seed 42 · epoch 40/500 · val BA 31.64% · trn BA 40.91% · best 32.00% (ep 32) · lr 0.000914
+seed 42 · epoch 50/500 · val BA 33.91% · trn BA 46.17% · best 39.62% (ep 47) · lr 0.001
+seed 42 · epoch 60/500 · val BA 43.98% · trn BA 50.29% · best 46.50% (ep 59) · lr 0.000999
+seed 42 · epoch 70/500 · val BA 35.35% · trn BA 55.33% · best 50.40% (ep 67) · lr 0.000995
+seed 42 · epoch 80/500 · val BA 51.94% · trn BA 63.75% · best 55.07% (ep 78) · lr 0.000989
+seed 42 · epoch 90/500 · val BA 47.05% · trn BA 67.59% · best 55.07% (ep 78) · lr 0.000981
+seed 42 · epoch 100/500 · val BA 51.94% · trn BA 71.84% · best 58.57% (ep 99) · lr 0.00097
+seed 42 · epoch 110/500 · val BA 52.91% · trn BA 75.24% · best 58.82% (ep 101) · lr 0.000957
+seed 42 · epoch 120/500 · val BA 57.15% · trn BA 77.14% · best 58.82% (ep 101) · lr 0.000942
+seed 42 · epoch 130/500 · val BA 62.94% · trn BA 82.25% · best 62.94% (ep 130) · lr 0.000925
+seed 42 · epoch 140/500 · val BA 60.14% · trn BA 85.14% · best 63.65% (ep 134) · lr 0.000905
+seed 42 · epoch 150/500 · val BA 59.45% · trn BA 86.24% · best 64.17% (ep 144) · lr 0.000884
+seed 42 · epoch 160/500 · val BA 63.46% · trn BA 87.36% · best 65.80% (ep 159) · lr 0.000861
+seed 42 · epoch 170/500 · val BA 61.19% · trn BA 90.20% · best 65.80% (ep 159) · lr 0.000836
+seed 42 · epoch 180/500 · val BA 62.21% · trn BA 90.08% · best 67.06% (ep 174) · lr 0.00081
+seed 42 · epoch 190/500 · val BA 64.58% · trn BA 92.46% · best 67.20% (ep 188) · lr 0.000782
+seed 42 · epoch 200/500 · val BA 63.46% · trn BA 92.01% · best 67.20% (ep 188) · lr 0.000753
+Stage 200: best 67.20% at epoch 188 · last 63.46%
+seed 42 · epoch 210/500 · val BA 63.90% · trn BA 95.55% · best 67.20% (ep 188) · lr 0.000722
+seed 42 · epoch 220/500 · val BA 63.07% · trn BA 93.54% · best 67.81% (ep 211) · lr 0.00069
+seed 42 · epoch 230/500 · val BA 64.83% · trn BA 95.27% · best 68.73% (ep 222) · lr 0.000658
+seed 42 · epoch 240/500 · val BA 66.35% · trn BA 95.54% · best 70.16% (ep 236) · lr 0.000625
+seed 42 · epoch 250/500 · val BA 70.56% · trn BA 98.49% · best 70.56% (ep 250) · lr 0.000591
+seed 42 · epoch 260/500 · val BA 66.14% · trn BA 97.26% · best 70.56% (ep 250) · lr 0.000557
+seed 42 · epoch 270/500 · val BA 68.86% · trn BA 97.46% · best 70.56% (ep 250) · lr 0.000522
+seed 42 · epoch 280/500 · val BA 69.11% · trn BA 98.72% · best 70.56% (ep 250) · lr 0.000488
+seed 42 · epoch 290/500 · val BA 69.60% · trn BA 98.17% · best 70.56% (ep 250) · lr 0.000453
+seed 42 · epoch 300/500 · val BA 69.93% · trn BA 98.36% · best 70.76% (ep 294) · lr 0.000419
+seed 42 · epoch 310/500 · val BA 72.61% · trn BA 98.23% · best 72.61% (ep 310) · lr 0.000385
+seed 42 · epoch 320/500 · val BA 66.87% · trn BA 98.87% · best 72.61% (ep 310) · lr 0.000352
+seed 42 · epoch 330/500 · val BA 70.47% · trn BA 99.89% · best 72.61% (ep 310) · lr 0.00032
+seed 42 · epoch 340/500 · val BA 70.61% · trn BA 99.57% · best 72.61% (ep 310) · lr 0.000288
+seed 42 · epoch 350/500 · val BA 70.35% · trn BA 99.83% · best 72.61% (ep 310) · lr 0.000258
+seed 42 · epoch 360/500 · val BA 72.46% · trn BA 99.53% · best 73.75% (ep 351) · lr 0.000228
+seed 42 · epoch 370/500 · val BA 72.66% · trn BA 99.89% · best 73.75% (ep 351) · lr 0.0002
+seed 42 · epoch 380/500 · val BA 73.18% · trn BA 99.85% · best 73.75% (ep 351) · lr 0.000174
+seed 42 · epoch 390/500 · val BA 73.21% · trn BA 99.86% · best 73.75% (ep 351) · lr 0.000149
+seed 42 · epoch 400/500 · val BA 73.53% · trn BA 100.00% · best 73.80% (ep 392) · lr 0.000126
+seed 42 · epoch 410/500 · val BA 72.49% · trn BA 100.00% · best 73.87% (ep 401) · lr 0.000105sseed 42 · epoch 420/500 · val BA 73.65% · trn BA 100.00% · best 73.87% (ep 401) · lr 8.52e-05sseed 42 · epoch 430/500 · val BA 72.45% · trn BA 100.00% · best 74.01% (ep 422) · lr 6.79e-05sseed 42 · epoch 440/500 · val BA 73.59% · trn BA 100.00% · best 74.69% (ep 439) · lr 5.28e-0seseed 42 · epoch 450/500 · val BA 74.16% · trn BA 100.00% · best 74.69% (ep 439) · lr 3.99e-0seseed 42 · epoch 460/500 · val BA 73.67% · trn BA 99.90% · best 74.77% (ep 458) · lr 2.92e-05sseed 42 · epoch 470/500 · val BA 74.99% · trn BA 100.00% · best 74.99% (ep 470) · lr 2.08e-05sseed 42 · epoch 480/500 · val BA 73.34% · trn BA 100.00% · best 75.09% (ep 473) · lr 1.48e-05sseed 42 · epoch 490/500 · val BA 74.25% · trn BA 99.91% · best 75.09% (ep 473) · lr 1.12e-05
+seed 42 · epoch 500/500 · val BA 74.13% · trn BA 100.00% · best 75.09% (ep 473) · lr 1e-05
+Stage 500: best 75.09% at epoch 473 · last 74.13%

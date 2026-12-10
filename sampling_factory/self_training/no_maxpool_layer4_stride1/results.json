@@ -1,0 +1,102 @@
+{
+  "config": {
+    "dropout": 0.4,
+    "weight_decay": 0.0,
+    "epochs": 500,
+    "image_size": 80,
+    "batch_size": 24,
+    "steps_per_epoch": 32,
+    "learning_rate": 0.001,
+    "sampling_power": 0.75,
+    "validation_fold": 0,
+    "selection_metric": "Recall macro",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "train_csv_sha256": "879d9a44594646aab994a0b1b53936e5e64757180edc188b07c908aaede009bc",
+    "seeds": [
+      42
+    ],
+    "pseudo_batch_size": 4,
+    "pseudo_loss_weight": 0.2,
+    "new_samples_sha256": "da9ada513217960b42e9ad4395b549d6c34ccdaa54076cb99c6dcb8eb3168c3c",
+    "maxpool": "identity",
+    "layer4_stride": 1
+  },
+  "stages": [
+    {
+      "epochs": 60,
+      "baseline": {
+        "epoch": 55,
+        "Loss": 2.3272669315338135,
+        "Recall macro": 0.3411496031181315,
+        "Precision macro": 0.3254571421030318,
+        "F1 macro": 0.29579319591479286,
+        "Accuracy": 0.31643356643356646,
+        "dF1": 8.999618093638927e-06,
+        "hR": 8.999537750873651e-06,
+        "hP": 8.999698439643155e-06
+      },
+      "layer4_stride1": {
+        "epoch": 55,
+        "Loss": 2.2239081859588623,
+        "Recall macro": 0.35527768662205167,
+        "Precision macro": 0.3354341529731492,
+        "F1 macro": 0.3128320792047487,
+        "Accuracy": 0.3181818181818182,
+        "dF1": 2.8996078897008547e-05,
+        "hR": 2.8995306250282057e-05,
+        "hP": 2.8996851595652762e-05
+      }
+    },
+    {
+      "epochs": 200,
+      "baseline": {
+        "epoch": 196,
+        "Loss": 1.8091925382614136,
+        "Recall macro": 0.5304872807956323,
+        "Precision macro": 0.4963250140484217,
+        "F1 macro": 0.49811877593360865,
+        "Accuracy": 0.5122377622377622,
+        "dF1": 0.4432988271206701,
+        "hR": 0.44009254937220876,
+        "hP": 0.4465522690361905
+      },
+      "layer4_stride1": {
+        "epoch": 200,
+        "Loss": 1.6415703296661377,
+        "Recall macro": 0.5631406631275343,
+        "Precision macro": 0.5612319292691078,
+        "F1 macro": 0.5370380871079771,
+        "Accuracy": 0.5559440559440559,
+        "dF1": 0.37809599922586495,
+        "hR": 0.31903390519040126,
+        "hP": 0.4639962619402166
+      }
+    },
+    {
+      "epochs": 500,
+      "baseline": {
+        "epoch": 426,
+        "Loss": 1.8936402797698975,
+        "Recall macro": 0.6074574690679209,
+        "Precision macro": 0.588286139654507,
+        "F1 macro": 0.585646510222306,
+        "Accuracy": 0.5935314685314685,
+        "dF1": 0.5404689350153675,
+        "hR": 0.5523704038130243,
+        "hP": 0.5290695521103194
+      },
+      "layer4_stride1": {
+        "epoch": 411,
+        "Loss": 1.7128255367279053,
+        "Recall macro": 0.6312187906821867,
+        "Precision macro": 0.6067705513478058,
+        "F1 macro": 0.6094801768589178,
+        "Accuracy": 0.6293706293706294,
+        "dF1": 0.5698277051586454,
+        "hR": 0.5720475223778337,
+        "hP": 0.5676250981287353
+      }
+    }
+  ]
+}

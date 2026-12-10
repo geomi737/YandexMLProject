@@ -1,0 +1,63 @@
+{
+  "config": {
+    "pooling": "avg",
+    "seed": 42,
+    "epochs": 500,
+    "image_size": 112,
+    "dropout": 0.0,
+    "weight_decay": 0.2,
+    "selection_metric": "Recall macro",
+    "validation_fold": 0,
+    "batch_size": 24,
+    "steps_per_epoch": 32,
+    "pseudo_batch_size": 4,
+    "pseudo_loss_weight": 0.2,
+    "original_samples": 2287,
+    "pseudo_samples": 4000,
+    "validation_samples": 1144,
+    "num_classes": 30,
+    "lr_scheduler": {
+      "max_lr": 0.001,
+      "total_steps": 16000,
+      "pct_start": 0.1,
+      "anneal_strategy": "cos",
+      "cycle_momentum": false,
+      "div_factor": 10.0,
+      "final_div_factor": 10.0
+    },
+    "torch": "2.15.0+cu132",
+    "device": "cuda",
+    "train_csv_sha256": "879d9a44594646aab994a0b1b53936e5e64757180edc188b07c908aaede009bc",
+    "pseudo_csv_sha256": "9e6bcafb0542db0cc44f250a457578fe3383fbf4466d660d2f62efcd5f582c09",
+    "block": "plain-5x5"
+  },
+  "stages": [
+    {
+      "epochs": 200,
+      "best": {
+        "epoch": 200,
+        "Loss": 1.92488431930542,
+        "Recall macro": 0.46094392407737245,
+        "Precision macro": 0.4539290841958172,
+        "F1 macro": 0.4443079296150951,
+        "Accuracy": 0.4527972027972028,
+        "dF1": 0.36571874400527904,
+        "hR": 0.3669904533497721,
+        "hP": 0.3644559303596398,
+        "Learning rate": 0.0007525
+      },
+      "last": {
+        "epoch": 200,
+        "Loss": 1.92488431930542,
+        "Recall macro": 0.46094392407737245,
+        "Precision macro": 0.4539290841958172,
+        "F1 macro": 0.4443079296150951,
+        "Accuracy": 0.4527972027972028,
+        "dF1": 0.36571874400527904,
+        "hR": 0.3669904533497721,
+        "hP": 0.3644559303596398,
+        "Learning rate": 0.0007525
+      }
+    }
+  ]
+}

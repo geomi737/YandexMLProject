@@ -1,0 +1,159 @@
+{
+  "config": {
+    "dropout": 0.4,
+    "weight_decay": 0.0,
+    "epochs": 500,
+    "image_size": 112,
+    "batch_size": 24,
+    "steps_per_epoch": 32,
+    "learning_rate": 0.001,
+    "sampling_power": 0.75,
+    "validation_fold": 0,
+    "selection_metric": "Recall macro",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "train_csv_sha256": "879d9a44594646aab994a0b1b53936e5e64757180edc188b07c908aaede009bc",
+    "seeds": [
+      42
+    ],
+    "pseudo_batch_size": 4,
+    "pseudo_loss_weight": 0.2,
+    "new_samples_sha256": "9e6bcafb0542db0cc44f250a457578fe3383fbf4466d660d2f62efcd5f582c09",
+    "maxpool": "identity",
+    "layer4_stride": 1,
+    "lr_scheduler": {
+      "name": "OneCycleLR",
+      "max_lr": 0.001,
+      "total_steps": 16000,
+      "pct_start": 0.1,
+      "anneal_strategy": "cos",
+      "cycle_momentum": false,
+      "div_factor": 10.0,
+      "final_div_factor": 10.0
+    },
+    "stem": {
+      "kernels": [
+        3,
+        3
+      ],
+      "strides": [
+        1,
+        1
+      ],
+      "channels": [
+        3,
+        32,
+        64
+      ]
+    },
+    "layer2_stride": 1,
+    "layer3_stride": 1,
+    "stage_last_conv_stride": 2,
+    "stage_last_block_skip": {
+      "kind": "avg",
+      "kernel_size": 3,
+      "stride": 2,
+      "padding": 1,
+      "count_include_pad": false
+    }
+  },
+  "baseline_dir": "no_maxpool_layer4_stride1_onecycle_112_two_conv_stem_pseudo_4000_pool_after_each_layer",
+  "original_training_samples": 2287,
+  "generated_training_samples": 4000,
+  "validation_samples": 1144,
+  "stages": [
+    {
+      "epochs": 60,
+      "stage_avgpool": {
+        "epoch": 60,
+        "Loss": 2.2310221195220947,
+        "Recall macro": 0.3536448634953042,
+        "Precision macro": 0.4609964252079821,
+        "F1 macro": 0.3523752980075822,
+        "Accuracy": 0.38461538461538464,
+        "dF1": 2.8997042764742553e-05,
+        "hR": 2.8996457673011406e-05,
+        "hP": 2.8997627884491325e-05,
+        "Learning rate": 0.000998794204878613
+      },
+      "last_conv_stride": {
+        "epoch": 60,
+        "Loss": 2.2894246578216553,
+        "Recall macro": 0.381027172967749,
+        "Precision macro": 0.3644432761625323,
+        "F1 macro": 0.3381672890364508,
+        "Accuracy": 0.3409090909090909,
+        "dF1": 1.3999274755602548e-05,
+        "hR": 1.3999201341901287e-05,
+        "hP": 1.39993481716169e-05,
+        "Learning rate": 0.000998794204878613
+      },
+      "last_50_mean": {
+        "stage_avgpool": 0.2495852287507749,
+        "last_conv_stride": 0.22370259068851772
+      }
+    },
+    {
+      "epochs": 200,
+      "stage_avgpool": {
+        "epoch": 199,
+        "Loss": 1.5058434009552002,
+        "Recall macro": 0.6324998826292275,
+        "Precision macro": 0.628041750231983,
+        "F1 macro": 0.6063766427768605,
+        "Accuracy": 0.625,
+        "dF1": 0.5736268800732641,
+        "hR": 0.5592262338526104,
+        "hP": 0.5887889331717868,
+        "Learning rate": 0.0007554867132399761
+      },
+      "last_conv_stride": {
+        "epoch": 198,
+        "Loss": 1.5617090463638306,
+        "Recall macro": 0.6227163103359565,
+        "Precision macro": 0.6134772800225554,
+        "F1 macro": 0.5947723571255165,
+        "Accuracy": 0.6092657342657343,
+        "dF1": 0.575866430304657,
+        "hR": 0.567496761350157,
+        "hP": 0.5844867618059564,
+        "Learning rate": 0.000758461218110933
+      },
+      "last_50_mean": {
+        "stage_avgpool": 0.5846309600551607,
+        "last_conv_stride": 0.5719452477043349
+      }
+    },
+    {
+      "epochs": 500,
+      "stage_avgpool": {
+        "epoch": 480,
+        "Loss": 1.400423526763916,
+        "Recall macro": 0.7032765260224038,
+        "Precision macro": 0.6933778327353995,
+        "F1 macro": 0.690265319627667,
+        "Accuracy": 0.6984265734265734,
+        "dF1": 0.6683656813150562,
+        "hR": 0.6659989806589457,
+        "hP": 0.6707493049680349,
+        "Learning rate": 1.4817305972922672e-05
+      },
+      "last_conv_stride": {
+        "epoch": 453,
+        "Loss": 1.3409299850463867,
+        "Recall macro": 0.7017757402789622,
+        "Precision macro": 0.699750539140864,
+        "F1 macro": 0.6959211296901682,
+        "Accuracy": 0.7045454545454546,
+        "dF1": 0.6787708707086869,
+        "hR": 0.6719683233586532,
+        "hP": 0.6857125739569745,
+        "Learning rate": 3.640861624273034e-05
+      },
+      "last_50_mean": {
+        "stage_avgpool": 0.6931005834751776,
+        "last_conv_stride": 0.6916184178076783
+      }
+    }
+  ]
+}

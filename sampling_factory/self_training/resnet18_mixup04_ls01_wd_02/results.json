@@ -1,0 +1,94 @@
+{
+  "config": {
+    "architecture": "resnet18_multitask",
+    "head_mode": "parallel",
+    "mlp_hidden": null,
+    "aux_weights": {
+      "object_type": 0.0,
+      "arrangement_type": 0.0,
+      "difficulty": 0.0
+    },
+    "attr_sizes": {
+      "object_type": 6,
+      "arrangement_type": 2,
+      "difficulty": 3
+    },
+    "seed": 42,
+    "epochs": 500,
+    "image_size": 112,
+    "dropout": 0.0,
+    "weight_decay": 0.2,
+    "label_smoothing": 0.1,
+    "mixup_alpha": 0.4,
+    "mixup_off_last": 50,
+    "selection_metric": "Recall macro",
+    "validation_fold": 0,
+    "batch_size": 24,
+    "steps_per_epoch": 32,
+    "use_pseudo": true,
+    "pseudo_batch_size": 4,
+    "pseudo_loss_weight": 0.2,
+    "original_samples": 2287,
+    "pseudo_samples": 4000,
+    "validation_samples": 1144,
+    "num_classes": 30,
+    "lr_scheduler": {
+      "max_lr": 0.001,
+      "total_steps": 16000,
+      "pct_start": 0.1,
+      "anneal_strategy": "cos",
+      "cycle_momentum": false,
+      "div_factor": 10.0,
+      "final_div_factor": 10.0
+    },
+    "torch": "2.15.0+cu132",
+    "device": "cuda",
+    "train_csv_sha256": "879d9a44594646aab994a0b1b53936e5e64757180edc188b07c908aaede009bc",
+    "attributes_csv_sha256": "333dbe51f9afc8bdbdd8802a0dd801501bc0b2d3a2e59d54279545a5f22ee3da",
+    "pseudo_csv_sha256": "9e6bcafb0542db0cc44f250a457578fe3383fbf4466d660d2f62efcd5f582c09"
+  },
+  "stages": [
+    {
+      "epochs": 200,
+      "best": {
+        "Loss": 1.20548537060931,
+        "Recall macro": 0.6829745173454285,
+        "Precision macro": 0.6946342587471008,
+        "F1 macro": 0.6710951328277588,
+        "Accuracy": 0.6791958212852478,
+        "epoch": 196,
+        "Learning rate": 0.0007643730234551893
+      },
+      "last": {
+        "Loss": 1.1665371914843579,
+        "Recall macro": 0.650142252445221,
+        "Precision macro": 0.6973482966423035,
+        "F1 macro": 0.653574526309967,
+        "Accuracy": 0.6643356680870056,
+        "epoch": 200,
+        "Learning rate": 0.0007525
+      }
+    },
+    {
+      "epochs": 500,
+      "best": {
+        "Loss": 0.8899442482661534,
+        "Recall macro": 0.7775945663452148,
+        "Precision macro": 0.7823181748390198,
+        "F1 macro": 0.7730958461761475,
+        "Accuracy": 0.7823426723480225,
+        "epoch": 467,
+        "Learning rate": 2.3078443077785655e-05
+      },
+      "last": {
+        "Loss": 0.892520671124225,
+        "Recall macro": 0.769684374332428,
+        "Precision macro": 0.7691753506660461,
+        "F1 macro": 0.764367938041687,
+        "Accuracy": 0.7762237787246704,
+        "epoch": 500,
+        "Learning rate": 1e-05
+      }
+    }
+  ]
+}

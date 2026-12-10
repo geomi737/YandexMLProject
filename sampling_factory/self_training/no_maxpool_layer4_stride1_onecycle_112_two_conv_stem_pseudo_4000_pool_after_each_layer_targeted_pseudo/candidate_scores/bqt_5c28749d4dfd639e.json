@@ -1,0 +1,31 @@
+{
+  "scored": 99,
+  "candidates": [
+    {
+      "Id": "sf_bqt_5c28749d4dfd639e_8123_00007",
+      "bouquet_id": "bqt_5c28749d4dfd639e",
+      "Target": 24,
+      "box": [
+        509,
+        314,
+        578,
+        412
+      ],
+      "confidence": 0.8860282301902771,
+      "votes": 5
+    },
+    {
+      "Id": "sf_bqt_5c28749d4dfd639e_8123_00010",
+      "bouquet_id": "bqt_5c28749d4dfd639e",
+      "Target": 24,
+      "box": [
+        230,
+        102,
+        454,
+        253
+      ],
+      "confidence": 0.885049045085907,
+      "votes": 5
+    }
+  ]
+}

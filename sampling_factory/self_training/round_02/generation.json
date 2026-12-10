@@ -1,0 +1,24 @@
+{
+  "teacher_run": "confident_070",
+  "teacher_checkpoint_epochs": [
+    374,
+    440,
+    339,
+    496,
+    475
+  ],
+  "crop_seed": 43,
+  "min_confidence": 0.7,
+  "min_votes": 4,
+  "max_new_per_bouquet": 4,
+  "target_by_type": {
+    "mixed": 343,
+    "mono": 239
+  },
+  "new_by_type": {
+    "mixed": 343,
+    "mono": 239
+  },
+  "previous_crops": 582,
+  "total_crops": 1164
+}

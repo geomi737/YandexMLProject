@@ -1,0 +1,46 @@
+{
+  "targets": [
+    6,
+    1,
+    19,
+    24,
+    9,
+    12,
+    11
+  ],
+  "crop_seed": 8123,
+  "attempts_per_bouquet": 128,
+  "teacher_seeds": [
+    44,
+    45,
+    42,
+    43,
+    46
+  ],
+  "minimum_confidence": 0.85,
+  "minimum_votes": 4,
+  "limit_per_class": 100,
+  "limit_per_class_per_bouquet": 2,
+  "candidate_bouquets": 399,
+  "heldout_bouquets": 439,
+  "previous_csv_sha256": "9e6bcafb0542db0cc44f250a457578fe3383fbf4466d660d2f62efcd5f582c09",
+  "attempted_crops": 51072,
+  "scored_crops": 46105,
+  "passing_candidates": 777,
+  "new_crops": 319,
+  "total_crops": 4000,
+  "selected_bouquets": 188,
+  "new_by_tag": {
+    "standard": 69,
+    "new_bouquet": 250
+  },
+  "new_by_class": {
+    "6": 19,
+    "1": 69,
+    "19": 47,
+    "24": 55,
+    "9": 48,
+    "12": 45,
+    "11": 36
+  }
+}

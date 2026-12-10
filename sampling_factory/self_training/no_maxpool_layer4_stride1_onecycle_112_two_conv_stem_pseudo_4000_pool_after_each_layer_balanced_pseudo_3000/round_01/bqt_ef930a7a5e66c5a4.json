@@ -1,0 +1,626 @@
+{
+  "scored": 253,
+  "candidates": [
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00013",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        430,
+        128,
+        781,
+        376
+      ],
+      "confidence": 0.8556289076805115,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00021",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 0,
+      "box": [
+        612,
+        503,
+        769,
+        629
+      ],
+      "confidence": 0.9999443888664246,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00023",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        362,
+        385,
+        578,
+        575
+      ],
+      "confidence": 0.9994679689407349,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00045",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 0,
+      "box": [
+        451,
+        667,
+        621,
+        835
+      ],
+      "confidence": 0.9325551986694336,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00053",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 0,
+      "box": [
+        596,
+        477,
+        751,
+        600
+      ],
+      "confidence": 0.9998523592948914,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00073",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        426,
+        435,
+        587,
+        648
+      ],
+      "confidence": 0.8695603609085083,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00075",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 0,
+      "box": [
+        287,
+        616,
+        438,
+        729
+      ],
+      "confidence": 0.946168839931488,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00079",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 2,
+      "box": [
+        73,
+        269,
+        412,
+        537
+      ],
+      "confidence": 0.9037891626358032,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00088",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 0,
+      "box": [
+        296,
+        284,
+        394,
+        382
+      ],
+      "confidence": 0.996555745601654,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00101",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        393,
+        263,
+        571,
+        517
+      ],
+      "confidence": 0.9820144772529602,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00102",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        427,
+        64,
+        599,
+        323
+      ],
+      "confidence": 0.9596314430236816,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00108",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        321,
+        53,
+        660,
+        299
+      ],
+      "confidence": 0.9998535513877869,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00109",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 2,
+      "box": [
+        114,
+        386,
+        448,
+        680
+      ],
+      "confidence": 0.8709238171577454,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00116",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 2,
+      "box": [
+        112,
+        364,
+        366,
+        617
+      ],
+      "confidence": 0.9552241563796997,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00126",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        177,
+        303,
+        516,
+        644
+      ],
+      "confidence": 0.9989479184150696,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00132",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 2,
+      "box": [
+        70,
+        333,
+        281,
+        610
+      ],
+      "confidence": 0.9680637717247009,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00134",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        338,
+        38,
+        665,
+        327
+      ],
+      "confidence": 0.9996356964111328,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00145",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        427,
+        318,
+        676,
+        594
+      ],
+      "confidence": 0.9233648180961609,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00156",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        347,
+        53,
+        627,
+        346
+      ],
+      "confidence": 0.9992980360984802,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00158",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        370,
+        409,
+        585,
+        614
+      ],
+      "confidence": 0.9996945261955261,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00162",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        450,
+        133,
+        686,
+        341
+      ],
+      "confidence": 0.9259126782417297,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00163",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        307,
+        158,
+        699,
+        529
+      ],
+      "confidence": 0.9173709154129028,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00165",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 2,
+      "box": [
+        44,
+        366,
+        444,
+        727
+      ],
+      "confidence": 0.969848096370697,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00170",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        353,
+        128,
+        790,
+        490
+      ],
+      "confidence": 0.8866428732872009,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00177",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        387,
+        163,
+        740,
+        556
+      ],
+      "confidence": 0.8640810251235962,
+      "votes": 4,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00179",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 0,
+      "box": [
+        639,
+        424,
+        808,
+        598
+      ],
+      "confidence": 0.991537868976593,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00181",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 0,
+      "box": [
+        638,
+        453,
+        716,
+        582
+      ],
+      "confidence": 0.9692511558532715,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00185",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 0,
+      "box": [
+        569,
+        494,
+        787,
+        734
+      ],
+      "confidence": 0.9904562830924988,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00186",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        230,
+        108,
+        646,
+        527
+      ],
+      "confidence": 0.9892250895500183,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00202",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 2,
+      "box": [
+        582,
+        274,
+        831,
+        469
+      ],
+      "confidence": 0.9224315881729126,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00212",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 2,
+      "box": [
+        533,
+        214,
+        767,
+        440
+      ],
+      "confidence": 0.9326459169387817,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00218",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        268,
+        27,
+        568,
+        365
+      ],
+      "confidence": 0.9885541796684265,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00219",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 0,
+      "box": [
+        614,
+        510,
+        684,
+        617
+      ],
+      "confidence": 0.9846393465995789,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00225",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        237,
+        360,
+        584,
+        714
+      ],
+      "confidence": 0.9998014569282532,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00229",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        324,
+        103,
+        690,
+        438
+      ],
+      "confidence": 0.8721771240234375,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00231",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        446,
+        157,
+        665,
+        351
+      ],
+      "confidence": 0.8996233940124512,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00234",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 0,
+      "box": [
+        535,
+        154,
+        705,
+        338
+      ],
+      "confidence": 0.9246255159378052,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00236",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 0,
+      "box": [
+        609,
+        439,
+        750,
+        646
+      ],
+      "confidence": 0.9996688961982727,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00242",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 0,
+      "box": [
+        674,
+        516,
+        775,
+        679
+      ],
+      "confidence": 0.9614254236221313,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00244",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 15,
+      "box": [
+        256,
+        30,
+        558,
+        369
+      ],
+      "confidence": 0.9782568216323853,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00248",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 0,
+      "box": [
+        657,
+        450,
+        766,
+        632
+      ],
+      "confidence": 0.9492657780647278,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00250",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 2,
+      "box": [
+        464,
+        249,
+        682,
+        464
+      ],
+      "confidence": 0.927237331867218,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00253",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 0,
+      "box": [
+        615,
+        537,
+        726,
+        741
+      ],
+      "confidence": 0.9481642842292786,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_ef930a7a5e66c5a4_8510_00255",
+      "bouquet_id": "bqt_ef930a7a5e66c5a4",
+      "Target": 2,
+      "box": [
+        546,
+        330,
+        656,
+        452
+      ],
+      "confidence": 0.9761863946914673,
+      "votes": 5,
+      "proposal": "near_anchor"
+    }
+  ],
+  "classes": [
+    0,
+    2,
+    15
+  ]
+}

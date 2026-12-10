@@ -1,0 +1,228 @@
+{
+  "config": {
+    "dropout": 0.4,
+    "weight_decay": 0.0,
+    "epochs": 500,
+    "image_size": 112,
+    "batch_size": 24,
+    "steps_per_epoch": 32,
+    "learning_rate": 0.001,
+    "sampling_power": 0.75,
+    "validation_fold": 0,
+    "selection_metric": "Recall macro",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "train_csv_sha256": "879d9a44594646aab994a0b1b53936e5e64757180edc188b07c908aaede009bc",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "pseudo_batch_size": 4,
+    "pseudo_loss_weight": 0.2,
+    "new_samples_sha256": "9e6bcafb0542db0cc44f250a457578fe3383fbf4466d660d2f62efcd5f582c09",
+    "maxpool": "identity",
+    "layer4_stride": 1,
+    "lr_scheduler": {
+      "name": "OneCycleLR",
+      "max_lr": 0.001,
+      "total_steps": 16000,
+      "pct_start": 0.1,
+      "anneal_strategy": "cos",
+      "cycle_momentum": false,
+      "div_factor": 10.0,
+      "final_div_factor": 10.0
+    },
+    "stem": {
+      "kernels": [
+        3,
+        3
+      ],
+      "strides": [
+        1,
+        2
+      ],
+      "channels": [
+        3,
+        32,
+        64
+      ]
+    }
+  },
+  "baseline": {
+    "epochs_per_member": 500,
+    "ensemble": {
+      "Loss": 1.081755518913269,
+      "Recall macro": 0.7041299346606193,
+      "Precision macro": 0.689508669322871,
+      "F1 macro": 0.690429893137435,
+      "Accuracy": 0.7001748251748252,
+      "dF1": 0.6670049314413715,
+      "hR": 0.6701620980819287,
+      "hP": 0.6638773973917557
+    },
+    "members": [
+      {
+        "best_epoch": 398,
+        "checkpoint_score": 0.6744487222843202,
+        "validation": {
+          "Loss": 1.4716529846191406,
+          "Recall macro": 0.6744487222843202,
+          "Precision macro": 0.6746258413172129,
+          "F1 macro": 0.6628087045100708,
+          "Accuracy": 0.6695804195804196,
+          "dF1": 0.6401732293379052,
+          "hR": 0.6346822437153751,
+          "hP": 0.6457601073436627
+        }
+      },
+      {
+        "best_epoch": 371,
+        "checkpoint_score": 0.6732526586000411,
+        "validation": {
+          "Loss": 1.4266798496246338,
+          "Recall macro": 0.6732526586000411,
+          "Precision macro": 0.6547576213277209,
+          "F1 macro": 0.6555254632368973,
+          "Accuracy": 0.6564685314685315,
+          "dF1": 0.6246365877881758,
+          "hR": 0.6328073501264869,
+          "hP": 0.6166741776997399
+        }
+      },
+      {
+        "best_epoch": 489,
+        "checkpoint_score": 0.6784129842590592,
+        "validation": {
+          "Loss": 1.3564149141311646,
+          "Recall macro": 0.6784129842590592,
+          "Precision macro": 0.6815644263957155,
+          "F1 macro": 0.6704701236246914,
+          "Accuracy": 0.6800699300699301,
+          "dF1": 0.6474669755583019,
+          "hR": 0.6426206231199337,
+          "hP": 0.6523870173761792
+        }
+      },
+      {
+        "best_epoch": 308,
+        "checkpoint_score": 0.67101350730024,
+        "validation": {
+          "Loss": 1.3919450044631958,
+          "Recall macro": 0.67101350730024,
+          "Precision macro": 0.6550143540933671,
+          "F1 macro": 0.6544418610392458,
+          "Accuracy": 0.659965034965035,
+          "dF1": 0.6295595407942115,
+          "hR": 0.637814045195842,
+          "hP": 0.6215159996112767
+        }
+      },
+      {
+        "best_epoch": 402,
+        "checkpoint_score": 0.6712918556622371,
+        "validation": {
+          "Loss": 1.3444770574569702,
+          "Recall macro": 0.6712918556622371,
+          "Precision macro": 0.6673103656117865,
+          "F1 macro": 0.660473963528352,
+          "Accuracy": 0.6687062937062938,
+          "dF1": 0.628051187585106,
+          "hR": 0.618330403541638,
+          "hP": 0.6380825410484255
+        }
+      }
+    ]
+  },
+  "completed_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "ensemble": {
+    "Loss": 1.0931220054626465,
+    "Recall macro": 0.6999851404315687,
+    "Precision macro": 0.6975137133433141,
+    "F1 macro": 0.6926759320249486,
+    "Accuracy": 0.7027972027972028,
+    "dF1": 0.6685539248873463,
+    "hR": 0.6660387294493287,
+    "hP": 0.6710882127304019
+  },
+  "members": [
+    {
+      "best_epoch": 401,
+      "checkpoint_score": 0.685431448578034,
+      "validation": {
+        "Loss": 1.4255437850952148,
+        "Recall macro": 0.685431448578034,
+        "Precision macro": 0.6782686806543645,
+        "F1 macro": 0.673831779113427,
+        "Accuracy": 0.6800699300699301,
+        "dF1": 0.6474102605098682,
+        "hR": 0.6459876309153189,
+        "hP": 0.6488392054181533
+      }
+    },
+    {
+      "best_epoch": 461,
+      "checkpoint_score": 0.6802952601882448,
+      "validation": {
+        "Loss": 1.4284682273864746,
+        "Recall macro": 0.6802952601882448,
+        "Precision macro": 0.6785508891775277,
+        "F1 macro": 0.6731627866959082,
+        "Accuracy": 0.6888111888111889,
+        "dF1": 0.646352213931941,
+        "hR": 0.6387587571486807,
+        "hP": 0.6541284108453734
+      }
+    },
+    {
+      "best_epoch": 430,
+      "checkpoint_score": 0.6864955081133922,
+      "validation": {
+        "Loss": 1.3419792652130127,
+        "Recall macro": 0.6864955081133922,
+        "Precision macro": 0.6864452754833773,
+        "F1 macro": 0.6794632289951313,
+        "Accuracy": 0.6914335664335665,
+        "dF1": 0.6573197853849883,
+        "hR": 0.6531856370064778,
+        "hP": 0.6615066276666287
+      }
+    },
+    {
+      "best_epoch": 468,
+      "checkpoint_score": 0.6726850914057377,
+      "validation": {
+        "Loss": 1.4446280002593994,
+        "Recall macro": 0.6726850914057377,
+        "Precision macro": 0.6641639106241897,
+        "F1 macro": 0.6603871571296831,
+        "Accuracy": 0.666083916083916,
+        "dF1": 0.6411397072552486,
+        "hR": 0.6419611594715183,
+        "hP": 0.6403203829721353
+      }
+    },
+    {
+      "best_epoch": 391,
+      "checkpoint_score": 0.683561713164138,
+      "validation": {
+        "Loss": 1.2810697555541992,
+        "Recall macro": 0.683561713164138,
+        "Precision macro": 0.6820686817494185,
+        "F1 macro": 0.676272765312721,
+        "Accuracy": 0.6879370629370629,
+        "dF1": 0.6532673865179853,
+        "hR": 0.6484262661945401,
+        "hP": 0.6581813694924219
+      }
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "config": {
+    "dropout": 0.4,
+    "weight_decay": 0.0,
+    "epochs": 500,
+    "image_size": 112,
+    "batch_size": 24,
+    "steps_per_epoch": 32,
+    "learning_rate": 0.001,
+    "sampling_power": 0.75,
+    "validation_fold": 0,
+    "selection_metric": "Recall macro",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "train_csv_sha256": "879d9a44594646aab994a0b1b53936e5e64757180edc188b07c908aaede009bc",
+    "seeds": [
+      42
+    ],
+    "pseudo_batch_size": 4,
+    "pseudo_loss_weight": 0.2,
+    "new_samples_sha256": "9e6bcafb0542db0cc44f250a457578fe3383fbf4466d660d2f62efcd5f582c09",
+    "maxpool": "identity",
+    "layer4_stride": 1,
+    "lr_scheduler": {
+      "name": "OneCycleLR",
+      "max_lr": 0.001,
+      "total_steps": 16000,
+      "pct_start": 0.1,
+      "anneal_strategy": "cos",
+      "cycle_momentum": false,
+      "div_factor": 10.0,
+      "final_div_factor": 10.0
+    },
+    "stem": {
+      "kernels": [
+        3,
+        3
+      ],
+      "strides": [
+        1,
+        1
+      ],
+      "channels": [
+        3,
+        32,
+        64
+      ]
+    },
+    "layer2_stride": 1,
+    "layer3_stride": 1,
+    "stage_pooling": {
+      "kind": "avg",
+      "kernel_size": 2,
+      "stride": 2,
+      "after": [
+        "layer1",
+        "layer2",
+        "layer3",
+        "layer4"
+      ]
+    },
+    "train_preprocessing": {
+      "reference_notebook": "moe_branch.ipynb",
+      "opencv_version": "5.0.0",
+      "resize": "opencv_inter_linear_stretch",
+      "size": [
+        112,
+        112
+      ],
+      "color": "RGB",
+      "normalization": [
+        0,
+        1
+      ],
+      "augmentation": [
+        "horizontal_flip",
+        "affine",
+        "color_jitter"
+      ],
+      "cached_tensors": "cuda",
+      "applies_to": [
+        "labeled",
+        "pseudo"
+      ]
+    }
+  },
+  "baseline_dir": "no_maxpool_layer4_stride1_onecycle_112_two_conv_stem_pseudo_4000_pool_after_each_layer",
+  "original_training_samples": 2287,
+  "generated_training_samples": 4000,
+  "validation_samples": 1144,
+  "stages": [
+    {
+      "epochs": 60,
+      "baseline": {
+        "epoch": 60,
+        "Loss": 2.2310221195220947,
+        "Recall macro": 0.3536448634953042,
+        "Precision macro": 0.4609964252079821,
+        "F1 macro": 0.3523752980075822,
+        "Accuracy": 0.38461538461538464,
+        "dF1": 2.8997042764742553e-05,
+        "hR": 2.8996457673011406e-05,
+        "hP": 2.8997627884491325e-05,
+        "Learning rate": 0.000998794204878613
+      },
+      "moe_preprocess": {
+        "epoch": 49,
+        "Loss": 3.3911538124084473,
+        "Recall macro": 0.17612322720464957,
+        "Precision macro": 0.2385154270045368,
+        "F1 macro": 0.15196871318260863,
+        "Accuracy": 0.16346153846153846,
+        "dF1": 3.999800640189285e-06,
+        "hR": 3.999776582384169e-06,
+        "hP": 3.999824701158332e-06,
+        "Learning rate": 0.0009991109171519907
+      },
+      "last_50_mean": {
+        "baseline": 0.2495852287507749,
+        "moe_preprocess": 0.10344656293000394
+      }
+    },
+    {
+      "epochs": 200,
+      "baseline": {
+        "epoch": 199,
+        "Loss": 1.5058434009552002,
+        "Recall macro": 0.6324998826292275,
+        "Precision macro": 0.628041750231983,
+        "F1 macro": 0.6063766427768605,
+        "Accuracy": 0.625,
+        "dF1": 0.5736268800732641,
+        "hR": 0.5592262338526104,
+        "hP": 0.5887889331717868,
+        "Learning rate": 0.0007554867132399761
+      },
+      "moe_preprocess": {
+        "epoch": 167,
+        "Loss": 3.2317655086517334,
+        "Recall macro": 0.3976700205162228,
+        "Precision macro": 0.49458362177933907,
+        "F1 macro": 0.39634846261197065,
+        "Accuracy": 0.3968531468531469,
+        "dF1": 0.2779633802565463,
+        "hR": 0.2427663605273462,
+        "hP": 0.3250982611905827,
+        "Learning rate": 0.0008438508174347009
+      },
+      "last_50_mean": {
+        "baseline": 0.5846309600551607,
+        "moe_preprocess": 0.33497212090243755
+      }
+    },
+    {
+      "epochs": 500,
+      "baseline": {
+        "epoch": 480,
+        "Loss": 1.400423526763916,
+        "Recall macro": 0.7032765260224038,
+        "Precision macro": 0.6933778327353995,
+        "F1 macro": 0.690265319627667,
+        "Accuracy": 0.6984265734265734,
+        "dF1": 0.6683656813150562,
+        "hR": 0.6659989806589457,
+        "hP": 0.6707493049680349,
+        "Learning rate": 1.4817305972922672e-05
+      },
+      "moe_preprocess": {
+        "epoch": 320,
+        "Loss": 3.0413262844085693,
+        "Recall macro": 0.49425107384535405,
+        "Precision macro": 0.506266536497186,
+        "F1 macro": 0.47498817107611896,
+        "Accuracy": 0.5043706293706294,
+        "dF1": 0.3575928337370855,
+        "hR": 0.2943986313439525,
+        "hP": 0.45533472016291426,
+        "Learning rate": 0.0003520365877844011
+      },
+      "last_50_mean": {
+        "baseline": 0.6931005834751776,
+        "moe_preprocess": 0.4738962495585908
+      }
+    }
+  ]
+}

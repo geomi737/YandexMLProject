@@ -1,0 +1,106 @@
+{
+  "scored": 255,
+  "candidates": [
+    {
+      "Id": "sf_bqt_e94ff10bdcfa639d_8510_00127",
+      "bouquet_id": "bqt_e94ff10bdcfa639d",
+      "Target": 28,
+      "box": [
+        659,
+        1147,
+        1477,
+        1758
+      ],
+      "confidence": 0.9361580014228821,
+      "votes": 5,
+      "proposal": "random"
+    },
+    {
+      "Id": "sf_bqt_e94ff10bdcfa639d_8510_00173",
+      "bouquet_id": "bqt_e94ff10bdcfa639d",
+      "Target": 28,
+      "box": [
+        598,
+        510,
+        1530,
+        1419
+      ],
+      "confidence": 0.9189982414245605,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_e94ff10bdcfa639d_8510_00186",
+      "bouquet_id": "bqt_e94ff10bdcfa639d",
+      "Target": 28,
+      "box": [
+        663,
+        818,
+        1953,
+        2012
+      ],
+      "confidence": 0.9459010362625122,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_e94ff10bdcfa639d_8510_00207",
+      "bouquet_id": "bqt_e94ff10bdcfa639d",
+      "Target": 28,
+      "box": [
+        1739,
+        1044,
+        2362,
+        1628
+      ],
+      "confidence": 0.8622208833694458,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_e94ff10bdcfa639d_8510_00223",
+      "bouquet_id": "bqt_e94ff10bdcfa639d",
+      "Target": 28,
+      "box": [
+        618,
+        548,
+        1707,
+        1431
+      ],
+      "confidence": 0.9744741320610046,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_e94ff10bdcfa639d_8510_00232",
+      "bouquet_id": "bqt_e94ff10bdcfa639d",
+      "Target": 28,
+      "box": [
+        533,
+        703,
+        1969,
+        1922
+      ],
+      "confidence": 0.9390762448310852,
+      "votes": 5,
+      "proposal": "near_anchor"
+    },
+    {
+      "Id": "sf_bqt_e94ff10bdcfa639d_8510_00241",
+      "bouquet_id": "bqt_e94ff10bdcfa639d",
+      "Target": 28,
+      "box": [
+        869,
+        1071,
+        1707,
+        1762
+      ],
+      "confidence": 0.9721357226371765,
+      "votes": 5,
+      "proposal": "near_anchor"
+    }
+  ],
+  "classes": [
+    28
+  ]
+}

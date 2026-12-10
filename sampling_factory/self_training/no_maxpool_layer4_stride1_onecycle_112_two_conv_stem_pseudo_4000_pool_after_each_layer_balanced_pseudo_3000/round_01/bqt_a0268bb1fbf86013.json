@@ -1,0 +1,22 @@
+{
+  "scored": 256,
+  "candidates": [
+    {
+      "Id": "sf_bqt_a0268bb1fbf86013_8510_00000",
+      "bouquet_id": "bqt_a0268bb1fbf86013",
+      "Target": 6,
+      "box": [
+        294,
+        126,
+        382,
+        234
+      ],
+      "confidence": 0.9468713998794556,
+      "votes": 5,
+      "proposal": "random"
+    }
+  ],
+  "classes": [
+    6
+  ]
+}

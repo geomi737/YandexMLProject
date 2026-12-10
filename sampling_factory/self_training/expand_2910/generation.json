@@ -1,0 +1,29 @@
+{
+  "teacher_run": "round_02",
+  "retained_run": "round_03",
+  "teacher_checkpoint_epochs": [
+    470,
+    499,
+    398,
+    473,
+    375
+  ],
+  "crop_seed": 45,
+  "crop_seeds": [
+    45,
+    46
+  ],
+  "min_confidence": 0.7,
+  "min_votes": 4,
+  "max_new_per_bouquet": 8,
+  "target_by_type": {
+    "mixed": 686,
+    "mono": 478
+  },
+  "new_by_type": {
+    "mixed": 686,
+    "mono": 478
+  },
+  "previous_crops": 1746,
+  "total_crops": 2910
+}
