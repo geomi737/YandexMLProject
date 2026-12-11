@@ -1,0 +1,11 @@
+{
+  "recipe": "half_se800_prior_only",
+  "candidates": 270,
+  "fixed": 21,
+  "lost": 22,
+  "changed_test": 68,
+  "delta_interval": [
+    -0.0014664019001951866,
+    0.02082315586467751
+  ]
+}

@@ -20,11 +20,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from ansamble_experiment.experiment import (
+from sampling_factory.multitask_support import (
     BATCH_SIZE, BEST_METRIC, Flowers, LEARNING_RATE, PADDING, SAMPLING_POWER, STEPS_PER_EPOCH,
+    cache_validation, write_json, make_model_pool_after_each_layer,
 )
-from ansamble_experiment.overfix_experiment import cache_validation, write_json
-from sampling_factory.no_maxpool import make_model_pool_after_each_layer
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = (
@@ -32,6 +31,9 @@ DATA_DIR = (
     / "bouquet30_kaggle_participants"
 )
 PSEUDO_DIR = ROOT / "self_training" / "latest_pseudo"
+# Git on Windows can check out the relative symlink as a plain text file.
+if PSEUDO_DIR.is_file():
+    PSEUDO_DIR = (PSEUDO_DIR.parent / PSEUDO_DIR.read_text().strip()).resolve()
 OUTPUT_DIR = ROOT / "self_training" / "resnet18_multitask_residual_mlp_wd_02"
 
 SEED = 42
@@ -97,6 +99,8 @@ class MultiTaskResNet18(nn.Module):
         total_aux = sum(attr_sizes.values())
         if head_mode == "parallel":
             self.cond_mlp = None
+        elif head_mode == "linear":
+            self.cond_mlp = nn.Linear(feat_dim + total_aux, num_classes)
         elif head_mode in ("mlp", "residual-mlp"):
             self.cond_mlp = nn.Sequential(
                 nn.Linear(feat_dim + total_aux, mlp_hidden),
@@ -127,7 +131,7 @@ class MultiTaskResNet18(nn.Module):
         else:
             aux_probs = torch.cat([F.softmax(aux_logits[name], dim=1) for name in self.attr_names], dim=1)
             cond_input = torch.cat((feat, aux_probs), dim=1)
-            if self.head_mode == "mlp":
+            if self.head_mode in ("mlp", "linear"):
                 class_logits = self.cond_mlp(cond_input)
             else:
                 class_logits = self.backbone.fc(feat) + self.cond_mlp(cond_input)
@@ -217,7 +221,7 @@ def load_multitask_data(data_dir: Path, image_size: int):
     train_df = pd.read_csv(data_dir / "train.csv")
     attr_df = pd.read_csv(data_dir / "train_attributes.csv")
     classes = pd.read_csv(data_dir / "classes.csv").sort_values("Target").Target.tolist()
-    merged = train_df.merge(attr_df, on="Id", how="inner")
+    merged = train_df.merge(attr_df, on="Id", how="inner", validate="one_to_one")
     if len(merged) != len(train_df):
         raise ValueError("train.csv and train_attributes.csv IDs do not match 1-to-1.")
 
@@ -260,6 +264,7 @@ def run(
     use_pseudo: bool = True,
     num_workers: int = 6,
     use_bf16: bool = True,
+    se: bool = False,
 ):
     if device.type == "cuda":
         torch.set_float32_matmul_precision("high")
@@ -303,7 +308,7 @@ def run(
     config = {
         "architecture": "resnet18_multitask",
         "head_mode": head_mode,
-        "mlp_hidden": mlp_hidden if head_mode != "parallel" else None,
+        "mlp_hidden": mlp_hidden if head_mode in ("mlp", "residual-mlp") else None,
         "aux_weights": aux_weight_map,
         "attr_sizes": attr_sizes,
         "seed": SEED,
@@ -334,6 +339,8 @@ def run(
     }
     if cutmix_alpha > 0.0:
         config["cutmix_alpha"] = cutmix_alpha
+    if se:
+        config["se"] = True
 
     output_dir.mkdir(parents=True, exist_ok=True)
     results_path = output_dir / "results.json"
@@ -350,7 +357,11 @@ def run(
 
     model = MultiTaskResNet18(
         num_classes, attr_sizes, SEED, dropout=dropout, head_mode=head_mode, mlp_hidden=mlp_hidden,
-    ).to(device=device, memory_format=torch.channels_last)
+    )
+    if se:
+        from sampling_factory.sweep_models import add_se
+        add_se(model.backbone)
+    model.to(device=device, memory_format=torch.channels_last)
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=LEARNING_RATE, weight_decay=weight_decay, fused=(device.type == "cuda"),
     )
@@ -495,6 +506,12 @@ def run(
             tmp = checkpoint_path.with_suffix(".pt.tmp")
             torch.save(state, tmp)
             tmp.replace(checkpoint_path)
+            if epoch > epochs - 100:
+                # Keep the late checkpoints for a prediction ensemble.
+                snapshot = output_dir / f"epoch_{epoch}.pt"
+                tmp = snapshot.with_suffix(".pt.tmp")
+                torch.save(state["model"], tmp)
+                tmp.replace(snapshot)
 
         if epoch in stage_targets and epoch not in completed_stages:
             history = metrics["val"][:epoch]
@@ -520,7 +537,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
-    parser.add_argument("--head", choices=("residual-mlp", "mlp", "parallel"), default="residual-mlp")
+    parser.add_argument("--head", choices=("residual-mlp", "mlp", "linear", "parallel"), default="residual-mlp")
+    parser.add_argument("--se", action="store_true", help="Add channel attention after each residual block")
+    parser.add_argument("--multitask", action="store_true",
+                        help="Feed supervised attribute probabilities into the species head. With --head parallel, use a conditioned linear head.")
     parser.add_argument("--mlp-hidden", type=int, default=128)
     parser.add_argument("--aux-weights", type=parse_aux_weights, default=DEFAULT_AUX_WEIGHTS,
                         help="Comma-separated weights for object_type,arrangement_type,difficulty (default: 0.2,0.1,0.1)")
@@ -535,6 +555,11 @@ def main():
     parser.add_argument("--workers", type=int, default=6, help="DataLoader num_workers for train (default: 6)")
     parser.add_argument("--no-bf16", dest="use_bf16", action="store_false", help="Disable bfloat16 autocast")
     args = parser.parse_args()
+    if args.multitask:
+        if not all(args.aux_weights):
+            parser.error("--multitask needs three positive --aux-weights (or omit --aux-weights for defaults)")
+        if args.head == "parallel":
+            args.head = "linear"
     if not torch.cuda.is_available():
         raise SystemExit("CUDA is unavailable.")
     run(
@@ -543,7 +568,7 @@ def main():
         epochs=args.epochs, dropout=args.dropout, weight_decay=args.weight_decay,
         label_smoothing=args.label_smoothing, mixup_alpha=args.mixup,
         cutmix_alpha=args.cutmix, mixup_off_last=args.mixup_off_last, use_pseudo=args.use_pseudo,
-        num_workers=args.workers, use_bf16=args.use_bf16,
+        num_workers=args.workers, use_bf16=args.use_bf16, se=args.se,
     )
 
 
