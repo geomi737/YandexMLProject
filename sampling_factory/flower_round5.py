@@ -20,6 +20,10 @@ from .flower_sweep import OUT, D, ba, frames
 from .sweep_report import report
 
 WORK = ROOT / "flower_round5"
+EXPERIMENTS = {
+    "fixed": "resnet18_zoom_color_tta_source_gate_fixed",
+    "crossfit": "resnet18_source_gated_texture_blend_bouquet_crossfit",
+}
 
 
 def validate_fit_ids(folder, tr, v, t):
@@ -232,7 +236,9 @@ def replay(fold):
                 and t.Id.is_unique
                 and submission.Target.between(0, 29).all()
             )
-            submission.to_csv(WORK / f"submission_{protocol}.csv", index=False)
+            val_ba = 100 * ba(v.Target, prob[: len(v)].argmax(1))
+            filename = f"submission_{EXPERIMENTS[protocol]}_valBA{val_ba:.2f}.csv"
+            submission.to_csv(WORK / filename, index=False)
     baseline = ba(v.Target, fixed[: len(v)].argmax(1))
     score = ba(v.Target, new[: len(v)].argmax(1))
     return {

@@ -5,8 +5,8 @@ The metric is balanced accuracy across 30 classes on 1,144 fold-0 crops from
 
 | Protocol | Control | Selected | Correct | Standard subset | Corrected / lost | Changed test labels |
 |---|---:|---:|---:|---:|---:|---:|
-| [Fixed holdout](round5_results/submission_fixed.csv) | 82.97% | 83.07% | 939 | 71.62% | 8 / 6 | 20 |
-| [Group cross-fitting](round5_results/submission_crossfit.csv) | 83.98% | 84.11% | 953 | 73.50% | 3 / 2 | 3 |
+| [Fixed holdout](round5_results/submission_resnet18_zoom_color_tta_source_gate_fixed_valBA83.07.csv) | 82.97% | 83.07% | 939 | 71.62% | 8 / 6 | 20 |
+| [Group cross-fitting](round5_results/submission_resnet18_source_gated_texture_blend_bouquet_crossfit_valBA84.11.csv) | 83.98% | 84.11% | 953 | 73.50% | 3 / 2 | 3 |
 
 The [comparison](round5_results/comparison.csv) contains 155 fixed and 229 grouped entries, including controls and several equivalent blends. Both winners were selected on the same fold used in prior rounds. Grouped calibration and adaptation can use labelled flowers from other validation bouquets. Each predicted bouquet is held out of its corresponding fit. Final grouped models use all available labelled groups for test inference.
 
