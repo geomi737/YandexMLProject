@@ -1,0 +1,8 @@
+{
+  "backbone": "resnet18",
+  "val_fold": 0,
+  "epochs": 250,
+  "image_size": 160,
+  "best_epoch": 250,
+  "best_map": 0.4407375188994533
+}

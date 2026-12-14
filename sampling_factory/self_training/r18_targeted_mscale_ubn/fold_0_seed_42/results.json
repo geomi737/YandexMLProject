@@ -1,0 +1,58 @@
+{
+  "config": {
+    "architecture": "resnet18_multitask",
+    "head_mode": "parallel",
+    "mlp_hidden": null,
+    "aux_weights": {
+      "object_type": 0.1,
+      "arrangement_type": 0.0,
+      "difficulty": 0.0
+    },
+    "attr_sizes": {
+      "object_type": 6,
+      "arrangement_type": 2,
+      "difficulty": 3
+    },
+    "seed": 42,
+    "epochs": 800,
+    "image_size": 112,
+    "dropout": 0.0,
+    "weight_decay": 0.2,
+    "label_smoothing": 0.1,
+    "mixup_alpha": 0.4,
+    "mixup_off_last": 60,
+    "selection_metric": "Recall macro",
+    "validation_fold": 0,
+    "batch_size": 24,
+    "steps_per_epoch": 32,
+    "use_pseudo": true,
+    "pseudo_batch_size": 12,
+    "pseudo_loss_weight": 0.5,
+    "original_samples": 2287,
+    "pseudo_samples": 5518,
+    "validation_samples": 1144,
+    "num_classes": 30,
+    "lr_scheduler": {
+      "max_lr": 0.001,
+      "total_steps": 25600,
+      "pct_start": 0.1,
+      "anneal_strategy": "cos",
+      "cycle_momentum": false,
+      "div_factor": 10.0,
+      "final_div_factor": 10.0
+    },
+    "torch": "2.15.0+cu132",
+    "device": "cuda",
+    "train_csv_sha256": "879d9a44594646aab994a0b1b53936e5e64757180edc188b07c908aaede009bc",
+    "attributes_csv_sha256": "333dbe51f9afc8bdbdd8802a0dd801501bc0b2d3a2e59d54279545a5f22ee3da",
+    "pseudo_csv_sha256": "d837b7e5e6f7d6ebd455835cdabb767484ebd164c6fdc07fefe94ac28306b607",
+    "cutmix_alpha": 1.0,
+    "multi_scale": [
+      96,
+      112,
+      128
+    ],
+    "unified_pseudo_bn": true
+  },
+  "stages": []
+}

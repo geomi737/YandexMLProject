@@ -102,6 +102,22 @@ def make_model_pool_after_each_layer(num_classes, seed, *, dropout):
     return model
 
 
+def make_resnet34_pool_after_each_layer(num_classes, seed, *, dropout):
+    torch.manual_seed(seed)
+    model = ResNet(BasicBlockWithDropout, [3, 4, 6, 3], num_classes=num_classes)
+    for layer in model.modules():
+        if isinstance(layer, nn.Dropout):
+            layer.p = dropout
+    model.maxpool = nn.Identity()
+    _set_two_conv_stem(model)
+    model.conv1[-1].stride = (1, 1)
+    for stage in (model.layer2, model.layer3, model.layer4):
+        _remove_block_downsampling(stage[0])
+    for stage in (model.layer1, model.layer2, model.layer3, model.layer4):
+        stage.add_module("avgpool", nn.AvgPool2d(kernel_size=2, stride=2))
+    return model
+
+
 def make_model_with_leaky_relu(num_classes, seed, *, dropout, model_factory=make_model_pool_after_each_layer):
     model = model_factory(num_classes, seed, dropout=dropout)
     for name, module in model.named_modules():

@@ -1,0 +1,386 @@
+
+========== Training fold=0 seed=42 -> sampling_factory/self_training/ensemble_3fold_r18_round3/fold_0_seed_42 ==========
+multitask resnet18 (parallel) · img 112 · fold 0 · params 11,207,497 · seed 42 · wd 0.2 · ls 0.1 · mixup 0.4 · cutmix 1 · bf16 True · compile True · val_from 500 · workers 6 · aux {'object_type': 0.1, 'arrangement_type': 0.0, 'difficulty': 0.0} · train 2287 + 2650 pseudo · val 1144 · start ep 1/800
+In file included from /usr/include/python3.14/Python.h:14,
+                 from /home/lesh/Projects/YandexMLProject/cnn_lesh_practice/.venv/lib/python3.14/site-packages/triton/backends/nvidia/driver.c:9:
+/usr/include/python3.14/pyconfig.h:2031:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 2031 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/lesh/Projects/YandexMLProject/cnn_lesh_practice/.venv/lib/python3.14/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /home/lesh/Projects/YandexMLProject/cnn_lesh_practice/.venv/lib/python3.14/site-packages/triton/backends/nvidia/driver.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+/home/lesh/Projects/YandexMLProject/cnn_lesh_practice/.venv/lib/python3.14/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+seed 42 · epoch 1/800 · val BA skip · trn BA 10.44% · best — · lr 0.0001
+seed 42 · epoch 10/800 · val BA skip · trn BA 22.24% · best — · lr 0.000134
+seed 42 · epoch 20/800 · val BA skip · trn BA 26.68% · best — · lr 0.000232
+seed 42 · epoch 30/800 · val BA skip · trn BA 27.76% · best — · lr 0.000377
+seed 42 · epoch 40/800 · val BA skip · trn BA 32.44% · best — · lr 0.00055
+seed 42 · epoch 50/800 · val BA skip · trn BA 29.73% · best — · lr 0.000722
+seed 42 · epoch 60/800 · val BA skip · trn BA 32.46% · best — · lr 0.000868
+seed 42 · epoch 70/800 · val BA skip · trn BA 39.41% · best — · lr 0.000966
+seed 42 · epoch 80/800 · val BA skip · trn BA 46.16% · best — · lr 0.001
+seed 42 · epoch 90/800 · val BA skip · trn BA 50.85% · best — · lr 0.001
+seed 42 · epoch 100/800 · val BA skip · trn BA 52.23% · best — · lr 0.000998
+seed 42 · epoch 110/800 · val BA skip · trn BA 60.64% · best — · lr 0.000996
+seed 42 · epoch 120/800 · val BA skip · trn BA 59.67% · best — · lr 0.000992
+seed 42 · epoch 130/800 · val BA skip · trn BA 63.52% · best — · lr 0.000988
+seed 42 · epoch 140/800 · val BA skip · trn BA 64.95% · best — · lr 0.000983
+seed 42 · epoch 150/800 · val BA skip · trn BA 70.05% · best — · lr 0.000977
+seed 42 · epoch 160/800 · val BA skip · trn BA 68.30% · best — · lr 0.00097
+seed 42 · epoch 170/800 · val BA skip · trn BA 77.35% · best — · lr 0.000962
+seed 42 · epoch 180/800 · val BA skip · trn BA 82.35% · best — · lr 0.000954
+seed 42 · epoch 190/800 · val BA skip · trn BA 68.13% · best — · lr 0.000944
+seed 42 · epoch 200/800 · val BA 66.81% · trn BA 76.45% · best 66.81% (ep 200) · lr 0.000934
+Stage 200: best 66.81% at epoch 200 · last 66.81%
+seed 42 · epoch 210/800 · val BA skip · trn BA 74.32% · best 66.81% (ep 200) · lr 0.000922
+seed 42 · epoch 220/800 · val BA skip · trn BA 72.14% · best 66.81% (ep 200) · lr 0.00091
+seed 42 · epoch 230/800 · val BA skip · trn BA 77.24% · best 66.81% (ep 200) · lr 0.000898
+seed 42 · epoch 240/800 · val BA skip · trn BA 78.07% · best 66.81% (ep 200) · lr 0.000884
+seed 42 · epoch 250/800 · val BA skip · trn BA 80.34% · best 66.81% (ep 200) · lr 0.00087
+seed 42 · epoch 260/800 · val BA skip · trn BA 87.01% · best 66.81% (ep 200) · lr 0.000855
+seed 42 · epoch 270/800 · val BA skip · trn BA 79.01% · best 66.81% (ep 200) · lr 0.000839
+seed 42 · epoch 280/800 · val BA skip · trn BA 86.35% · best 66.81% (ep 200) · lr 0.000823
+seed 42 · epoch 290/800 · val BA skip · trn BA 82.22% · best 66.81% (ep 200) · lr 0.000806
+seed 42 · epoch 300/800 · val BA skip · trn BA 82.33% · best 66.81% (ep 200) · lr 0.000789
+seed 42 · epoch 310/800 · val BA skip · trn BA 87.55% · best 66.81% (ep 200) · lr 0.000771
+seed 42 · epoch 320/800 · val BA skip · trn BA 84.88% · best 66.81% (ep 200) · lr 0.000753
+seed 42 · epoch 330/800 · val BA skip · trn BA 91.86% · best 66.81% (ep 200) · lr 0.000734
+seed 42 · epoch 340/800 · val BA skip · trn BA 88.53% · best 66.81% (ep 200) · lr 0.000714
+seed 42 · epoch 350/800 · val BA skip · trn BA 87.60% · best 66.81% (ep 200) · lr 0.000694
+seed 42 · epoch 360/800 · val BA skip · trn BA 87.58% · best 66.81% (ep 200) · lr 0.000674
+seed 42 · epoch 370/800 · val BA skip · trn BA 88.35% · best 66.81% (ep 200) · lr 0.000654
+seed 42 · epoch 380/800 · val BA skip · trn BA 90.03% · best 66.81% (ep 200) · lr 0.000633
+seed 42 · epoch 390/800 · val BA skip · trn BA 85.73% · best 66.81% (ep 200) · lr 0.000612
+seed 42 · epoch 400/800 · val BA skip · trn BA 90.72% · best 66.81% (ep 200) · lr 0.000591
+seed 42 · epoch 410/800 · val BA skip · trn BA 87.83% · best 66.81% (ep 200) · lr 0.00057
+seed 42 · epoch 420/800 · val BA skip · trn BA 84.84% · best 66.81% (ep 200) · lr 0.000548
+seed 42 · epoch 430/800 · val BA skip · trn BA 89.56% · best 66.81% (ep 200) · lr 0.000527
+seed 42 · epoch 440/800 · val BA skip · trn BA 86.09% · best 66.81% (ep 200) · lr 0.000505
+seed 42 · epoch 450/800 · val BA skip · trn BA 91.90% · best 66.81% (ep 200) · lr 0.000483
+seed 42 · epoch 460/800 · val BA skip · trn BA 90.06% · best 66.81% (ep 200) · lr 0.000462
+seed 42 · epoch 470/800 · val BA skip · trn BA 93.36% · best 66.81% (ep 200) · lr 0.00044
+seed 42 · epoch 480/800 · val BA skip · trn BA 91.89% · best 66.81% (ep 200) · lr 0.000419
+seed 42 · epoch 490/800 · val BA skip · trn BA 86.59% · best 66.81% (ep 200) · lr 0.000398
+seed 42 · epoch 500/800 · val BA 73.21% · trn BA 84.80% · best 73.21% (ep 500) · lr 0.000377
+seed 42 · epoch 510/800 · val BA 74.20% · trn BA 89.57% · best 75.02% (ep 509) · lr 0.000356
+seed 42 · epoch 520/800 · val BA 74.53% · trn BA 87.16% · best 75.53% (ep 516) · lr 0.000336
+seed 42 · epoch 530/800 · val BA 74.90% · trn BA 87.86% · best 75.53% (ep 516) · lr 0.000316
+seed 42 · epoch 540/800 · val BA 73.65% · trn BA 91.59% · best 75.53% (ep 516) · lr 0.000296
+seed 42 · epoch 550/800 · val BA 74.13% · trn BA 85.59% · best 75.69% (ep 543) · lr 0.000276
+seed 42 · epoch 560/800 · val BA 75.24% · trn BA 89.46% · best 76.37% (ep 554) · lr 0.000258
+seed 42 · epoch 570/800 · val BA 74.02% · trn BA 88.58% · best 76.51% (ep 561) · lr 0.000239
+seed 42 · epoch 580/800 · val BA 74.45% · trn BA 91.42% · best 76.75% (ep 579) · lr 0.000221
+seed 42 · epoch 590/800 · val BA 75.01% · trn BA 93.24% · best 77.42% (ep 585) · lr 0.000204
+seed 42 · epoch 600/800 · val BA 75.22% · trn BA 96.64% · best 77.42% (ep 585) · lr 0.000187
+seed 42 · epoch 610/800 · val BA 76.52% · trn BA 91.84% · best 77.42% (ep 585) · lr 0.000171
+seed 42 · epoch 620/800 · val BA 76.32% · trn BA 88.13% · best 77.87% (ep 615) · lr 0.000155
+seed 42 · epoch 630/800 · val BA 77.63% · trn BA 95.42% · best 78.18% (ep 629) · lr 0.00014
+seed 42 · epoch 640/800 · val BA 76.86% · trn BA 86.46% · best 78.18% (ep 629) · lr 0.000126
+seed 42 · epoch 650/800 · val BA 76.58% · trn BA 89.71% · best 78.18% (ep 629) · lr 0.000112
+seed 42 · epoch 660/800 · val BA 77.22% · trn BA 94.95% · best 78.89% (ep 658) · lr 9.95e-05
+seed 42 · epoch 670/800 · val BA 77.19% · trn BA 92.62% · best 78.89% (ep 658) · lr 8.75e-05
+seed 42 · epoch 680/800 · val BA 77.36% · trn BA 90.27% · best 78.89% (ep 658) · lr 7.63e-05
+seed 42 · epoch 690/800 · val BA 75.85% · trn BA 88.75% · best 78.89% (ep 658) · lr 6.59e-05
+seed 42 · epoch 700/800 · val BA 76.20% · trn BA 92.71% · best 78.89% (ep 658) · lr 5.64e-05
+seed 42 · epoch 710/800 · val BA 75.55% · trn BA 88.45% · best 78.89% (ep 658) · lr 4.77e-05
+seed 42 · epoch 720/800 · val BA 76.99% · trn BA 92.18% · best 78.89% (ep 658) · lr 3.99e-05
+seed 42 · epoch 730/800 · val BA 77.23% · trn BA 91.91% · best 78.89% (ep 658) · lr 3.29e-05
+seed 42 · epoch 740/800 · val BA 77.65% · trn BA 93.38% · best 78.89% (ep 658) · lr 2.69e-05
+seed 42 · epoch 750/800 · val BA 76.89% · trn BA 100.00% · best 78.89% (ep 658) · lr 2.17e-05
+seed 42 · epoch 760/800 · val BA 77.39% · trn BA 100.00% · best 78.89% (ep 658) · lr 1.75e-05
+seed 42 · epoch 770/800 · val BA 77.76% · trn BA 100.00% · best 78.89% (ep 658) · lr 1.42e-05
+seed 42 · epoch 780/800 · val BA 77.08% · trn BA 100.00% · best 78.89% (ep 658) · lr 1.19e-05
+seed 42 · epoch 790/800 · val BA 77.95% · trn BA 100.00% · best 78.89% (ep 658) · lr 1.05e-05
+seed 42 · epoch 800/800 · val BA 78.07% · trn BA 100.00% · best 78.89% (ep 658) · lr 1e-05
+Stage 800: best 78.89% at epoch 658 · last 78.07%
+
+========== Training fold=0 seed=43 -> sampling_factory/self_training/ensemble_3fold_r18_round3/fold_0_seed_43 ==========
+multitask resnet18 (parallel) · img 112 · fold 0 · params 11,207,497 · seed 43 · wd 0.2 · ls 0.1 · mixup 0.4 · cutmix 1 · bf16 True · compile True · val_from 500 · workers 6 · aux {'object_type': 0.1, 'arrangement_type': 0.0, 'difficulty': 0.0} · train 2287 + 2650 pseudo · val 1144 · start ep 1/800
+/home/lesh/Projects/YandexMLProject/cnn_lesh_practice/.venv/lib/python3.14/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+seed 43 · epoch 1/800 · val BA skip · trn BA 8.25% · best — · lr 0.0001
+seed 43 · epoch 10/800 · val BA skip · trn BA 25.05% · best — · lr 0.000134
+seed 43 · epoch 20/800 · val BA skip · trn BA 28.77% · best — · lr 0.000232
+seed 43 · epoch 30/800 · val BA skip · trn BA 32.48% · best — · lr 0.000377
+seed 43 · epoch 40/800 · val BA skip · trn BA 35.74% · best — · lr 0.00055
+seed 43 · epoch 50/800 · val BA skip · trn BA 34.05% · best — · lr 0.000722
+seed 43 · epoch 60/800 · val BA skip · trn BA 41.43% · best — · lr 0.000868
+seed 43 · epoch 70/800 · val BA skip · trn BA 43.34% · best — · lr 0.000966
+seed 43 · epoch 80/800 · val BA skip · trn BA 48.00% · best — · lr 0.001
+seed 43 · epoch 90/800 · val BA skip · trn BA 51.85% · best — · lr 0.001
+seed 43 · epoch 100/800 · val BA skip · trn BA 54.44% · best — · lr 0.000998
+seed 43 · epoch 110/800 · val BA skip · trn BA 54.10% · best — · lr 0.000996
+seed 43 · epoch 120/800 · val BA skip · trn BA 61.72% · best — · lr 0.000992
+seed 43 · epoch 130/800 · val BA skip · trn BA 59.49% · best — · lr 0.000988
+seed 43 · epoch 140/800 · val BA skip · trn BA 62.65% · best — · lr 0.000983
+seed 43 · epoch 150/800 · val BA skip · trn BA 67.61% · best — · lr 0.000977
+seed 43 · epoch 160/800 · val BA skip · trn BA 70.58% · best — · lr 0.00097
+seed 43 · epoch 170/800 · val BA skip · trn BA 73.17% · best — · lr 0.000962
+seed 43 · epoch 180/800 · val BA skip · trn BA 72.97% · best — · lr 0.000954
+seed 43 · epoch 190/800 · val BA skip · trn BA 78.67% · best — · lr 0.000944
+seed 43 · epoch 200/800 · val BA 64.68% · trn BA 78.97% · best 64.68% (ep 200) · lr 0.000934
+Stage 200: best 64.68% at epoch 200 · last 64.68%
+seed 43 · epoch 210/800 · val BA skip · trn BA 78.52% · best 64.68% (ep 200) · lr 0.000922
+seed 43 · epoch 220/800 · val BA skip · trn BA 80.59% · best 64.68% (ep 200) · lr 0.00091
+seed 43 · epoch 230/800 · val BA skip · trn BA 70.93% · best 64.68% (ep 200) · lr 0.000898
+seed 43 · epoch 240/800 · val BA skip · trn BA 80.99% · best 64.68% (ep 200) · lr 0.000884
+seed 43 · epoch 250/800 · val BA skip · trn BA 86.08% · best 64.68% (ep 200) · lr 0.00087
+seed 43 · epoch 260/800 · val BA skip · trn BA 75.30% · best 64.68% (ep 200) · lr 0.000855
+seed 43 · epoch 270/800 · val BA skip · trn BA 84.54% · best 64.68% (ep 200) · lr 0.000839
+seed 43 · epoch 280/800 · val BA skip · trn BA 88.16% · best 64.68% (ep 200) · lr 0.000823
+seed 43 · epoch 290/800 · val BA skip · trn BA 75.19% · best 64.68% (ep 200) · lr 0.000806
+seed 43 · epoch 300/800 · val BA skip · trn BA 82.11% · best 64.68% (ep 200) · lr 0.000789
+seed 43 · epoch 310/800 · val BA skip · trn BA 85.12% · best 64.68% (ep 200) · lr 0.000771
+seed 43 · epoch 320/800 · val BA skip · trn BA 87.64% · best 64.68% (ep 200) · lr 0.000753
+seed 43 · epoch 330/800 · val BA skip · trn BA 81.00% · best 64.68% (ep 200) · lr 0.000734
+seed 43 · epoch 340/800 · val BA skip · trn BA 87.80% · best 64.68% (ep 200) · lr 0.000714
+seed 43 · epoch 350/800 · val BA skip · trn BA 78.53% · best 64.68% (ep 200) · lr 0.000694
+seed 43 · epoch 360/800 · val BA skip · trn BA 82.60% · best 64.68% (ep 200) · lr 0.000674
+seed 43 · epoch 370/800 · val BA skip · trn BA 84.42% · best 64.68% (ep 200) · lr 0.000654
+seed 43 · epoch 380/800 · val BA skip · trn BA 86.97% · best 64.68% (ep 200) · lr 0.000633
+seed 43 · epoch 390/800 · val BA skip · trn BA 91.89% · best 64.68% (ep 200) · lr 0.000612
+seed 43 · epoch 400/800 · val BA skip · trn BA 86.24% · best 64.68% (ep 200) · lr 0.000591
+seed 43 · epoch 410/800 · val BA skip · trn BA 90.33% · best 64.68% (ep 200) · lr 0.00057
+seed 43 · epoch 420/800 · val BA skip · trn BA 88.63% · best 64.68% (ep 200) · lr 0.000548
+seed 43 · epoch 430/800 · val BA skip · trn BA 87.58% · best 64.68% (ep 200) · lr 0.000527
+seed 43 · epoch 440/800 · val BA skip · trn BA 87.18% · best 64.68% (ep 200) · lr 0.000505
+seed 43 · epoch 450/800 · val BA skip · trn BA 83.56% · best 64.68% (ep 200) · lr 0.000483
+seed 43 · epoch 460/800 · val BA skip · trn BA 89.74% · best 64.68% (ep 200) · lr 0.000462
+seed 43 · epoch 470/800 · val BA skip · trn BA 93.22% · best 64.68% (ep 200) · lr 0.00044
+seed 43 · epoch 480/800 · val BA skip · trn BA 92.58% · best 64.68% (ep 200) · lr 0.000419
+seed 43 · epoch 490/800 · val BA skip · trn BA 87.46% · best 64.68% (ep 200) · lr 0.000398
+seed 43 · epoch 500/800 · val BA 74.08% · trn BA 86.29% · best 74.08% (ep 500) · lr 0.000377
+seed 43 · epoch 510/800 · val BA 74.91% · trn BA 87.59% · best 77.39% (ep 508) · lr 0.000356
+seed 43 · epoch 520/800 · val BA 72.82% · trn BA 86.79% · best 77.39% (ep 508) · lr 0.000336
+seed 43 · epoch 530/800 · val BA 74.95% · trn BA 86.09% · best 77.39% (ep 508) · lr 0.000316
+seed 43 · epoch 540/800 · val BA 73.38% · trn BA 89.05% · best 77.39% (ep 508) · lr 0.000296
+seed 43 · epoch 550/800 · val BA 73.19% · trn BA 91.33% · best 77.39% (ep 508) · lr 0.000276
+seed 43 · epoch 560/800 · val BA 75.74% · trn BA 93.27% · best 77.39% (ep 508) · lr 0.000258
+seed 43 · epoch 570/800 · val BA 73.53% · trn BA 90.79% · best 77.39% (ep 508) · lr 0.000239
+seed 43 · epoch 580/800 · val BA 76.29% · trn BA 92.21% · best 77.39% (ep 508) · lr 0.000221
+seed 43 · epoch 590/800 · val BA 74.71% · trn BA 92.84% · best 77.79% (ep 588) · lr 0.000204
+seed 43 · epoch 600/800 · val BA 75.71% · trn BA 86.40% · best 77.79% (ep 588) · lr 0.000187
+seed 43 · epoch 610/800 · val BA 75.13% · trn BA 90.27% · best 77.79% (ep 588) · lr 0.000171
+seed 43 · epoch 620/800 · val BA 76.20% · trn BA 88.93% · best 77.79% (ep 588) · lr 0.000155
+seed 43 · epoch 630/800 · val BA 77.05% · trn BA 91.58% · best 77.79% (ep 588) · lr 0.00014
+seed 43 · epoch 640/800 · val BA 76.22% · trn BA 84.59% · best 77.79% (ep 588) · lr 0.000126
+seed 43 · epoch 650/800 · val BA 75.98% · trn BA 87.43% · best 77.79% (ep 588) · lr 0.000112
+seed 43 · epoch 660/800 · val BA 77.22% · trn BA 90.89% · best 77.79% (ep 588) · lr 9.95e-05
+seed 43 · epoch 670/800 · val BA 76.73% · trn BA 95.97% · best 77.79% (ep 588) · lr 8.75e-05
+seed 43 · epoch 680/800 · val BA 77.73% · trn BA 88.03% · best 77.79% (ep 588) · lr 7.63e-05
+seed 43 · epoch 690/800 · val BA 77.43% · trn BA 94.65% · best 77.79% (ep 588) · lr 6.59e-05
+seed 43 · epoch 700/800 · val BA 75.44% · trn BA 92.15% · best 77.79% (ep 588) · lr 5.64e-05
+seed 43 · epoch 710/800 · val BA 77.05% · trn BA 89.44% · best 77.79% (ep 588) · lr 4.77e-05
+seed 43 · epoch 720/800 · val BA 77.74% · trn BA 87.20% · best 77.79% (ep 588) · lr 3.99e-05
+seed 43 · epoch 730/800 · val BA 76.84% · trn BA 89.06% · best 77.79% (ep 588) · lr 3.29e-05
+seed 43 · epoch 740/800 · val BA 78.20% · trn BA 86.01% · best 78.55% (ep 739) · lr 2.69e-05
+seed 43 · epoch 750/800 · val BA 77.56% · trn BA 100.00% · best 78.55% (ep 739) · lr 2.17e-05
+seed 43 · epoch 760/800 · val BA 78.48% · trn BA 100.00% · best 78.55% (ep 739) · lr 1.75e-05
+seed 43 · epoch 770/800 · val BA 77.38% · trn BA 100.00% · best 78.64% (ep 761) · lr 1.42e-05
+seed 43 · epoch 780/800 · val BA 77.52% · trn BA 100.00% · best 78.64% (ep 761) · lr 1.19e-05
+seed 43 · epoch 790/800 · val BA 78.51% · trn BA 100.00% · best 78.64% (ep 761) · lr 1.05e-05
+seed 43 · epoch 800/800 · val BA 77.67% · trn BA 100.00% · best 78.64% (ep 761) · lr 1e-05
+Stage 800: best 78.64% at epoch 761 · last 77.67%
+
+========== Training fold=1 seed=42 -> sampling_factory/self_training/ensemble_3fold_r18_round3/fold_1_seed_42 ==========
+multitask resnet18 (parallel) · img 112 · fold 1 · params 11,207,497 · seed 42 · wd 0.2 · ls 0.1 · mixup 0.4 · cutmix 1 · bf16 True · compile True · val_from 500 · workers 6 · aux {'object_type': 0.1, 'arrangement_type': 0.0, 'difficulty': 0.0} · train 2287 + 2556 pseudo · val 1144 · start ep 1/800
+/home/lesh/Projects/YandexMLProject/cnn_lesh_practice/.venv/lib/python3.14/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+seed 42 · epoch 1/800 · val BA skip · trn BA 10.17% · best — · lr 0.0001
+seed 42 · epoch 10/800 · val BA skip · trn BA 20.89% · best — · lr 0.000134
+seed 42 · epoch 20/800 · val BA skip · trn BA 23.59% · best — · lr 0.000232
+seed 42 · epoch 30/800 · val BA skip · trn BA 24.77% · best — · lr 0.000377
+seed 42 · epoch 40/800 · val BA skip · trn BA 28.84% · best — · lr 0.00055
+seed 42 · epoch 50/800 · val BA skip · trn BA 29.78% · best — · lr 0.000722
+seed 42 · epoch 60/800 · val BA skip · trn BA 30.76% · best — · lr 0.000868
+seed 42 · epoch 70/800 · val BA skip · trn BA 38.98% · best — · lr 0.000966
+seed 42 · epoch 80/800 · val BA skip · trn BA 44.90% · best — · lr 0.001
+seed 42 · epoch 90/800 · val BA skip · trn BA 50.70% · best — · lr 0.001
+seed 42 · epoch 100/800 · val BA skip · trn BA 55.51% · best — · lr 0.000998
+seed 42 · epoch 110/800 · val BA skip · trn BA 60.19% · best — · lr 0.000996
+seed 42 · epoch 120/800 · val BA skip · trn BA 56.73% · best — · lr 0.000992
+seed 42 · epoch 130/800 · val BA skip · trn BA 62.58% · best — · lr 0.000988
+seed 42 · epoch 140/800 · val BA skip · trn BA 61.83% · best — · lr 0.000983
+seed 42 · epoch 150/800 · val BA skip · trn BA 71.48% · best — · lr 0.000977
+seed 42 · epoch 160/800 · val BA skip · trn BA 69.79% · best — · lr 0.00097
+seed 42 · epoch 170/800 · val BA skip · trn BA 72.24% · best — · lr 0.000962
+seed 42 · epoch 180/800 · val BA skip · trn BA 75.84% · best — · lr 0.000954
+seed 42 · epoch 190/800 · val BA skip · trn BA 69.74% · best — · lr 0.000944
+seed 42 · epoch 200/800 · val BA 63.53% · trn BA 79.98% · best 63.53% (ep 200) · lr 0.000934
+Stage 200: best 63.53% at epoch 200 · last 63.53%
+seed 42 · epoch 210/800 · val BA skip · trn BA 72.96% · best 63.53% (ep 200) · lr 0.000922
+seed 42 · epoch 220/800 · val BA skip · trn BA 71.36% · best 63.53% (ep 200) · lr 0.00091
+seed 42 · epoch 230/800 · val BA skip · trn BA 77.91% · best 63.53% (ep 200) · lr 0.000898
+seed 42 · epoch 240/800 · val BA skip · trn BA 79.99% · best 63.53% (ep 200) · lr 0.000884
+seed 42 · epoch 250/800 · val BA skip · trn BA 82.68% · best 63.53% (ep 200) · lr 0.00087
+seed 42 · epoch 260/800 · val BA skip · trn BA 83.72% · best 63.53% (ep 200) · lr 0.000855
+seed 42 · epoch 270/800 · val BA skip · trn BA 76.55% · best 63.53% (ep 200) · lr 0.000839
+seed 42 · epoch 280/800 · val BA skip · trn BA 89.59% · best 63.53% (ep 200) · lr 0.000823
+seed 42 · epoch 290/800 · val BA skip · trn BA 81.74% · best 63.53% (ep 200) · lr 0.000806
+seed 42 · epoch 300/800 · val BA skip · trn BA 82.56% · best 63.53% (ep 200) · lr 0.000789
+seed 42 · epoch 310/800 · val BA skip · trn BA 88.70% · best 63.53% (ep 200) · lr 0.000771
+seed 42 · epoch 320/800 · val BA skip · trn BA 82.97% · best 63.53% (ep 200) · lr 0.000753
+seed 42 · epoch 330/800 · val BA skip · trn BA 90.83% · best 63.53% (ep 200) · lr 0.000734
+seed 42 · epoch 340/800 · val BA skip · trn BA 87.25% · best 63.53% (ep 200) · lr 0.000714
+seed 42 · epoch 350/800 · val BA skip · trn BA 86.28% · best 63.53% (ep 200) · lr 0.000694
+seed 42 · epoch 360/800 · val BA skip · trn BA 86.07% · best 63.53% (ep 200) · lr 0.000674
+seed 42 · epoch 370/800 · val BA skip · trn BA 89.01% · best 63.53% (ep 200) · lr 0.000654
+seed 42 · epoch 380/800 · val BA skip · trn BA 90.79% · best 63.53% (ep 200) · lr 0.000633
+seed 42 · epoch 390/800 · val BA skip · trn BA 82.50% · best 63.53% (ep 200) · lr 0.000612
+seed 42 · epoch 400/800 · val BA skip · trn BA 90.56% · best 63.53% (ep 200) · lr 0.000591
+seed 42 · epoch 410/800 · val BA skip · trn BA 88.60% · best 63.53% (ep 200) · lr 0.00057
+seed 42 · epoch 420/800 · val BA skip · trn BA 82.17% · best 63.53% (ep 200) · lr 0.000548
+seed 42 · epoch 430/800 · val BA skip · trn BA 91.63% · best 63.53% (ep 200) · lr 0.000527
+seed 42 · epoch 440/800 · val BA skip · trn BA 87.01% · best 63.53% (ep 200) · lr 0.000505
+seed 42 · epoch 450/800 · val BA skip · trn BA 93.70% · best 63.53% (ep 200) · lr 0.000483
+seed 42 · epoch 460/800 · val BA skip · trn BA 89.35% · best 63.53% (ep 200) · lr 0.000462
+seed 42 · epoch 470/800 · val BA skip · trn BA 91.79% · best 63.53% (ep 200) · lr 0.00044
+seed 42 · epoch 480/800 · val BA skip · trn BA 91.06% · best 63.53% (ep 200) · lr 0.000419
+seed 42 · epoch 490/800 · val BA skip · trn BA 87.72% · best 63.53% (ep 200) · lr 0.000398
+seed 42 · epoch 500/800 · val BA 71.31% · trn BA 83.26% · best 71.31% (ep 500) · lr 0.000377
+seed 42 · epoch 510/800 · val BA 71.78% · trn BA 88.93% · best 77.02% (ep 509) · lr 0.000356
+seed 42 · epoch 520/800 · val BA 73.00% · trn BA 88.01% · best 77.02% (ep 509) · lr 0.000336
+seed 42 · epoch 530/800 · val BA 71.70% · trn BA 88.45% · best 77.02% (ep 509) · lr 0.000316
+seed 42 · epoch 540/800 · val BA 76.32% · trn BA 92.43% · best 77.02% (ep 509) · lr 0.000296
+seed 42 · epoch 550/800 · val BA 74.58% · trn BA 86.49% · best 77.02% (ep 509) · lr 0.000276
+seed 42 · epoch 560/800 · val BA 74.57% · trn BA 87.19% · best 77.02% (ep 509) · lr 0.000258
+seed 42 · epoch 570/800 · val BA 72.38% · trn BA 86.53% · best 77.02% (ep 509) · lr 0.000239
+seed 42 · epoch 580/800 · val BA 78.12% · trn BA 91.43% · best 78.12% (ep 580) · lr 0.000221
+seed 42 · epoch 590/800 · val BA 75.59% · trn BA 94.75% · best 78.12% (ep 580) · lr 0.000204
+seed 42 · epoch 600/800 · val BA 75.40% · trn BA 94.84% · best 78.12% (ep 580) · lr 0.000187
+seed 42 · epoch 610/800 · val BA 74.96% · trn BA 92.03% · best 78.12% (ep 580) · lr 0.000171
+seed 42 · epoch 620/800 · val BA 75.03% · trn BA 88.72% · best 78.12% (ep 580) · lr 0.000155
+seed 42 · epoch 630/800 · val BA 76.41% · trn BA 96.84% · best 78.23% (ep 629) · lr 0.00014
+seed 42 · epoch 640/800 · val BA 76.42% · trn BA 85.71% · best 78.23% (ep 629) · lr 0.000126
+seed 42 · epoch 650/800 · val BA 77.16% · trn BA 90.49% · best 78.23% (ep 629) · lr 0.000112
+seed 42 · epoch 660/800 · val BA 76.12% · trn BA 93.95% · best 78.23% (ep 629) · lr 9.95e-05
+seed 42 · epoch 670/800 · val BA 75.90% · trn BA 91.19% · best 78.23% (ep 629) · lr 8.75e-05
+seed 42 · epoch 680/800 · val BA 76.81% · trn BA 91.27% · best 78.23% (ep 629) · lr 7.63e-05
+seed 42 · epoch 690/800 · val BA 77.18% · trn BA 88.89% · best 78.23% (ep 629) · lr 6.59e-05
+seed 42 · epoch 700/800 · val BA 74.25% · trn BA 93.13% · best 78.23% (ep 629) · lr 5.64e-05
+seed 42 · epoch 710/800 · val BA 77.15% · trn BA 88.78% · best 78.23% (ep 629) · lr 4.77e-05
+seed 42 · epoch 720/800 · val BA 77.79% · trn BA 91.09% · best 78.23% (ep 629) · lr 3.99e-05
+seed 42 · epoch 730/800 · val BA 77.44% · trn BA 91.58% · best 78.23% (ep 629) · lr 3.29e-05
+seed 42 · epoch 740/800 · val BA 75.10% · trn BA 94.81% · best 78.23% (ep 629) · lr 2.69e-05
+seed 42 · epoch 750/800 · val BA 76.35% · trn BA 100.00% · best 78.23% (ep 629) · lr 2.17e-05
+seed 42 · epoch 760/800 · val BA 77.63% · trn BA 100.00% · best 78.23% (ep 629) · lr 1.75e-05
+seed 42 · epoch 770/800 · val BA 77.48% · trn BA 100.00% · best 78.23% (ep 629) · lr 1.42e-05
+seed 42 · epoch 780/800 · val BA 76.63% · trn BA 100.00% · best 78.23% (ep 629) · lr 1.19e-05
+seed 42 · epoch 790/800 · val BA 76.88% · trn BA 100.00% · best 78.23% (ep 629) · lr 1.05e-05
+seed 42 · epoch 800/800 · val BA 77.06% · trn BA 100.00% · best 78.23% (ep 629) · lr 1e-05
+Stage 800: best 78.23% at epoch 629 · last 77.06%
+
+========== Training fold=1 seed=43 -> sampling_factory/self_training/ensemble_3fold_r18_round3/fold_1_seed_43 ==========
+multitask resnet18 (parallel) · img 112 · fold 1 · params 11,207,497 · seed 43 · wd 0.2 · ls 0.1 · mixup 0.4 · cutmix 1 · bf16 True · compile True · val_from 500 · workers 6 · aux {'object_type': 0.1, 'arrangement_type': 0.0, 'difficulty': 0.0} · train 2287 + 2556 pseudo · val 1144 · start ep 1/800
+/home/lesh/Projects/YandexMLProject/cnn_lesh_practice/.venv/lib/python3.14/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+seed 43 · epoch 1/800 · val BA skip · trn BA 9.42% · best — · lr 0.0001
+seed 43 · epoch 10/800 · val BA skip · trn BA 27.16% · best — · lr 0.000134
+seed 43 · epoch 20/800 · val BA skip · trn BA 27.88% · best — · lr 0.000232
+seed 43 · epoch 30/800 · val BA skip · trn BA 30.75% · best — · lr 0.000377
+seed 43 · epoch 40/800 · val BA skip · trn BA 33.10% · best — · lr 0.00055
+seed 43 · epoch 50/800 · val BA skip · trn BA 32.73% · best — · lr 0.000722
+seed 43 · epoch 60/800 · val BA skip · trn BA 42.78% · best — · lr 0.000868
+seed 43 · epoch 70/800 · val BA skip · trn BA 46.08% · best — · lr 0.000966
+seed 43 · epoch 80/800 · val BA skip · trn BA 47.73% · best — · lr 0.001
+seed 43 · epoch 90/800 · val BA skip · trn BA 50.02% · best — · lr 0.001
+seed 43 · epoch 100/800 · val BA skip · trn BA 53.66% · best — · lr 0.000998
+seed 43 · epoch 110/800 · val BA skip · trn BA 55.84% · best — · lr 0.000996
+seed 43 · epoch 120/800 · val BA skip · trn BA 63.97% · best — · lr 0.000992
+seed 43 · epoch 130/800 · val BA skip · trn BA 60.71% · best — · lr 0.000988
+seed 43 · epoch 140/800 · val BA skip · trn BA 64.56% · best — · lr 0.000983
+seed 43 · epoch 150/800 · val BA skip · trn BA 67.46% · best — · lr 0.000977
+seed 43 · epoch 160/800 · val BA skip · trn BA 69.04% · best — · lr 0.00097
+seed 43 · epoch 170/800 · val BA skip · trn BA 77.27% · best — · lr 0.000962
+seed 43 · epoch 180/800 · val BA skip · trn BA 71.23% · best — · lr 0.000954
+seed 43 · epoch 190/800 · val BA skip · trn BA 78.24% · best — · lr 0.000944
+seed 43 · epoch 200/800 · val BA 62.77% · trn BA 79.12% · best 62.77% (ep 200) · lr 0.000934
+Stage 200: best 62.77% at epoch 200 · last 62.77%
+seed 43 · epoch 210/800 · val BA skip · trn BA 79.77% · best 62.77% (ep 200) · lr 0.000922
+seed 43 · epoch 220/800 · val BA skip · trn BA 76.83% · best 62.77% (ep 200) · lr 0.00091
+seed 43 · epoch 230/800 · val BA skip · trn BA 75.31% · best 62.77% (ep 200) · lr 0.000898
+seed 43 · epoch 240/800 · val BA skip · trn BA 80.82% · best 62.77% (ep 200) · lr 0.000884
+seed 43 · epoch 250/800 · val BA skip · trn BA 83.93% · best 62.77% (ep 200) · lr 0.00087
+seed 43 · epoch 260/800 · val BA skip · trn BA 73.47% · best 62.77% (ep 200) · lr 0.000855
+seed 43 · epoch 270/800 · val BA skip · trn BA 83.25% · best 62.77% (ep 200) · lr 0.000839
+seed 43 · epoch 280/800 · val BA skip · trn BA 87.23% · best 62.77% (ep 200) · lr 0.000823
+seed 43 · epoch 290/800 · val BA skip · trn BA 75.96% · best 62.77% (ep 200) · lr 0.000806
+seed 43 · epoch 300/800 · val BA skip · trn BA 82.52% · best 62.77% (ep 200) · lr 0.000789
+seed 43 · epoch 310/800 · val BA skip · trn BA 84.67% · best 62.77% (ep 200) · lr 0.000771
+seed 43 · epoch 320/800 · val BA skip · trn BA 88.89% · best 62.77% (ep 200) · lr 0.000753
+seed 43 · epoch 330/800 · val BA skip · trn BA 85.29% · best 62.77% (ep 200) · lr 0.000734
+seed 43 · epoch 340/800 · val BA skip · trn BA 86.24% · best 62.77% (ep 200) · lr 0.000714
+seed 43 · epoch 350/800 · val BA skip · trn BA 82.14% · best 62.77% (ep 200) · lr 0.000694
+seed 43 · epoch 360/800 · val BA skip · trn BA 82.19% · best 62.77% (ep 200) · lr 0.000674
+seed 43 · epoch 370/800 · val BA skip · trn BA 82.58% · best 62.77% (ep 200) · lr 0.000654
+seed 43 · epoch 380/800 · val BA skip · trn BA 87.88% · best 62.77% (ep 200) · lr 0.000633
+seed 43 · epoch 390/800 · val BA skip · trn BA 91.42% · best 62.77% (ep 200) · lr 0.000612
+seed 43 · epoch 400/800 · val BA skip · trn BA 86.27% · best 62.77% (ep 200) · lr 0.000591
+seed 43 · epoch 410/800 · val BA skip · trn BA 89.02% · best 62.77% (ep 200) · lr 0.00057
+seed 43 · epoch 420/800 · val BA skip · trn BA 88.78% · best 62.77% (ep 200) · lr 0.000548
+seed 43 · epoch 430/800 · val BA skip · trn BA 86.70% · best 62.77% (ep 200) · lr 0.000527
+seed 43 · epoch 440/800 · val BA skip · trn BA 85.45% · best 62.77% (ep 200) · lr 0.000505
+seed 43 · epoch 450/800 · val BA skip · trn BA 85.21% · best 62.77% (ep 200) · lr 0.000483
+seed 43 · epoch 460/800 · val BA skip · trn BA 88.73% · best 62.77% (ep 200) · lr 0.000462
+seed 43 · epoch 470/800 · val BA skip · trn BA 91.88% · best 62.77% (ep 200) · lr 0.00044
+seed 43 · epoch 480/800 · val BA skip · trn BA 93.61% · best 62.77% (ep 200) · lr 0.000419
+seed 43 · epoch 490/800 · val BA skip · trn BA 88.31% · best 62.77% (ep 200) · lr 0.000398
+seed 43 · epoch 500/800 · val BA 71.81% · trn BA 85.73% · best 71.81% (ep 500) · lr 0.000377
+seed 43 · epoch 510/800 · val BA 73.75% · trn BA 87.07% · best 77.29% (ep 509) · lr 0.000356
+seed 43 · epoch 520/800 · val BA 74.60% · trn BA 85.38% · best 77.29% (ep 509) · lr 0.000336
+seed 43 · epoch 530/800 · val BA 74.43% · trn BA 89.64% · best 77.29% (ep 509) · lr 0.000316
+seed 43 · epoch 540/800 · val BA 73.75% · trn BA 87.23% · best 77.29% (ep 509) · lr 0.000296
+seed 43 · epoch 550/800 · val BA 72.31% · trn BA 92.25% · best 77.29% (ep 509) · lr 0.000276
+seed 43 · epoch 560/800 · val BA 74.58% · trn BA 95.05% · best 77.29% (ep 509) · lr 0.000258
+seed 43 · epoch 570/800 · val BA 75.38% · trn BA 90.03% · best 77.29% (ep 509) · lr 0.000239
+seed 43 · epoch 580/800 · val BA 74.71% · trn BA 93.13% · best 77.29% (ep 509) · lr 0.000221
+seed 43 · epoch 590/800 · val BA 74.90% · trn BA 92.22% · best 77.29% (ep 509) · lr 0.000204
+seed 43 · epoch 600/800 · val BA 74.38% · trn BA 87.08% · best 77.31% (ep 592) · lr 0.000187
+seed 43 · epoch 610/800 · val BA 75.74% · trn BA 91.07% · best 77.31% (ep 592) · lr 0.000171
+seed 43 · epoch 620/800 · val BA 74.74% · trn BA 87.58% · best 77.31% (ep 592) · lr 0.000155
+seed 43 · epoch 630/800 · val BA 74.59% · trn BA 89.54% · best 77.31% (ep 592) · lr 0.00014
+seed 43 · epoch 640/800 · val BA 74.49% · trn BA 85.61% · best 77.31% (ep 592) · lr 0.000126
+seed 43 · epoch 650/800 · val BA 77.96% · trn BA 87.99% · best 77.96% (ep 650) · lr 0.000112
+seed 43 · epoch 660/800 · val BA 77.02% · trn BA 89.68% · best 77.96% (ep 650) · lr 9.95e-05
+seed 43 · epoch 670/800 · val BA 75.24% · trn BA 96.14% · best 77.96% (ep 650) · lr 8.75e-05
+seed 43 · epoch 680/800 · val BA 75.58% · trn BA 87.83% · best 77.96% (ep 650) · lr 7.63e-05
+seed 43 · epoch 690/800 · val BA 77.44% · trn BA 93.76% · best 77.96% (ep 650) · lr 6.59e-05
+seed 43 · epoch 700/800 · val BA 76.23% · trn BA 93.33% · best 77.96% (ep 650) · lr 5.64e-05
+seed 43 · epoch 710/800 · val BA 76.35% · trn BA 90.68% · best 77.96% (ep 650) · lr 4.77e-05
+seed 43 · epoch 720/800 · val BA 77.80% · trn BA 88.74% · best 77.96% (ep 650) · lr 3.99e-05
+seed 43 · epoch 730/800 · val BA 75.58% · trn BA 89.00% · best 77.96% (ep 650) · lr 3.29e-05
+seed 43 · epoch 740/800 · val BA 77.74% · trn BA 84.95% · best 77.96% (ep 650) · lr 2.69e-05
+seed 43 · epoch 750/800 · val BA 76.68% · trn BA 100.00% · best 77.96% (ep 650) · lr 2.17e-05
+seed 43 · epoch 760/800 · val BA 77.43% · trn BA 100.00% · best 77.96% (ep 650) · lr 1.75e-05
+seed 43 · epoch 770/800 · val BA 76.98% · trn BA 100.00% · best 77.96% (ep 650) · lr 1.42e-05
+seed 43 · epoch 780/800 · val BA 76.85% · trn BA 100.00% · best 77.96% (ep 650) · lr 1.19e-05
+seed 43 · epoch 790/800 · val BA 78.31% · trn BA 100.00% · best 78.31% (ep 790) · lr 1.05e-05
+seed 43 · epoch 800/800 · val BA 76.88% · trn BA 100.00% · best 78.31% (ep 790) · lr 1e-05
+Stage 800: best 78.31% at epoch 790 · last 76.88%
+
+========== Training fold=2 seed=42 -> sampling_factory/self_training/ensemble_3fold_r18_round3/fold_2_seed_42 ==========
+multitask resnet18 (parallel) · img 112 · fold 2 · params 11,207,497 · seed 42 · wd 0.2 · ls 0.1 · mixup 0.4 · cutmix 1 · bf16 True · compile True · val_from 500 · workers 6 · aux {'object_type': 0.1, 'arrangement_type': 0.0, 'difficulty': 0.0} · train 2288 + 2605 pseudo · val 1143 · start ep 1/800
+/home/lesh/Projects/YandexMLProject/cnn_lesh_practice/.venv/lib/python3.14/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+seed 42 · epoch 1/800 · val BA skip · trn BA 11.48% · best — · lr 0.0001
+seed 42 · epoch 10/800 · val BA skip · trn BA 18.92% · best — · lr 0.000134
+seed 42 · epoch 20/800 · val BA skip · trn BA 27.71% · best — · lr 0.000232
+seed 42 · epoch 30/800 · val BA skip · trn BA 28.17% · best — · lr 0.000377
+seed 42 · epoch 40/800 · val BA skip · trn BA 32.77% · best — · lr 0.00055
+seed 42 · epoch 50/800 · val BA skip · trn BA 29.78% · best — · lr 0.000722
+seed 42 · epoch 60/800 · val BA skip · trn BA 33.75% · best — · lr 0.000868
+seed 42 · epoch 70/800 · val BA skip · trn BA 40.31% · best — · lr 0.000966
+seed 42 · epoch 80/800 · val BA skip · trn BA 46.21% · best — · lr 0.001
+seed 42 · epoch 90/800 · val BA skip · trn BA 52.02% · best — · lr 0.001
+seed 42 · epoch 100/800 · val BA skip · trn BA 53.66% · best — · lr 0.000998
+seed 42 · epoch 110/800 · val BA skip · trn BA 64.21% · best — · lr 0.000996
+seed 42 · epoch 120/800 · val BA skip · trn BA 56.48% · best — · lr 0.000992
+seed 42 · epoch 130/800 · val BA skip · trn BA 70.38% · best — · lr 0.000988
+seed 42 · epoch 140/800 · val BA skip · trn BA 64.42% · best — · lr 0.000983
+seed 42 · epoch 150/800 · val BA skip · trn BA 71.23% · best — · lr 0.000977
+seed 42 · epoch 160/800 · val BA skip · trn BA 68.03% · best — · lr 0.00097
