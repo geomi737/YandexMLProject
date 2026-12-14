@@ -1,0 +1,101 @@
+--- a/sampling_factory/train_multitask.py
++++ b/sampling_factory/train_multitask.py
+@@ -400,6 +400,17 @@
+     return train_ds, val_loader, len(classes), attr_maps
+ 
+ 
++def random_sharpness(x: torch.Tensor, p: float, rng: torch.Generator | None) -> torch.Tensor:
++    """Vary local RGB detail independently per training image, keeping [-1, 1]."""
++    if p == 0:
++        return x
++    apply, draw = torch.rand((2, len(x), 1, 1, 1), generator=rng, device=x.device)
++    # Detail multiplier is uniform on [0.5, 1] or [1, 1.75] with equal probability.
++    delta = torch.where(draw < 0.5, draw - 0.5, (draw - 0.5) * 1.5)
++    smooth = F.avg_pool2d(x, 3, stride=1, padding=1, count_include_pad=False)
++    return (x + (apply < p) * delta * (x - smooth)).clamp(-1, 1)
++
++
+ def run(
+     data_dir: Path,
+     output_dir: Path,
+@@ -428,6 +439,7 @@
+     pseudo_soft_alpha: float = 0.0,
+     extra_train_dir: Path | None = None,
+     downscale_p: float = 0.0,
++    sharpness_p: float = 0.0,
+     init_backbone: Path | None = None,
+     lr: float = LEARNING_RATE,
+     ema_decay: float = 0.0,
+@@ -440,6 +452,8 @@
+     multi_scale: tuple[int, ...] = (),
+     unified_pseudo_bn: bool = False,
+ ):
++    if not 0.0 <= sharpness_p <= 1.0:
++        raise ValueError("--sharpness-p must be in [0, 1].")
+     if val_fold != 0 and use_pseudo and pseudo_dir.resolve() == PSEUDO_DIR.resolve():
+         raise ValueError("latest_pseudo excludes only fold 0; pass --pseudo-dir <fold_dir> or --no-pseudo for val_fold != 0.")
+     if device.type == "cuda":
+@@ -536,6 +550,9 @@
+         "attributes_csv_sha256": sha256((data_dir / "train_attributes.csv").read_bytes()).hexdigest(),
+         "pseudo_csv_sha256": sha256(pseudo_csv.read_bytes()).hexdigest() if use_pseudo else None,
+     }
++    if sharpness_p > 0.0:
++        config["sharpness_p"] = sharpness_p
++        config["sharpness_factors"] = [0.5, 1.0, 1.75]
+     if cutmix_alpha > 0.0:
+         config["cutmix_alpha"] = cutmix_alpha
+     if ema_decay > 0.0:
+@@ -644,6 +661,11 @@
+         last_lr = optimizer.param_groups[0]["lr"]
+ 
+         amp_enabled = use_bf16 and device.type == "cuda"
++        # Reconstruct the independent draw stream on epoch-boundary resume.
++        sharp_rng = None
++        if sharpness_p > 0:
++            key = sha256(f"sharpness:{seed}:{epoch}".encode()).digest()[:8]
++            sharp_rng = torch.Generator(device=device).manual_seed(int.from_bytes(key, "little"))
+         for batch in train_loader:
+             if merge_pseudo and use_pseudo:
+                 x, y, tprobs, attrs, has_attrs = batch
+@@ -663,6 +685,7 @@
+                     x, size=(step_size, step_size), mode="bilinear", align_corners=False, antialias=True,
+                 ).to(memory_format=torch.channels_last)
+ 
++            x = random_sharpness(x, sharpness_p, sharp_rng)
+             px = py = psoft = None
+             if pseudo_iter is not None and unified_pseudo_bn:
+                 if has_soft_pseudo:
+@@ -676,6 +699,8 @@
+                     px = F.interpolate(
+                         px, size=(step_size, step_size), mode="bilinear", align_corners=False, antialias=True,
+                     ).to(memory_format=torch.channels_last)
++
++                px = random_sharpness(px, sharpness_p, sharp_rng)
+ 
+             with torch.amp.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=amp_enabled):
+                 if use_mix_now:
+@@ -760,6 +785,7 @@
+                             px = F.interpolate(
+                                 px, size=(step_size, step_size), mode="bilinear", align_corners=False, antialias=True,
+                             ).to(memory_format=torch.channels_last)
++                        px = random_sharpness(px, sharpness_p, sharp_rng)
+                         p_logits = model(px).float()
+                     p_hard = F.cross_entropy(p_logits, py, label_smoothing=label_smoothing)
+                     if psoft is not None:
+@@ -902,6 +928,8 @@
+     parser.add_argument("--init-full-ckpt", type=Path, default=None, help="Load full model weights (backbone+heads) from a Phase 1 checkpoint for clean fine-tuning")
+     parser.add_argument("--extra-train-dir", type=Path, default=None, help="Optional dir with ground-truth extra crops (e.g. bbox jitter) merged into train")
+     parser.add_argument("--downscale-p", type=float, default=0.0, help="Probability of RandomDownscale(40..76 -> 112) augmentation")
++    parser.add_argument("--sharpness-p", type=float, default=0.0,
++                        help="Train-only probability per real/pseudo image of varying detail (0..1)")
+     parser.add_argument("--init-backbone", type=Path, default=None, help="Optional pretrained backbone_best.pt to initialize conv layers")
+     parser.add_argument("--lr", type=float, default=LEARNING_RATE, help="Peak learning rate (default: 1e-3)")
+     parser.add_argument("--workers", type=int, default=6, help="DataLoader num_workers for train (default: 6)")
+@@ -926,6 +954,7 @@
+         val_from=args.val_from, use_compile=args.use_compile,
+         pseudo_dir=args.pseudo_dir, pseudo_soft_alpha=args.pseudo_soft_alpha,
+         extra_train_dir=args.extra_train_dir, downscale_p=args.downscale_p,
++        sharpness_p=args.sharpness_p,
+         init_backbone=args.init_backbone, lr=args.lr, ema_decay=args.ema_decay,
+         pseudo_batch_size=args.pseudo_batch_size, pseudo_loss_weight=args.pseudo_loss_weight,
+         merge_pseudo=args.merge_pseudo, batch_size=args.batch_size,
