@@ -1,0 +1,7 @@
+fold,model,control,subset,n,correct,errors,classes,ba
+0,control,control,all,1144,916,228,30,0.8093732203975276
+0,cross_source_style35_plus_hard_sampling,control,all,1144,919,225,30,0.8134214274835296
+0,control,control,standard,477,342,135,30,0.6786484214340501
+0,cross_source_style35_plus_hard_sampling,control,standard,477,343,134,30,0.6845175970612903
+0,control,control,new_bouquet,667,574,93,30,0.8819092971708644
+0,cross_source_style35_plus_hard_sampling,control,new_bouquet,667,576,91,30,0.8841257109581058
