@@ -1,0 +1,4 @@
+fold,Id,Target,dataset_tag,bouquet_id,model,control,pred_a,pred_b,change
+0,img_957106e284651703f639,17,standard,bqt_43974cb0b0943a15,mean4_median12,control,17,20,lost
+0,img_e36151f417ec24f94b25,27,standard,bqt_e8486e499bddb3db,mean4_median12,control,27,22,lost
+0,img_e36151f417ec24f94b25,27,standard,bqt_e8486e499bddb3db,median48,control,27,22,lost
