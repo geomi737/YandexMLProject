@@ -14,6 +14,8 @@
 
 Заранее задан только финальный шаг. У обеих сетей усредняются логиты 12 представлений (112, 96 и 128 пикселей, целиком и с центральным увеличением, плюс отражения), вычитается 0,25 логарифма количества примеров вида в обучении, затем применяется softmax с множителем 1,4. Основная смесь усредняет две вероятности поровну. Отдельная папка historical содержит сравнения с прежними моделями. Опция --historical требует локальных вероятностей контроля и DenseNet. Без неё для обучения и оценки пары достаточно оригинальных данных.
 
+Для следующей парной проверки [добавлены 255 визуально отобранных повторов из тех же обучающих букетов](repeats/README.md).
+
 Из корня проекта в PowerShell, с новыми каталогами вывода
 
 ~~~powershell
@@ -23,7 +25,7 @@ $b = "baseline_experiments"
 & $py -B -u -m flower_85.regions --variant global --out "$b/f85_global_s81"
 & $py -B -u -m flower_85.region_eval --out "$b/f85_pair_scores" --historical
 & $py -B -u -m flower_85.region_eval --out "$b/f85_pair_replay" --check "$b/f85_pair_scores" --historical
-& $py -B -m flower_85.audit.run "$b/f85_pair_scores" --replay "$b/f85_pair_replay"
+& $py -B -m flower_85.audit.run "$b/f85_pair_scores" --replay "$b/f85_pair_replay" --pair-weights "$b/f85_global_s81/epoch_800.pt" "$b/f85_region_s81/epoch_800.pt"
 & $py -B -m flower_85.audit.run "$b/f85_pair_scores/historical" --replay "$b/f85_pair_replay/historical" --round5
 ~~~
 

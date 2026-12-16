@@ -247,6 +247,27 @@ def verify_metrics(folder, val, labels, tag):
     return stats
 
 
+def paired_probs(archive, train):
+    np.testing.assert_array_equal(archive["train_ids"], train)
+    tr = pd.read_csv(DATA / "train.csv").set_index("Id").loc[train]
+    prior = np.log(np.bincount(tr.Target, minlength=30)) / 4
+    predicted = {}
+    for arm in ("global", "region"):
+        logits = archive[arm]
+        if logits.shape != (1820, 12, 30) or not np.isfinite(logits).all():
+            raise ValueError(f"Bad logits for {arm}")
+        for count in (1, 12):
+            scores = (
+                logits[:, 0].astype(float)
+                if count == 1
+                else (logits.astype(float).mean(1) - prior) * 1.4
+            )
+            prob = np.exp(scores - scores.max(1, keepdims=True))
+            predicted[f"{arm}{count}"] = prob / prob.sum(1, keepdims=True)
+    predicted["equal12"] = (predicted["global12"] + predicted["region12"]) / 2
+    return predicted
+
+
 def check(folder, args):
     train, val, test = split()
     ids = np.r_[val.Id, test]
@@ -256,15 +277,32 @@ def check(folder, args):
         with np.load(args.train_archive) as source:
             np.testing.assert_array_equal(source["train_ids"], train)
             np.testing.assert_array_equal(source["ids"], ids)
-    if args.weights or (folder / "logits.npz").exists():
+    paired = {}
+    if args.weights or args.pair_weights or (folder / "logits.npz").exists():
         with np.load(folder / "logits.npz") as logits:
             np.testing.assert_array_equal(logits["ids"], ids)
+            if "global" in logits or args.pair_weights:
+                paired = paired_probs(logits, train)
+            if args.pair_weights:
+                for arm, path in zip(
+                    ("global", "region"), args.pair_weights, strict=True
+                ):
+                    with path.open("rb") as fp:
+                        digest = hashlib.file_digest(fp, "sha256").hexdigest()
+                    np.testing.assert_array_equal(logits[f"{arm}_sha256"], digest)
             if args.weights:
                 with args.weights.open("rb") as fp:
                     digest = hashlib.file_digest(fp, "sha256").hexdigest()
                 np.testing.assert_array_equal(logits["sha256"], digest)
     with np.load(folder / "predictions.npz") as raw:
         np.testing.assert_array_equal(raw["ids"], ids)
+        for name, expected in paired.items():
+            np.testing.assert_allclose(
+                raw[name],
+                expected,
+                atol=2e-7 if name.endswith("1") else 1e-12,
+                rtol=1e-6 if name.endswith("1") else 0,
+            )
         if args.round5:
             with np.load(ANCHOR) as anchor:
                 np.testing.assert_array_equal(anchor["ids"], ids)
@@ -293,7 +331,9 @@ def check(folder, args):
     )
     tag = pd.read_csv(folder / "scores.csv", nrows=1).experiment.item()
     stats = verify_metrics(folder, val, part, tag)
-    for row in stats.query("subset == 'all' and gain > 0").itertuples():
+    for row in stats.query(
+        "subset == 'all' and (gain > 0 or model == 'equal12')"
+    ).itertuples():
         path = folder / f"submission_{tag}_{row.model}_f0_BA{row.ba * 100:.2f}.csv"
         target = labels[row.model].to_numpy()[len(val) :]
         pd.testing.assert_frame_equal(
@@ -321,6 +361,9 @@ def main():
     )
     parser.add_argument(
         "--weights", type=Path, help="Checkpoint with digest saved in logits.npz"
+    )
+    parser.add_argument(
+        "--pair-weights", type=Path, nargs=2, metavar=("GLOBAL", "REGION")
     )
     parser.add_argument(
         "--replay", type=Path, help="A second evaluation of the same model"
