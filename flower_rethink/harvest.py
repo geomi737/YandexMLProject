@@ -19,6 +19,7 @@ def restore(path):
         weights["filters"],
         torch.tensor([cls for cls, _ in ck["forms"]]),
         deep=ck["mode"] == "deep",
+        dense=ck["mode"] == "dense",
     )
     net.load_state_dict(weights)
     return net.to("cuda", memory_format=torch.channels_last).eval(), ck

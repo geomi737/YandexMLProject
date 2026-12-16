@@ -4,17 +4,36 @@ import argparse
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import torch
 from scipy.special import softmax
 
 from .harvest import restore
-from .train import form_map, frames, pixels, predict
+from .train import ROOT, form_map, frames, pixels, predict
+
+
+def round5_mix(te, p, source):
+    """Test only. Check the original test ID order and cached class predictions."""
+    ref = pd.read_csv(source / "submission_local.csv")
+    np.testing.assert_array_equal(ref.Id, te.Id)
+    with np.load(source / "winner.npz") as pack:
+        base = pack["test"]
+    if base.shape != (len(te), 30) or p.shape != base.shape:
+        raise ValueError("Invalid prediction shape")
+    np.testing.assert_allclose(base.sum(1), 1, atol=1e-6)
+    np.testing.assert_array_equal(base.argmax(1), ref.Target)
+    return 0.90 * base + 0.10 * p
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("weights", type=Path, nargs="+")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--round5",
+        action="store_true",
+        help="Blend 90% cached Round 5 fixed and 10% Patch80",
+    )
     parser.add_argument(
         "--origins",
         action="store_true",
@@ -36,6 +55,8 @@ def main():
     test = None
     for path in args.weights:
         net, config = restore(path)
+        if args.round5 and config["fold"] != 0:
+            raise ValueError("Round 5 fixed requires fold 0")
         tr, va, te = frames(config["fold"])
         if config["forms"] != form_map(tr)[2]:
             raise ValueError("Incompatible checkpoint")
@@ -67,6 +88,8 @@ def main():
     p = np.mean(probs, axis=0)
     if not np.isfinite(p).all() or p.shape != (len(te), 30):
         raise ValueError("Invalid output")
+    if args.round5:
+        p = round5_mix(te, p, ROOT / "flower_round5/fixed")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     te.assign(Target=p.argmax(1)).to_csv(args.out, index=False, mode="x")
 

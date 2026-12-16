@@ -148,6 +148,21 @@ class PatchTests(unittest.TestCase):
                 flat(x, False)[0], deep(x, False)[0], rtol=0, atol=0
             )
 
+    def test_dense_stem_is_average_of_four_shifted_activations(self):
+        x = torch.randn(3, 3, 80, 80)
+        filters = torch.randn(24, 3, 2, 2)
+        flat = PatchNet(filters, torch.arange(30)).eval()
+        dense = PatchNet(filters, torch.arange(30), dense=True).eval()
+        dense.load_state_dict(flat.state_dict())
+        with torch.no_grad():
+            grids = [
+                flat.body[0](torch.nn.functional.conv2d(shift(x, d), filters, stride=2))
+                for d in [(0, 0), (0, 1), (1, 0), (1, 1)]
+            ]
+            h = flat.body[1:](torch.stack(grids).mean(0)).flatten(2)
+            expected = flat.species(torch.cat((h.mean(2), h.amax(2)), dim=1))
+            torch.testing.assert_close(dense(x, False)[0], expected)
+
     def test_patch_origin_does_not_wrap(self):
         x = torch.arange(16).reshape(1, 1, 4, 4).float()
         self.assertIs(shift(x, (0, 0)), x)

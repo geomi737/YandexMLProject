@@ -117,11 +117,16 @@ class Residual(nn.Module):
 
 
 class PatchNet(nn.Module):
-    def __init__(self, filters, parent, deep=False):
+    def __init__(self, filters, parent, deep=False, dense=False):
         super().__init__()
         self.register_buffer("filters", filters)
+        self.dense = dense
+        activation = nn.GELU()
+        if dense:
+            # Combine the four overlapping patch grids before the first learned layer.
+            activation = nn.Sequential(activation, nn.AvgPool2d(2))
         self.body = nn.Sequential(
-            nn.GELU(), stage(24, 64), stage(64, 128), stage(128, 256)
+            activation, stage(24, 64), stage(64, 128), stage(128, 256)
         )
         self.species = nn.Linear(512, 30)
         self.form = nn.Linear(512, len(parent))
@@ -139,14 +144,16 @@ class PatchNet(nn.Module):
                 Residual(256),
             )
 
-    def forward(self, x, joint):
-        h = self.body(F.conv2d(x, self.filters, stride=2))
+    def forward(self, x, joint, *, features=False):
+        if self.dense:
+            x = F.pad(x, (0, 1, 0, 1), mode="reflect")
+        h = self.body(F.conv2d(x, self.filters, stride=1 if self.dense else 2))
         # A patch family can be distributed (inflorescence) or concentrated (bud).
         h = h.float().flatten(2)
         h = torch.cat((h.mean(-1), h.amax(-1)), dim=1)
         coarse = self.species(h).float()
         if not joint:
-            return coarse, None
+            return coarse, h if features else None
         logits = self.form(h).float()
         with torch.autocast(x.device.type, enabled=False):
             marginal = logits.softmax(1) @ self.membership
@@ -203,7 +210,9 @@ def local_ce(score, target, classes, other):
     return F.cross_entropy(score.masked_fill(~keep, -1e4), target, reduction="none")
 
 
-def fit(base, tr, bank, draws, sub, mode, bags=None):
+def fit(base, tr, bank, draws, sub, mode, bags=None, *, metric=None):
+    if metric is not None and (mode == "joint" or bags is not None):
+        raise ValueError("Metric losses require a single supervised crop batch")
     joint = mode == "joint"
     local = competing_labels(tr).cuda() if mode == "neighbors" else None
     net = copy.deepcopy(base).train()
@@ -242,10 +251,13 @@ def fit(base, tr, bank, draws, sub, mode, bags=None):
             view = torch.cat((view, context))
         optimizer.zero_grad(set_to_none=True)
         with torch.autocast("cuda", torch.bfloat16):
-            species, aux = net(view, joint)
+            species, aux = net(view, joint, features=metric is not None)
             if include_bag:
                 species, bag_scores = species.split(BATCH)
             loss = F.cross_entropy(species, labels, label_smoothing=0.05)
+            if metric is not None and metric.active[i]:
+                with torch.autocast("cuda", enabled=False):
+                    loss = loss + metric(aux, pick)
             if include_bag:
                 extra = (
                     bag_loss(bag_scores, targets[k])
@@ -326,15 +338,15 @@ def main():
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument(
         "--modes",
-        choices=("flat", "joint", "neighbors", "bags", "consensus", "deep"),
+        choices=("flat", "joint", "neighbors", "bags", "consensus", "deep", "dense"),
         nargs="+",
         default=("flat", "joint", "neighbors"),
     )
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--selected", type=Path, default=ROOT / "rethink_harvest")
     args = parser.parse_args()
-    if "deep" in args.modes and len(args.modes) != 1:
-        parser.error("Use a separate run for the deeper architecture")
+    if {"deep", "dense"}.intersection(args.modes) and len(args.modes) != 1:
+        parser.error("Use a separate run for each architecture")
     if {"bags", "consensus"}.intersection(args.modes) and (
         args.fold != 0 or args.smoke
     ):
@@ -354,9 +366,12 @@ def main():
     args.out.mkdir(parents=True, exist_ok=False)
     bank = pixels(tr.Id, "train")
     sub, parent, keys = form_map(tr)
-    model = PatchNet(whitening(bank[0]), parent, deep="deep" in args.modes).to(
-        "cuda", memory_format=torch.channels_last
-    )
+    model = PatchNet(
+        whitening(bank[0]),
+        parent,
+        deep="deep" in args.modes,
+        dense="dense" in args.modes,
+    ).to("cuda", memory_format=torch.channels_last)
     draws = plan(tr, args.steps, args.seed)
     sig = hashlib.sha256(b"".join(v.numpy().tobytes() for v in draws)).hexdigest()
     draws = tuple(x.cuda() for x in draws)
