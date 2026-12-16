@@ -1,0 +1,7 @@
+experiment,model,control,subset,n,groups,ba,errors,fixed,lost,gain,lo,hi
+PartialComposition_R18x2_views4_w9866,R18x2_mean,R18x2_mean,all,1144,439,0.79894444,230,0,0,0.00000000,0.00000000,0.00000000
+PartialComposition_R18x2_views4_w9866,R18x2_pair,R18x2_mean,all,1144,439,0.78491385,246,24,40,-0.01403059,-0.02684943,-0.00048708
+PartialComposition_R18x2_views4_w9866,R18x2_mean,R18x2_mean,standard,477,111,0.67281888,133,0,0,0.00000000,0.00000000,0.00000000
+PartialComposition_R18x2_views4_w9866,R18x2_pair,R18x2_mean,standard,477,111,0.65209883,139,14,20,-0.02072005,-0.04257266,0.00307813
+PartialComposition_R18x2_views4_w9866,R18x2_mean,R18x2_mean,new_bouquet,667,328,0.86550876,97,0,0,0.00000000,0.00000000,0.00000000
+PartialComposition_R18x2_views4_w9866,R18x2_pair,R18x2_mean,new_bouquet,667,328,0.85374852,107,10,20,-0.01176024,-0.02981654,0.00495207
