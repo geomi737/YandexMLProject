@@ -1,0 +1,10 @@
+experiment,model,control,subset,n,groups,ba,errors,fixed,lost,gain,lo,hi
+R18_s81_originals_e800_CutMix14,reference,reference,all,1144,439,0.83130410,204,0,0,0.00000000,0.00000000,0.00000000
+R18_s81_originals_e800_CutMix14,reference70_pair30,reference,all,1144,439,0.82035233,210,13,19,-0.01095177,-0.02136410,-0.00078676
+R18_s81_originals_e800_CutMix14,reference50_dn25_pair25,reference,all,1144,439,0.82651884,204,24,24,-0.00478526,-0.01790311,0.00853705
+R18_s81_originals_e800_CutMix14,reference,reference,standard,477,111,0.71725593,119,0,0,0.00000000,0.00000000,0.00000000
+R18_s81_originals_e800_CutMix14,reference70_pair30,reference,standard,477,111,0.70419374,121,6,8,-0.01306218,-0.03253181,0.00325971
+R18_s81_originals_e800_CutMix14,reference50_dn25_pair25,reference,standard,477,111,0.71635575,118,12,11,-0.00090017,-0.02713347,0.02468960
+R18_s81_originals_e800_CutMix14,reference,reference,new_bouquet,667,328,0.88918890,85,0,0,0.00000000,0.00000000,0.00000000
+R18_s81_originals_e800_CutMix14,reference70_pair30,reference,new_bouquet,667,328,0.88192380,89,7,11,-0.00726510,-0.01923472,0.00467482
+R18_s81_originals_e800_CutMix14,reference50_dn25_pair25,reference,new_bouquet,667,328,0.88442520,86,12,13,-0.00476370,-0.02097366,0.01129063

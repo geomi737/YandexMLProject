@@ -1,0 +1,10 @@
+experiment,model,control,subset,n,groups,ba,errors,fixed,lost,gain,lo,hi
+R18_s81_Bilinear768_255crops_12tta,reference,reference,all,1144,439,0.83130410,204,0,0,0.00000000,0.00000000,0.00000000
+R18_s81_Bilinear768_255crops_12tta,reference70_template30,reference,all,1144,439,0.82009338,211,10,17,-0.01121072,-0.02033921,-0.00260478
+R18_s81_Bilinear768_255crops_12tta,reference70_repeat30,reference,all,1144,439,0.82657711,205,15,16,-0.00472699,-0.01497626,0.00538285
+R18_s81_Bilinear768_255crops_12tta,reference,reference,standard,477,111,0.71725593,119,0,0,0.00000000,0.00000000,0.00000000
+R18_s81_Bilinear768_255crops_12tta,reference70_template30,reference,standard,477,111,0.69995526,123,4,8,-0.01730066,-0.03532542,-0.00239749
+R18_s81_Bilinear768_255crops_12tta,reference70_repeat30,reference,standard,477,111,0.71105171,120,7,8,-0.00620422,-0.02789637,0.01473214
+R18_s81_Bilinear768_255crops_12tta,reference,reference,new_bouquet,667,328,0.88918890,85,0,0,0.00000000,0.00000000,0.00000000
+R18_s81_Bilinear768_255crops_12tta,reference70_template30,reference,new_bouquet,667,328,0.88333240,88,6,9,-0.00585649,-0.01553786,0.00325178
+R18_s81_Bilinear768_255crops_12tta,reference70_repeat30,reference,new_bouquet,667,328,0.88788361,85,8,8,-0.00130529,-0.01128332,0.00824528
