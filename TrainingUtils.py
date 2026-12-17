@@ -8,6 +8,7 @@ from concurrent.futures.process import BrokenProcessPool
 from contextlib import contextmanager, nullcontext
 from copy import deepcopy
 from dataclasses import dataclass
+from hashlib import sha256
 from io import BytesIO
 from math import isfinite
 from multiprocessing import get_context
@@ -17,7 +18,45 @@ from typing import Optional, Union
 
 import torch
 from torch import nn, optim
-from torch.utils.data import DataLoader, Dataset
+from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
+
+
+class MixedBatchLoader:
+    """Append a class-weighted batch from a pseudo-labeled dataset to each batch."""
+
+    pin_memory = False
+
+    def __init__(self, original_loader, pseudo, *, pseudo_batch_size=4, sampling_power=0.75):
+        self.original_loader = original_loader
+        self.sampler = original_loader.sampler
+        targets = torch.as_tensor(pseudo.targets, dtype=torch.long, device="cpu")
+        weights = torch.bincount(targets)[targets].double().pow(-sampling_power)
+        self.pseudo_sampler = WeightedRandomSampler(
+            weights, pseudo_batch_size * len(original_loader), generator=torch.Generator(),
+        )
+        self.pseudo_loader = DataLoader(
+            pseudo, batch_size=pseudo_batch_size, sampler=self.pseudo_sampler,
+            generator=torch.Generator(),
+        )
+
+    @property
+    def pseudo_batch_size(self):
+        return self.pseudo_loader.batch_size
+
+    def __len__(self):
+        return len(self.original_loader)
+
+    def batches(self):
+        # Derive the pseudo sampling seed without advancing the original generator.
+        generator = getattr(self.sampler, "generator", None) or self.original_loader.generator
+        state = generator.get_state() if generator is not None else torch.get_rng_state()
+        pseudo_seed = int.from_bytes(sha256(state.numpy().tobytes()).digest()[:8], "little")
+        self.pseudo_sampler.generator.manual_seed(pseudo_seed)
+        return zip(self.original_loader, self.pseudo_loader)
+
+    def __iter__(self):
+        for (images, labels), (pseudo_images, pseudo_labels) in self.batches():
+            yield torch.cat((images, pseudo_images)), torch.cat((labels, pseudo_labels))
 
 
 @dataclass
@@ -29,8 +68,13 @@ class DataModel:
     loss_fn: Callable[[torch.Tensor, torch.Tensor], torch.Tensor]
     test_loader: Optional[DataLoader] = None
     device: Union[str, torch.device] = "cuda" if torch.cuda.is_available() else "cpu"
+    pseudo_loss_weight: Optional[float] = None
 
     def __post_init__(self):
+        if self.pseudo_loss_weight is not None and (
+            not isfinite(self.pseudo_loss_weight) or self.pseudo_loss_weight < 0
+        ):
+            raise ValueError("pseudo_loss_weight must be finite and non-negative")
         self.device = torch.device(self.device)
         self.model.to(self.device)
         if isinstance(self.loss_fn, nn.Module):
@@ -217,6 +261,17 @@ class DataModel:
                 self.model.load_state_dict(current_state)
             self.model.train(was_training)
 
+    def _training_loss(self, logits, targets, loader, loss_fn):
+        if self.pseudo_loss_weight is None:
+            return loss_fn(logits, targets)
+
+        pseudo_count = getattr(loader, "pseudo_batch_size", 0)
+        if not isinstance(pseudo_count, int) or not 0 < pseudo_count < targets.shape[0]:
+            raise ValueError("Pseudo-label training needs pseudo_batch_size and both kinds of examples in each batch")
+        original_loss = loss_fn(logits[:-pseudo_count], targets[:-pseudo_count])
+        pseudo_loss = loss_fn(logits[-pseudo_count:], targets[-pseudo_count:])
+        return original_loss + self.pseudo_loss_weight * pseudo_loss
+
     def _run_split(
         self, loader: DataLoader, training: bool = False, *,
         error_pair: Optional[tuple[int, int]] = None, max_examples: int = 12,
@@ -239,7 +294,10 @@ class DataModel:
                     self.optimizer.zero_grad()
                 with torch.autocast(device_type=self.device.type, dtype=torch.bfloat16):
                     logits = self.model(images)
-                    loss = self.loss_fn(logits, targets)
+                    if training:
+                        loss = self._training_loss(logits, targets, loader, self.loss_fn)
+                    else:
+                        loss = self.loss_fn(logits, targets)
                 if training:
                     loss.backward()
                     self.optimizer.step()
