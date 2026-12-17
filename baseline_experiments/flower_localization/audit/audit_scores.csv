@@ -1,0 +1,7 @@
+model,subset,n,correct,errors,classes,ba
+round5_fixed_fold0,all,1144,939,205,30,0.8306655875579401
+round5_fixed_fold0,standard,477,357,120,30,0.7162458240314528
+round5_fixed_fold0,new_bouquet,667,582,85,30,0.8886773883126184
+compact_train1_fold2,all,1143,425,718,30,0.4099292338401098
+compact_train1_fold2,standard,474,142,332,30,0.3386108786752777
+compact_train1_fold2,new_bouquet,669,283,386,30,0.45078010057199447

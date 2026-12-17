@@ -1,0 +1,13 @@
+architecture,fold,seed,epochs,pseudo,pseudo_hash_match,train_hash_match,attributes_hash_match,best_epoch,best_macro_recall,source
+resnet18_multitask,0,42,800,2475,original,original,original,732,0.7930346131324768,sampling_factory/self_training/ensemble_3fold_round2/fold_0_seed_42/results.json
+resnet18_multitask,0,43,800,2475,original,original,original,761,0.7871395945549011,sampling_factory/self_training/ensemble_3fold_round2/fold_0_seed_43/results.json
+densenet121-112_multitask,0,42,800,2475,original,original,original,764,0.7812267541885376,sampling_factory/self_training/ensemble_3fold_densenet121_112_round2/fold_0_seed_42/results.json
+densenet121-112_multitask,0,43,800,2475,original,original,original,793,0.7909173369407654,sampling_factory/self_training/ensemble_3fold_densenet121_112_round2/fold_0_seed_43/results.json
+resnet18_multitask,1,42,800,2315,original,original,original,787,0.7729861736297607,sampling_factory/self_training/ensemble_3fold_round2/fold_1_seed_42/results.json
+resnet18_multitask,1,43,800,2315,original,original,original,764,0.7685076594352722,sampling_factory/self_training/ensemble_3fold_round2/fold_1_seed_43/results.json
+densenet121-112_multitask,1,42,800,2315,original,original,original,787,0.7928133606910706,sampling_factory/self_training/ensemble_3fold_densenet121_112_round2/fold_1_seed_42/results.json
+densenet121-112_multitask,1,43,800,2315,original,original,original,721,0.7960858941078186,sampling_factory/self_training/ensemble_3fold_densenet121_112_round2/fold_1_seed_43/results.json
+resnet18_multitask,2,42,800,2362,original,original,original,766,0.791276216506958,sampling_factory/self_training/ensemble_3fold_round2/fold_2_seed_42/results.json
+resnet18_multitask,2,43,800,2362,original,original,original,799,0.7948914766311646,sampling_factory/self_training/ensemble_3fold_round2/fold_2_seed_43/results.json
+densenet121-112_multitask,2,42,800,2362,original,original,original,770,0.779157817363739,sampling_factory/self_training/ensemble_3fold_densenet121_112_round2/fold_2_seed_42/results.json
+densenet121-112_multitask,2,43,800,2362,original,original,original,781,0.7780491709709167,sampling_factory/self_training/ensemble_3fold_densenet121_112_round2/fold_2_seed_43/results.json

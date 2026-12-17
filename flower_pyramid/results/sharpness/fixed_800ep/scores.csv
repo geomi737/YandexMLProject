@@ -1,0 +1,13 @@
+fold,model,control,subset,n,correct,errors,classes,ba
+0,pyramid_box,pyramid_box,all,1144,714,430,30,0.5895260728408869
+0,pyramid_box_fixed1.375,pyramid_box,all,1144,703,441,30,0.5698675313731503
+0,pyramid_box,pyramid_box,standard,477,260,217,30,0.46975981332492867
+0,pyramid_box_fixed1.375,pyramid_box,standard,477,252,225,30,0.43934824146598833
+0,pyramid_box,pyramid_box,new_bouquet,667,454,213,30,0.6639441329501046
+0,pyramid_box_fixed1.375,pyramid_box,new_bouquet,667,451,216,30,0.654065484803293
+0,pyramid_box_sharpness,pyramid_box_sharpness,all,1144,734,410,30,0.6080478245818429
+0,pyramid_box_sharpness_fixed1.375,pyramid_box_sharpness,all,1144,737,407,30,0.6125185785317395
+0,pyramid_box_sharpness,pyramid_box_sharpness,standard,477,267,210,30,0.481353792018428
+0,pyramid_box_sharpness_fixed1.375,pyramid_box_sharpness,standard,477,273,204,30,0.4969885636166971
+0,pyramid_box_sharpness,pyramid_box_sharpness,new_bouquet,667,467,200,30,0.6783986344174789
+0,pyramid_box_sharpness_fixed1.375,pyramid_box_sharpness,new_bouquet,667,464,203,30,0.6714197308741738

@@ -1,0 +1,7 @@
+fold,model,control,subset,n,correct,errors,classes,ba
+0,pyramid_box_sharpness,pyramid_box_sharpness,all,1144,734,410,30,0.6080478245818429
+0,pyramid_box_sharpness_fixed1.375,pyramid_box_sharpness,all,1144,737,407,30,0.6125185785317395
+0,pyramid_box_sharpness,pyramid_box_sharpness,standard,477,267,210,30,0.481353792018428
+0,pyramid_box_sharpness_fixed1.375,pyramid_box_sharpness,standard,477,273,204,30,0.4969885636166971
+0,pyramid_box_sharpness,pyramid_box_sharpness,new_bouquet,667,467,200,30,0.6783986344174789
+0,pyramid_box_sharpness_fixed1.375,pyramid_box_sharpness,new_bouquet,667,464,203,30,0.6714197308741738
