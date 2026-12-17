@@ -1,0 +1,7 @@
+experiment,model,control,subset,n,groups,ba,errors,fixed,lost,gain,lo,hi
+R18_cross48_pair551_s167_512steps_6tta_kept425,automatic,automatic,all,1144,439,0.79084986,236,0,0,0.00000000,0.00000000,0.00000000
+R18_cross48_pair551_s167_512steps_6tta_kept425,reviewed,automatic,all,1144,439,0.78853791,239,5,8,-0.00231195,-0.01123727,0.00646287
+R18_cross48_pair551_s167_512steps_6tta_kept425,automatic,automatic,standard,477,111,0.66709377,140,0,0,0.00000000,0.00000000,0.00000000
+R18_cross48_pair551_s167_512steps_6tta_kept425,reviewed,automatic,standard,477,111,0.67198829,139,4,3,0.00489452,-0.01205699,0.02333757
+R18_cross48_pair551_s167_512steps_6tta_kept425,automatic,automatic,new_bouquet,667,328,0.86138939,96,0,0,0.00000000,0.00000000,0.00000000
+R18_cross48_pair551_s167_512steps_6tta_kept425,reviewed,automatic,new_bouquet,667,328,0.85618376,100,1,5,-0.00520563,-0.01442717,0.00345617
