@@ -1,0 +1,10 @@
+experiment,model,control,subset,n,groups,ba,errors,fixed,lost,gain,lo,hi
+R5Patch_DN6_R18x4_12views_agree5of6_odds2,reference,reference,all,1144,439,0.83130410,204,0,0,0.00000000,0.00000000,0.00000000
+R5Patch_DN6_R18x4_12views_agree5of6_odds2,standard_consensus,reference,all,1144,439,0.83004692,204,2,2,-0.00125718,-0.00434983,0.00121207
+R5Patch_DN6_R18x4_12views_agree5of6_odds2,all_consensus,reference,all,1144,439,0.82741250,205,5,6,-0.00389161,-0.01020588,0.00166140
+R5Patch_DN6_R18x4_12views_agree5of6_odds2,reference,reference,standard,477,111,0.71725593,119,0,0,0.00000000,0.00000000,0.00000000
+R5Patch_DN6_R18x4_12views_agree5of6_odds2,standard_consensus,reference,standard,477,111,0.71589714,118,2,1,-0.00135879,-0.00822071,0.00317460
+R5Patch_DN6_R18x4_12views_agree5of6_odds2,all_consensus,reference,standard,477,111,0.71311936,119,2,2,-0.00413657,-0.01338449,0.00245106
+R5Patch_DN6_R18x4_12views_agree5of6_odds2,reference,reference,new_bouquet,667,328,0.88918890,85,0,0,0.00000000,0.00000000,0.00000000
+R5Patch_DN6_R18x4_12views_agree5of6_odds2,standard_consensus,reference,new_bouquet,667,328,0.88811363,86,0,1,-0.00107527,-0.00325203,0.00000000
+R5Patch_DN6_R18x4_12views_agree5of6_odds2,all_consensus,reference,new_bouquet,667,328,0.88692254,86,3,4,-0.00226636,-0.00968678,0.00450643

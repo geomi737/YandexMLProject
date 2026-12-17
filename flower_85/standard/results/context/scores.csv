@@ -1,0 +1,7 @@
+experiment,model,control,subset,n,groups,ba,errors,fixed,lost,gain,lo,hi
+parallel_SE800_context_a0.1_stdTrain,cosine,cosine,all,1144,439,0.80041106,216,0,0,0.00000000,0.00000000,0.00000000
+parallel_SE800_context_a0.1_stdTrain,stable,cosine,all,1144,439,0.80186164,226,16,26,0.00145059,-0.00935999,0.01262855
+parallel_SE800_context_a0.1_stdTrain,cosine,cosine,standard,477,111,0.66422800,129,0,0,0.00000000,0.00000000,0.00000000
+parallel_SE800_context_a0.1_stdTrain,stable,cosine,standard,477,111,0.67379785,135,8,14,0.00956985,-0.01029065,0.03403739
+parallel_SE800_context_a0.1_stdTrain,cosine,cosine,new_bouquet,667,328,0.87730549,87,0,0,0.00000000,0.00000000,0.00000000
+parallel_SE800_context_a0.1_stdTrain,stable,cosine,new_bouquet,667,328,0.87366148,91,8,12,-0.00364401,-0.01396692,0.00664570

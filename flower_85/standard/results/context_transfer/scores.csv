@@ -1,0 +1,13 @@
+experiment,model,control,subset,n,groups,ba,errors,fixed,lost,gain,lo,hi
+R5Patch_parallel_SE800_context_a0.1_stdTrain,reference,reference,all,1144,439,0.83130410,204,0,0,0.00000000,0.00000000,0.00000000
+R5Patch_parallel_SE800_context_a0.1_stdTrain,context_delta025,reference,all,1144,439,0.83011587,206,9,11,-0.00118824,-0.00852170,0.00588640
+R5Patch_parallel_SE800_context_a0.1_stdTrain,cosine10,reference,all,1144,439,0.82264299,210,2,8,-0.00866112,-0.01666960,-0.00232704
+R5Patch_parallel_SE800_context_a0.1_stdTrain,stable10,reference,all,1144,439,0.82350973,211,4,11,-0.00779437,-0.01616407,-0.00042608
+R5Patch_parallel_SE800_context_a0.1_stdTrain,reference,reference,standard,477,111,0.71725593,119,0,0,0.00000000,0.00000000,0.00000000
+R5Patch_parallel_SE800_context_a0.1_stdTrain,context_delta025,reference,standard,477,111,0.71036556,122,2,5,-0.00689037,-0.01833757,0.00219488
+R5Patch_parallel_SE800_context_a0.1_stdTrain,cosine10,reference,standard,477,111,0.70602785,122,1,4,-0.01122807,-0.02730208,0.00043290
+R5Patch_parallel_SE800_context_a0.1_stdTrain,stable10,reference,standard,477,111,0.70144696,125,0,6,-0.01580897,-0.03329297,-0.00256410
+R5Patch_parallel_SE800_context_a0.1_stdTrain,reference,reference,new_bouquet,667,328,0.88918890,85,0,0,0.00000000,0.00000000,0.00000000
+R5Patch_parallel_SE800_context_a0.1_stdTrain,context_delta025,reference,new_bouquet,667,328,0.89254286,84,7,6,0.00335396,-0.00577933,0.01265668
+R5Patch_parallel_SE800_context_a0.1_stdTrain,cosine10,reference,new_bouquet,667,328,0.88347568,88,1,4,-0.00571322,-0.01365127,0.00015562
+R5Patch_parallel_SE800_context_a0.1_stdTrain,stable10,reference,new_bouquet,667,328,0.88726724,86,4,5,-0.00192165,-0.01027172,0.00517876
