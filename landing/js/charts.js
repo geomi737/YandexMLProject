@@ -7,6 +7,23 @@
   const fmt = (n, d = 2) => Number(n).toFixed(d).replace(".", ",");
   const fmtSign = (n, d = 2) => (n >= 0 ? "+" : "−") + Math.abs(n).toFixed(d).replace(".", ",");
 
+  function renderMathIn(root) {
+    if (!root || typeof window.renderMathInElement !== "function") return;
+    window.renderMathInElement(root, {
+      delimiters: [
+        { left: "\\[", right: "\\]", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+      throwOnError: false
+    });
+  }
+  if (document.readyState === "complete") {
+    renderMathIn(document.body);
+  } else {
+    window.addEventListener("load", () => renderMathIn(document.body));
+  }
+
   const COLORS = {
     accent: "#28627b",
     accentMid: "#8baeb9",
@@ -1244,6 +1261,7 @@
       g.addEventListener("click", () => {
         abDetail.className = "ablation-detail-bar" + (a.significant ? "" : " is-muted");
         abDetail.innerHTML = `<strong>${a.label}:</strong> ${fmt(a.before)}% → ${fmt(a.after)}% (<strong>${fmtSign(a.diff)} п.п.</strong>, 95% ДИ ${fmtSign(a.lo)} … ${fmtSign(a.hi)}). Исправлено: <strong>${a.fixed}</strong>, новых ошибок: <strong>${a.broken}</strong>. ${a.note}`;
+        renderMathIn(abDetail);
       });
       g.addEventListener("mousemove", (e) => showTip(e, a.label, `${fmt(a.before)}% → ${fmt(a.after)}%<br/>95% ДИ: ${fmtSign(a.lo)} … ${fmtSign(a.hi)} п.п.`));
       g.addEventListener("mouseleave", hideTip);
@@ -1549,16 +1567,18 @@
   const PIPE_NOTES = {
     tta: "<strong>Шесть видов TTA (+0,52 п.п., 95% ДИ −0,19 … +1,24):</strong> усреднение предсказаний по исходнику 112 px, увеличенному центру, уменьшенной версии 96 px и отражениям каждого варианта сглаживает чувствительность к кадрированию.",
     ens: "<strong>Ансамбль R18 (60%) + DN121 (40%):</strong> вероятности сначала усредняются внутри каждого семейства по всем фолдам, а затем смешиваются между двумя архитектурно разными сетями — плотные связи DenseNet хорошо дополняют остаточные блоки ResNet.",
-    obj: "<strong>Мягкий бонус типа объекта (+0,21 п.п., 95% ДИ −0,04 … +0,47):</strong> вероятности видов, совместимых с предсказанным вспомогательной головой атрибутом <code>object_type</code>, умножаются на <code>1 + 0,5·q</code>.",
-    prior: "<strong>Поправка частот логитов (+1,15 п.п., 95% ДИ +0,57 … +1,77):</strong> главный статистически значимый шаг инференса. Вычитание <code>0,875·log(n_c)</code> компенсирует 8-кратный перекос классов под Balanced Accuracy."
+    obj: "<strong>Мягкий бонус типа объекта (+0,21 п.п., 95% ДИ −0,04 … +0,47):</strong> вероятности видов, совместимых с предсказанным вспомогательной головой атрибутом <code>object_type</code>, умножаются на \\(1 + 0{,}5\\,q\\).",
+    prior: "<strong>Поправка частот логитов (+1,15 п.п., 95% ДИ +0,57 … +1,77):</strong> главный статистически значимый шаг инференса. Вычитание \\(0{,}875 \\log n_c\\) компенсирует 8-кратный перекос классов под Balanced Accuracy."
   };
   const pipeDetail = document.getElementById("pipe-detail");
   pipeDetail.innerHTML = PIPE_NOTES.tta;
+  renderMathIn(pipeDetail);
   document.querySelectorAll("#pipe-steps .pipe-step").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#pipe-steps .pipe-step").forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
       pipeDetail.innerHTML = PIPE_NOTES[btn.dataset.pipe];
+      renderMathIn(pipeDetail);
     });
   });
 
@@ -1747,7 +1767,7 @@
       const dTxt = fmtDelta ? fmtDelta(r) : (r.delta === 0 ? "база" : fmtSign(r.delta, 2));
       const dCol = kind === "win" ? "#28627b" : kind === "neg" ? "#ac6538" : "#677179";
       return `
-        <div class="mini-bar-row" title="${r.note || ""}">
+        <div class="mini-bar-row" title="${(r.note || "").replace(/\\\(|\\\)/g, "")}">
           <div class="mini-bar-label">${r.name}${r.tag ? `<span class="mini-bar-sub">${r.tag}</span>` : ""}</div>
           <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pct.toFixed(1)}%;background:${col};"></div></div>
           <div class="mini-bar-val"><strong>${fmt(r.ba, 2)}%</strong><span style="color:${dCol};">${dTxt}</span></div>
@@ -2134,6 +2154,7 @@
           <td><span class="verdict-pill ${r.verdict}">${vLabel[r.verdict]}</span></td>
         </tr>
       `).join("");
+      renderMathIn(tbody);
     }
     renderCatalog();
     searchInput.addEventListener("input", renderCatalog);

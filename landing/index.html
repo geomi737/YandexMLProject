@@ -8,7 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=9" />
+  <link rel="stylesheet" href="css/styles.css?v=11" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
   <div id="reading-progress" aria-hidden="true"></div>
@@ -519,7 +522,7 @@
               <div class="panel-head-row" style="margin-bottom:8px;">
                 <div>
                   <h3 class="figure-title">2. Состав одного мини-батча (24 + 4)</h3>
-                  <p class="figure-subtitle">Сравните случайную выборку с нашим балансировщиком <code>n_c<sup>−0,75</sup></code></p>
+                  <p class="figure-subtitle">Сравните случайную выборку с нашим балансировщиком \(n_c^{-0{,}75}\)</p>
                 </div>
                 <div class="segmented compact" role="tablist" aria-label="Режим формирования батча">
                   <button type="button" data-batch-mode="uniform">Без балансировки</button>
@@ -835,13 +838,13 @@
         </figcaption>
       </figure>
 
-      <h3>Симулятор поправки логитов <code>−τ · log n_c</code></h3>
+      <h3>Симулятор поправки логитов \(-\tau \log n_c\)</h3>
       <p class="sidenote-anchor">
         <span class="sidenote">
           <span class="sn-title">Парадокс Balanced Accuracy</span>
           При включении поправки частот исправлено <strong>56</strong> ошибок, но добавлено <strong>70</strong>. Обычная accuracy упала с 82,72% до 82,31%, а Balanced Accuracy выросла с 82,70% до <strong>83,85%</strong>.
         </span>
-        Пять верных ответов по калле (<code>n=68</code>) в Balanced Accuracy весят больше, чем двадцать четыре верных ответа по розе (<code>n=465</code>). Поправка частот сдвигает границу решения в пользу редких видов: двигайте ползунок <code>τ</code>, чтобы увидеть реальную кривую компромисса.
+        Пять верных ответов по калле (\(n = 68\)) в Balanced Accuracy весят больше, чем двадцать четыре верных ответа по розе (\(n = 465\)). Поправка частот сдвигает границу решения в пользу редких видов: двигайте ползунок \(\tau\), чтобы увидеть реальную кривую компромисса.
       </p>
 
       <figure class="figure-block wide">
@@ -867,13 +870,13 @@
           <div class="logit-cards-8" id="logit-cards"></div>
 
           <div class="scrubber-row" style="border-top-color:#e2dfd4;">
-            <label class="scrubber-label" for="tau-slider"><code>τ</code> = <span id="tau-val" class="tnum">0,875</span></label>
+            <label class="scrubber-label" for="tau-slider">\(\tau\) = <span id="tau-val" class="tnum">0,875</span></label>
             <input type="range" id="tau-slider" class="scrubber" min="0" max="1.25" value="0.875" step="0.025" />
             <div class="scrubber-readout" id="tau-readout">BA: 83,85% · Acc: 82,31%</div>
           </div>
         </div>
         <figcaption>
-          <strong>Рис. 9.</strong> При выбранном значении <code>τ = 0,875</code> редкая протея получает относительный бонус <code>+0,59</code> логита к среднему классу, а частая роза — штраф <code>−1,23</code>. Разница между ними составляет <strong>+1,82</strong> логита.
+          <strong>Рис. 9.</strong> При выбранном значении \(\tau = 0{,}875\) редкая протея получает относительный бонус <code>+0,59</code> логита к среднему классу, а частая роза — штраф <code>−1,23</code>. Разница между ними составляет <strong>+1,82</strong> логита.
         </figcaption>
       </figure>
 
@@ -1218,12 +1221,16 @@
         <summary>Показать точную формулу постобработки логитов</summary>
         <div class="details-body">
           <p style="font-size:13px; margin-bottom:8px;">Умножение вероятностей видов на мягкий бонус совместимости с типом объекта и логарифмическая поправка по частоте классов, рассчитанной строго на обучающей части фолда:</p>
-          <pre class="code-box">p_adj(c | x) = p(c | x) · (1 + α · q_type(x) · 𝟙[c совместим с t*])
-score(c | x) = log(p_adj(c | x) / Σ p_adj) − τ · log(n_c)
-
-# Параметры финального ансамбля:
-# α = 0,5   (сила бонуса по типу объекта, уверенность q_type)
-# τ = 0,875 (сила поправки на частоту n_c из train)</pre>
+          <div class="math-block">
+            \[p_{\mathrm{adj}}(c \mid x) = p(c \mid x)\,\Bigl(1 + \alpha\, q_{\mathrm{type}}(x)\,\mathbf{1}\bigl[c \in \mathcal{C}(t^*)\bigr]\Bigr)\]
+            \[\mathrm{score}(c \mid x) = \log\!\left(\frac{p_{\mathrm{adj}}(c \mid x)}{\sum_{k=1}^{30} p_{\mathrm{adj}}(k \mid x)}\right) - \tau \log n_c\]
+          </div>
+          <ul class="math-params">
+            <li>\(\alpha = 0{,}5\) — сила мягкого бонуса за совместимость с типом объекта;</li>
+            <li>\(q_{\mathrm{type}}(x)\) и \(t^*\) — уверенность и предсказанный класс вспомогательной головы типа объекта;</li>
+            <li>\(\mathcal{C}(t^*)\) — виды, встречавшиеся с типом объекта \(t^*\) в обучающей части фолда;</li>
+            <li>\(\tau = 0{,}875\) — коэффициент поправки на частоту классов \(n_c\) из train фолда.</li>
+          </ul>
         </div>
       </details>
     </section>
@@ -1314,7 +1321,7 @@ score(c | x) = log(p_adj(c | x) / Σ p_adj) − τ · log(n_c)
 Архитектуры: ResNet-18 (60%) + DenseNet-121 (40%), пересобранный вход
 Оптимизатор: AdamW (weight decay 0,2) + OneCycleLR (max_lr 1e-3)
 Расписание:  800 эпох × 32 шага, Mixup/CutMix выкл. за 60 эпох
-Сэмплинг:    вес n_c^(-0,75) · 24 реальных + 4 псевдо (вес потерь 0,2)
+Сэмплинг:    вес n_c⁻⁰·⁷⁵ · 24 реальных + 4 псевдо (вес потерь 0,2)
 Поправка:    бонус типа объекта (α = 0,5) · логиты −0,875 · log(n_c)</pre>
       </div>
     </section>
@@ -1329,8 +1336,8 @@ score(c | x) = log(p_adj(c | x) / Σ p_adj) − τ · log(n_c)
   <div id="fn-pop" class="fn-pop" role="tooltip"></div>
   <div id="chart-tooltip" role="tooltip"></div>
 
-  <script src="js/data.js?v=8"></script>
+  <script src="js/data.js?v=11"></script>
   <script src="js/activations.js?v=4"></script>
-  <script src="js/charts.js?v=10"></script>
+  <script src="js/charts.js?v=11"></script>
 </body>
 </html>
