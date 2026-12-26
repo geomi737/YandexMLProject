@@ -1,0 +1,7 @@
+services:
+  landing:
+    build: .
+    container_name: bouquet-landing
+    restart: unless-stopped
+    ports:
+      - "${LANDING_PORT:-80}:80"
