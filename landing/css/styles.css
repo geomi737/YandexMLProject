@@ -3401,3 +3401,411 @@ ol.ref-list li {
     height: 110px;
   }
 }
+
+/* ===== v8 Comprehensive Research Upgrade Styles ===== */
+.tier-guide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 5px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--dek-ink);
+}
+
+.tier-guide-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.tier-badge.t1 {
+  background: #fdf2e6;
+  color: #a35a1d;
+  border: 1px solid #e6c6a2;
+}
+
+.tier-badge.t2 {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid #bdd4de;
+}
+
+.tier-badge.t3 {
+  background: var(--track);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.early-facts-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.early-fact-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 14px 15px;
+  font-family: var(--sans);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.early-fact-card strong {
+  font-size: 13px;
+  color: var(--ink-strong);
+  margin-top: 2px;
+}
+
+.early-fact-card .ef-val {
+  font-family: var(--display);
+  font-size: 23px;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.early-fact-card .ef-val.bad {
+  color: var(--orange);
+}
+
+.early-fact-card p {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0;
+}
+
+.early-pseudo-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin: 18px 0 22px;
+  font-family: var(--sans);
+}
+
+.ep-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.ep-head strong {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-strong);
+  margin-top: 5px;
+}
+
+.ep-note {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.ep-foot {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--dek-ink);
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.mini-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-family: var(--sans);
+}
+
+.mini-bar-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) minmax(0, 1fr) 128px;
+  gap: 12px;
+  align-items: center;
+  font-size: 12.5px;
+}
+
+.mini-bar-label {
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.mini-bar-sub {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.mini-bar-track {
+  position: relative;
+  height: 16px;
+  background: var(--track);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.mini-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.25s ease;
+}
+
+.mini-bar-val {
+  text-align: right;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mini-bar-val strong {
+  color: var(--ink-strong);
+}
+
+.mini-bar-val span {
+  font-size: 11px;
+  margin-left: 5px;
+  font-weight: 600;
+}
+
+/* Mechanistic Embedding Lab Test Portrait Tab */
+.diag-test-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 6px 0 4px;
+  font-family: var(--sans);
+}
+
+.diag-test-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 14px 16px;
+}
+
+.diag-test-card.is-test {
+  background: #f3f8fa;
+  border-color: var(--accent);
+}
+
+.diag-test-card .dt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.diag-test-card .dt-head strong {
+  font-size: 13.5px;
+  color: var(--ink-strong);
+}
+
+.diag-test-card .dt-head span {
+  font-size: 10.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dt-metric {
+  margin-bottom: 10px;
+}
+
+.dt-metric-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--dek-ink);
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dt-metric-head b {
+  color: var(--ink-strong);
+}
+
+/* Final Evaluation Scorecard */
+.eval-scorecard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+  font-family: var(--sans);
+}
+
+.eval-col {
+  border-radius: 6px;
+  padding: 15px 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.eval-col.is-good {
+  border-top: 3px solid var(--accent);
+}
+
+.eval-col.is-warn {
+  border-top: 3px solid var(--orange);
+}
+
+.eval-col.is-next {
+  border-top: 3px solid var(--navy);
+}
+
+.eval-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 8px;
+  color: var(--ink-strong);
+}
+
+.eval-col ul {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--dek-ink);
+}
+
+/* Tier 3 Searchable Experiment Catalog */
+.catalog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.catalog-search {
+  flex: 1 1 220px;
+  min-width: 180px;
+  padding: 6px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--ink);
+  background: #fff;
+}
+
+.catalog-search:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.catalog-select {
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink);
+  background: #fff;
+}
+
+.catalog-meta {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.catalog-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.catalog-table th,
+.catalog-table td {
+  vertical-align: top;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 9px 8px;
+  overflow-wrap: anywhere;
+}
+
+.catalog-table td.num {
+  white-space: normal;
+}
+
+.catalog-note {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.verdict-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.verdict-pill.win { background: var(--accent-soft); color: var(--accent); }
+.verdict-pill.part { background: #f5ecd6; color: #7e5917; }
+.verdict-pill.neg { background: var(--orange-soft); color: var(--orange); }
+.verdict-pill.diag { background: #edf0f2; color: #46535b; }
+
+@media (max-width: 960px) {
+  .early-facts-strip,
+  .diag-test-grid,
+  .eval-scorecard {
+    grid-template-columns: 1fr;
+  }
+  .mini-bar-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .mini-bar-val {
+    text-align: left;
+  }
+}
+
+@media (max-width: 720px) {
+  .tier-guide {
+    font-size: 11.5px;
+    gap: 8px 12px;
+  }
+  .catalog-controls > .segmented {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

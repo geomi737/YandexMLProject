@@ -1572,4 +1572,587 @@
       <td class="num">${fmt(r.new)}%</td>
     </tr>
   `).join("");
+
+  // ===== 17. v8: Architectural Surgery Ladder (Tier 1) =====
+  if (DATA.surgeryLadder && document.getElementById("chart-surgery-ladder")) {
+    const svg = document.getElementById("chart-surgery-ladder");
+    const detail = document.getElementById("surgery-detail");
+    const steps = DATA.surgeryLadder;
+    let activeIdx = 1; // highlight "+9.30" no-MaxPool step initially
+
+    function renderSurgery() {
+      svg.innerHTML = "";
+      const W = 980, H = 280, ml = 48, mr = 24, mt = 24, mb = 64;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      const minY = 46, maxY = 84;
+      const sy = (v) => mt + ph - ((v - minY) / (maxY - minY)) * ph;
+      const slot = pw / steps.length;
+      const bw = slot * 0.62;
+
+      [50, 60, 70, 80].forEach((t) => {
+        const y = sy(t);
+        el("line", { x1: ml, y1: y, x2: W - mr, y2: y, stroke: COLORS.grid }, svg);
+        el("text", { x: ml - 8, y: y + 3.5, "text-anchor": "end", "font-size": 10.5, fill: COLORS.muted }, svg).textContent = `${t}%`;
+      });
+
+      // Connecting step line
+      const linePts = steps.map((s, i) => `${(ml + i * slot + slot / 2).toFixed(1)},${sy(s.ba).toFixed(1)}`).join(" ");
+      el("polyline", { points: linePts, fill: "none", stroke: COLORS.accentMid, "stroke-width": 1.6, "stroke-dasharray": "4 3" }, svg);
+
+      steps.forEach((s, i) => {
+        const cx = ml + i * slot + slot / 2;
+        const yTop = sy(s.ba);
+        const yBase = i === 0 ? sy(minY) : sy(steps[i - 1].ba);
+        const isSel = i === activeIdx;
+        const g = el("g", { style: "cursor:pointer" }, svg);
+
+        // Full translucent column
+        el("rect", {
+          x: cx - bw / 2, y: yTop, width: bw, height: Math.max(2, sy(minY) - yTop), rx: 2,
+          fill: isSel ? "rgba(40,98,123,0.18)" : "rgba(40,98,123,0.06)",
+          stroke: isSel ? COLORS.accent : "transparent", "stroke-width": isSel ? 1.5 : 0
+        }, g);
+
+        // Solid delta highlight block
+        const blockFill = i === 0 ? COLORS.navy : (s.delta >= 4 ? COLORS.orange : COLORS.accent);
+        el("rect", {
+          x: cx - bw / 2, y: yTop, width: bw, height: Math.max(4, yBase - yTop), rx: 2,
+          fill: blockFill, opacity: isSel ? 1 : 0.88
+        }, g);
+
+        const blockH = yBase - yTop;
+        if (s.delta > 0 && blockH > 18) {
+          el("text", { x: cx, y: yTop - 7, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: blockFill }, g).textContent = `${fmt(s.ba, 1)}%`;
+          el("text", { x: cx, y: yTop + 13, "text-anchor": "middle", "font-size": 9.5, "font-weight": 600, fill: "#fff" }, g).textContent = `+${fmt(s.delta, 1)}`;
+        } else if (s.delta > 0) {
+          el("text", { x: cx, y: yTop - 18, "text-anchor": "middle", "font-size": 10.2, "font-weight": 700, fill: blockFill }, g).textContent = `${fmt(s.ba, 1)}%`;
+          el("text", { x: cx, y: yTop - 6, "text-anchor": "middle", "font-size": 9.0, "font-weight": 600, fill: COLORS.accent }, g).textContent = `+${fmt(s.delta, 1)}`;
+        } else {
+          el("text", { x: cx, y: yTop - 7, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: blockFill }, g).textContent = `${fmt(s.ba, 1)}%`;
+        }
+        el("text", { x: cx, y: H - 44, "text-anchor": "middle", "font-size": 9.5, fill: COLORS.muted }, g).textContent = s.map;
+        const words = s.short.split(" ");
+        const l1 = words.slice(0, 2).join(" ");
+        const l2 = words.slice(2).join(" ");
+        el("text", { x: cx, y: H - 27, "text-anchor": "middle", "font-size": 9.2, "font-weight": isSel ? 700 : 500, fill: isSel ? COLORS.inkStrong : COLORS.ink }, g).textContent = l1;
+        if (l2) el("text", { x: cx, y: H - 14, "text-anchor": "middle", "font-size": 9, fill: COLORS.muted }, g).textContent = l2;
+
+        g.addEventListener("click", () => { activeIdx = i; renderSurgery(); });
+        g.addEventListener("mousemove", (e) => showTip(e, `Шаг ${s.step}: ${s.short}`, `BA: <b>${fmt(s.ba, 2)}%</b>${s.delta > 0 ? ` (<b>+${fmt(s.delta, 2)} п.п.</b>)` : ""}<br/>Выходная карта: <b>${s.map}</b>`));
+        g.addEventListener("mouseleave", hideTip);
+      });
+
+      const cur = steps[activeIdx];
+      detail.innerHTML = `<strong>Шаг ${cur.step} — ${cur.short}:</strong> <strong>${fmt(cur.ba, 2)}%</strong>${cur.delta > 0 ? ` (<strong>+${fmt(cur.delta, 2)} п.п.</strong>)` : ""}, финальная карта <code>${cur.map}</code>. ${cur.note}`;
+    }
+    renderSurgery();
+  }
+
+  // ===== 18. v8: Architecture Zoo & Micro-Ablations (Tier 2) =====
+  if (DATA.archZoo && document.getElementById("chart-arch-zoo")) {
+    const svg = document.getElementById("chart-arch-zoo");
+    const detail = document.getElementById("zoo-detail");
+    const titleEl = document.getElementById("zoo-title");
+    const subEl = document.getElementById("zoo-subtitle");
+    let zooTab = "families";
+
+    function renderZoo() {
+      svg.innerHTML = "";
+      if (zooTab === "families") {
+        titleEl.textContent = "18 архитектур с нуля на 3 431 вырезке";
+        subEl.textContent = "Цвет: тёмно-синий — лидеры ансамбля, серо-голубой — CNN, оранжевый — трансформеры/ConvNeXt и провалы";
+        const rows = DATA.archZoo.families;
+        const W = 980, H = 445, ml = 250, mr = 64, mt = 14, mb = 30;
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        const pw = W - ml - mr, ph = H - mt - mb;
+        const minV = 50, maxV = 85;
+        const sx = (v) => ml + ((Math.max(minV, Math.min(maxV, v)) - minV) / (maxV - minV)) * pw;
+        [50, 60, 70, 80].forEach((t) => {
+          const x = sx(t);
+          el("line", { x1: x, y1: mt, x2: x, y2: mt + ph, stroke: COLORS.grid }, svg);
+          el("text", { x, y: H - 10, "text-anchor": "middle", "font-size": 10.5, fill: COLORS.muted }, svg).textContent = `${t}%`;
+        });
+        const step = ph / rows.length;
+        const bh = step * 0.66;
+        rows.forEach((r, i) => {
+          const y = mt + i * step + (step - bh) / 2;
+          const col = r.group === "winner" ? COLORS.accent : r.group === "cnn" ? COLORS.accentMid : COLORS.orange;
+          const g = el("g", { style: "cursor:pointer" }, svg);
+          el("rect", { x: ml, y, width: Math.max(4, sx(r.ba) - ml), height: bh, rx: 2, fill: col }, g);
+          el("text", { x: ml - 10, y: y + bh / 2 + 3.5, "text-anchor": "end", "font-size": 11, "font-weight": r.group === "winner" ? 600 : 400, fill: COLORS.ink }, g).textContent = r.name;
+          el("text", { x: sx(r.ba) + 7, y: y + bh / 2 + 3.5, "font-size": 10.5, "font-weight": 600, fill: col }, g).textContent = `${fmt(r.ba, 2)}%`;
+          g.addEventListener("click", () => {
+            detail.innerHTML = `<strong>${r.name}</strong> (${r.split}): <strong>${fmt(r.ba, 2)}%</strong>. ${r.note}`;
+          });
+          g.addEventListener("mousemove", (e) => showTip(e, r.name, `${r.split}: <b>${fmt(r.ba, 2)}%</b><br/>${r.note}`));
+          g.addEventListener("mouseleave", hideTip);
+        });
+        detail.innerHTML = `<strong>${rows[0].name}:</strong> ${rows[0].note}`;
+      } else {
+        const isBlocks = zooTab === "blocks";
+        const rows = isBlocks ? DATA.archZoo.blocks : DATA.archZoo.recipe;
+        titleEl.textContent = isBlocks ? "Микро-абляции блоков и предобработки (дельта, п.п.)" : "Рецепт обучения, аугментации и головы (дельта, п.п.)";
+        subEl.textContent = isBlocks ? "Разница относительно контрольного запуска ResNet-18 на фолде 0" : "Разница относительно контрольного запуска ResNet-18 на том же разбиении";
+        const W = 980, H = isBlocks ? 340 : 320, ml = 290, mr = 72, mt = 16, mb = 30;
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        const pw = W - ml - mr, ph = H - mt - mb;
+        const minV = isBlocks ? -34 : -3.2;
+        const maxV = isBlocks ? 2.5 : 1.6;
+        const sx = (v) => ml + ((Math.max(minV, Math.min(maxV, v)) - minV) / (maxV - minV)) * pw;
+        const x0 = sx(0);
+        const ticks = isBlocks ? [-30, -25, -20, -15, -10, -5, 0] : [-2.5, -2, -1.5, -1, -0.5, 0, 0.5, 1];
+        ticks.forEach((t) => {
+          const x = sx(t);
+          el("line", { x1: x, y1: mt, x2: x, y2: mt + ph, stroke: t === 0 ? COLORS.navy : COLORS.grid, "stroke-width": t === 0 ? 1.3 : 1 }, svg);
+          el("text", { x, y: H - 10, "text-anchor": "middle", "font-size": 10.5, fill: COLORS.muted }, svg).textContent = t === 0 ? "0" : fmtSign(t, isBlocks ? 0 : 1);
+        });
+        const step = ph / rows.length;
+        const bh = step * 0.62;
+        rows.forEach((r, i) => {
+          const y = mt + i * step + (step - bh) / 2;
+          const x1 = sx(r.delta);
+          const col = r.delta > 0 ? COLORS.accent : r.delta < 0 ? COLORS.orange : COLORS.accentMid;
+          const g = el("g", { style: "cursor:pointer" }, svg);
+          el("rect", { x: Math.min(x0, x1), y, width: Math.max(3, Math.abs(x1 - x0)), height: bh, rx: 2, fill: col }, g);
+          el("text", { x: ml - 10, y: y + bh / 2 + 3.5, "text-anchor": "end", "font-size": 11, fill: COLORS.ink }, g).textContent = r.name;
+          el("text", { x: r.delta >= 0 ? x1 + 6 : x1 - 6, y: y + bh / 2 + 3.5, "text-anchor": r.delta >= 0 ? "start" : "end", "font-size": 10.5, "font-weight": 600, fill: col }, g).textContent = r.delta === 0 ? "эталон" : `${fmtSign(r.delta, 2)} п.п.`;
+          g.addEventListener("click", () => {
+            detail.innerHTML = `<strong>${r.name}:</strong> ${fmt(r.ba, 2)}% BA (<strong>${fmtSign(r.delta, 2)} п.п.</strong>). ${r.note}`;
+          });
+          g.addEventListener("mousemove", (e) => showTip(e, r.name, `BA: <b>${fmt(r.ba, 2)}%</b> (${fmtSign(r.delta, 2)} п.п.)<br/>${r.note}`));
+          g.addEventListener("mouseleave", hideTip);
+        });
+        detail.innerHTML = `<strong>${rows[0].name}:</strong> ${rows[0].note}`;
+      }
+    }
+    renderZoo();
+    document.querySelectorAll("[data-zoo-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-zoo-tab]").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        zooTab = btn.dataset.zooTab;
+        renderZoo();
+      });
+    });
+  }
+
+  // ===== 19. v8: Mini Comparative Bar Lists (Early Pseudo, SSL, Domain Mitigations) =====
+  function renderMiniBars(targetId, items, minV, maxV, fmtDelta) {
+    const host = document.getElementById(targetId);
+    if (!host || !items) return;
+    host.innerHTML = items.map((r) => {
+      const pct = Math.max(4, Math.min(100, ((r.ba - minV) / (maxV - minV)) * 100));
+      const kind = r.verdict || r.type || (r.delta >= 0 ? "win" : "neg");
+      const col = kind === "win" ? "#28627b" : kind === "part" ? "#8baeb9" : kind === "base" ? "#274765" : "#ac6538";
+      const dTxt = fmtDelta ? fmtDelta(r) : (r.delta === 0 ? "база" : fmtSign(r.delta, 2));
+      const dCol = kind === "win" ? "#28627b" : kind === "neg" ? "#ac6538" : "#677179";
+      return `
+        <div class="mini-bar-row" title="${r.note || ""}">
+          <div class="mini-bar-label">${r.name}${r.tag ? `<span class="mini-bar-sub">${r.tag}</span>` : ""}</div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pct.toFixed(1)}%;background:${col};"></div></div>
+          <div class="mini-bar-val"><strong>${fmt(r.ba, 2)}%</strong><span style="color:${dCol};">${dTxt}</span></div>
+        </div>
+      `;
+    }).join("");
+  }
+  renderMiniBars("early-pseudo-bars", DATA.earlyPseudoLessons, 54, 59.5);
+  renderMiniBars("ssl-bars", DATA.sslVsScratch, 64, 82, (r) => `${fmtSign(r.delta, 2)}`);
+  renderMiniBars("domain-mitigation-bars", DATA.domainMitigations, 78, 83);
+
+  // ===== 20. v8: BN Recalibration Widget (Tier 1) =====
+  if (DATA.bnRecalibration && document.getElementById("chart-bn-recal")) {
+    const svg = document.getElementById("chart-bn-recal");
+    const detail = document.getElementById("bn-detail");
+    let bnMode = "bn";
+    const meta = {
+      bn: { key: "bn", lbl: "После пересчёта BN", avg: DATA.bnRecalibration.summary.bnOnly, desc: "Один проход по чистым обучающим кропам фолда (без Mixup/CutMix и без шагов градиента) поднял <strong>6 из 6</strong> одиночных моделей в среднем на <strong>+0,94 п.п.</strong> (78,87% → 79,81%)." },
+      bnPrior: { key: "bnPrior", lbl: "BN + поправка частот", avg: DATA.bnRecalibration.summary.bnPlusPrior, desc: "Связка пересчёта BN и мягкой поправки частот остаётся <strong>1-view</strong> инференсом, но даёт уже <strong>+1,32 п.п.</strong> (78,87% → 80,19%)." },
+      tta4: { key: "tta4", lbl: "112/96 4× TTA + поправка", avg: DATA.bnRecalibration.summary.mscale4Prior, desc: "Два разрешения с отражениями (без пересчёта BN) выходят на <strong>80,24%</strong> (<strong>+1,37 п.п.</strong>) — почти идеально совпадая с эффектом одного пересчёта BN + поправки." },
+    };
+
+    function renderBn() {
+      svg.innerHTML = "";
+      const runs = DATA.bnRecalibration.runs;
+      const m = meta[bnMode];
+      const W = 980, H = 240, ml = 56, mr = 32, mt = 26, mb = 36;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      const minY = 77.6, maxY = 81.8;
+      const sy = (v) => mt + ph - ((v - minY) / (maxY - minY)) * ph;
+
+      [78, 79, 80, 81].forEach((t) => {
+        const y = sy(t);
+        el("line", { x1: ml, y1: y, x2: W - mr, y2: y, stroke: COLORS.grid }, svg);
+        el("text", { x: ml - 8, y: y + 3.5, "text-anchor": "end", "font-size": 10.5, fill: COLORS.muted }, svg).textContent = `${t}%`;
+      });
+
+      const slot = pw / runs.length;
+      runs.forEach((r, i) => {
+        const cx = ml + i * slot + slot / 2;
+        const y0 = sy(r.plain);
+        const y1 = sy(r[m.key]);
+        const d = r[m.key] - r.plain;
+        const g = el("g", { style: "cursor:pointer" }, svg);
+        el("line", { x1: cx, y1: y0, x2: cx, y2: y1, stroke: COLORS.accentMid, "stroke-width": 3.5, "stroke-linecap": "round" }, g);
+        el("circle", { cx, cy: y0, r: 6, fill: "#fff", stroke: COLORS.navy, "stroke-width": 2.2 }, g);
+        el("circle", { cx, cy: y1, r: 6.5, fill: COLORS.accent }, g);
+        el("text", { x: cx, y: y1 - 12, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: COLORS.accent }, g).textContent = `${fmt(r[m.key], 2)}% (+${fmt(d, 2)})`;
+        el("text", { x: cx, y: y0 + 18, "text-anchor": "middle", "font-size": 10, fill: COLORS.muted }, g).textContent = `${fmt(r.plain, 2)}%`;
+        el("text", { x: cx, y: H - 10, "text-anchor": "middle", "font-size": 11, "font-weight": 600, fill: COLORS.ink }, g).textContent = r.label;
+        g.addEventListener("mousemove", (e) => showTip(e, r.label, `Обычный 1-view: <b>${fmt(r.plain, 2)}%</b><br/>${m.lbl}: <b>${fmt(r[m.key], 2)}%</b> (<b>+${fmt(d, 2)} п.п.</b>)`));
+        g.addEventListener("mouseleave", hideTip);
+      });
+
+      detail.innerHTML = `<strong>Среднее по 6 прогонам:</strong> 78,87% → <strong>${fmt(m.avg, 2)}%</strong>. ${m.desc}`;
+    }
+    renderBn();
+    document.querySelectorAll("[data-bn-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-bn-mode]").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        bnMode = btn.dataset.bnMode;
+        renderBn();
+      });
+    });
+  }
+
+  // ===== 21. v8: Mechanistic Embedding Diagnostics Lab (Tier 1, 4 Tabs) =====
+  if (DATA.diagnostics && document.getElementById("embed-lab")) {
+    const D = DATA.diagnostics;
+    const stage = document.getElementById("diag-stage");
+    const titleEl = document.getElementById("diag-title");
+    const subEl = document.getElementById("diag-subtitle");
+    const insightEl = document.getElementById("diag-insight");
+    let diagTab = "probes";
+
+    function renderDiag() {
+      if (diagTab === "probes") {
+        titleEl.textContent = "Линейные пробы на эмбеддингах: есть ли сдвиг к тесту?";
+        subEl.textContent = "ROC-AUC логистической регрессии (4-фолдная проверка по букетам) поверх L2-нормированных признаков всех 5 фолдов";
+        const svg = el("svg", { class: "chart-svg", viewBox: "0 0 980 250", role: "img" });
+        stage.innerHTML = "";
+        stage.appendChild(svg);
+        const W = 980, H = 250, ml = 230, mr = 76, mt = 24, mb = 34;
+        const pw = W - ml - mr, ph = H - mt - mb;
+        const sx = (v) => ml + ((v - 0.45) / (0.95 - 0.45)) * pw;
+        [0.5, 0.6, 0.7, 0.8, 0.9].forEach((t) => {
+          const x = sx(t);
+          el("line", { x1: x, y1: mt, x2: x, y2: mt + ph, stroke: t === 0.5 ? COLORS.navy : COLORS.grid, "stroke-dasharray": t === 0.5 ? "4 3" : "" }, svg);
+          el("text", { x, y: H - 10, "text-anchor": "middle", "font-size": 10.5, fill: COLORS.muted }, svg).textContent = fmt(t, 1);
+        });
+        el("text", { x: sx(0.5), y: mt - 8, "text-anchor": "middle", "font-size": 9.5, fill: COLORS.muted }, svg).textContent = "0,5 (неразличимо)";
+        const cats = [
+          { lbl: "Val против Test (сдвиг домена)", key: "valTest", col: COLORS.accent },
+          { lbl: "Standard против New Bouquet", key: "stdNew", col: "#4c7a91" },
+          { lbl: "Train против Val (память сети)", key: "trainVal", col: COLORS.orange },
+        ];
+        const slot = ph / cats.length;
+        cats.forEach((c, i) => {
+          const cy = mt + i * slot + slot / 2;
+          const vR = D.probeMeans.r18[c.key];
+          const vD = D.probeMeans.dn121[c.key];
+          const rDots = D.probes.filter((p) => p.model === "r18").map((p) => p[c.key]);
+          const dDots = D.probes.filter((p) => p.model === "dn121").map((p) => p[c.key]);
+          const maxR = Math.max(vR, ...rDots);
+          const maxD = Math.max(vD, ...dDots);
+          el("text", { x: ml - 12, y: cy + 4, "text-anchor": "end", "font-size": 12, "font-weight": 600, fill: COLORS.ink }, svg).textContent = c.lbl;
+          el("rect", { x: sx(0.5), y: cy - 16, width: Math.max(4, sx(vR) - sx(0.5)), height: 14, rx: 2, fill: c.col }, svg);
+          el("rect", { x: sx(0.5), y: cy + 2, width: Math.max(4, sx(vD) - sx(0.5)), height: 14, rx: 2, fill: c.col, opacity: 0.58 }, svg);
+          rDots.forEach((dv) => el("circle", { cx: sx(dv), cy: cy - 9, r: 2.5, fill: "#fff", stroke: COLORS.navy, "stroke-width": 1 }, svg));
+          dDots.forEach((dv) => el("circle", { cx: sx(dv), cy: cy + 9, r: 2.5, fill: "#fff", stroke: COLORS.navy, "stroke-width": 1 }, svg));
+          el("text", { x: sx(maxR) + 8, y: cy - 5, "font-size": 10.5, "font-weight": 600, fill: c.col }, svg).textContent = `R18 · ${fmt(vR, 3)}`;
+          el("text", { x: sx(maxD) + 8, y: cy + 13, "font-size": 10.5, fill: COLORS.muted }, svg).textContent = `DN121 · ${fmt(vD, 3)}`;
+        });
+        insightEl.innerHTML = "<strong>Главный вывод линейных проб:</strong> <code>val → test AUC ≈ 0,555</code> — скрытый тест почти неотличим от валидации (нет грубого сдвига камеры или освещения). При этом <code>train → val AUC ≈ 0,845</code> показывает заметный след запоминания обучающих вырезок после 800 эпох.";
+      } else if (diagTab === "pairs") {
+        titleEl.textContent = "«Память букета»: косинусное сходство внутри одного фото против разных";
+        subEl.textContent = "На отложенной валидации сравниваются пары вырезок из одного букета и подобранные пары того же класса/источника из разных букетов";
+        const svg = el("svg", { class: "chart-svg", viewBox: "0 0 980 260", role: "img" });
+        stage.innerHTML = "";
+        stage.appendChild(svg);
+        const W = 980, H = 260, ml = 250, mr = 76, mt = 18, mb = 32;
+        const pw = W - ml - mr, ph = H - mt - mb;
+        const sx = (v) => ml + ((v - 0.5) / (0.95 - 0.5)) * pw;
+        [0.5, 0.6, 0.7, 0.8, 0.9].forEach((t) => {
+          const x = sx(t);
+          el("line", { x1: x, y1: mt, x2: x, y2: mt + ph, stroke: COLORS.grid }, svg);
+          el("text", { x, y: H - 10, "text-anchor": "middle", "font-size": 10.5, fill: COLORS.muted }, svg).textContent = fmt(t, 1);
+        });
+        const order = D.pairs.slice().sort((a, b) => (b.sameClass - a.sameClass) || b.within - a.within);
+        const slot = ph / order.length;
+        order.forEach((p, i) => {
+          const cy = mt + i * slot + slot / 2;
+          const lbl = `${p.model.toUpperCase()} · ${p.source === "std" ? "Standard" : "New"} · ${p.sameClass ? "один вид" : "разные виды"}`;
+          el("text", { x: ml - 12, y: cy + 3.5, "text-anchor": "end", "font-size": 11, fill: COLORS.ink }, svg).textContent = lbl;
+          el("line", { x1: sx(p.matched), y1: cy, x2: sx(p.within), y2: cy, stroke: p.sameClass ? COLORS.orange : COLORS.accentMid, "stroke-width": 3 }, svg);
+          el("circle", { cx: sx(p.matched), cy, r: 4.5, fill: "#fff", stroke: COLORS.navy, "stroke-width": 2 }, svg);
+          el("circle", { cx: sx(p.within), cy, r: 5, fill: p.sameClass ? COLORS.orange : COLORS.accent }, svg);
+          el("text", { x: sx(p.within) + 8, y: cy + 3.5, "font-size": 10.5, "font-weight": 600, fill: p.sameClass ? COLORS.orange : COLORS.accent }, svg).textContent = `+${fmt(p.delta, 3)}`;
+        });
+        insightEl.innerHTML = "<strong>Зачем нужна группировка по букетам:</strong> две вырезки одного вида из <em>одного</em> букета ближе по признакам на <strong>+0,077 (DN121)</strong> и <strong>+0,052 (R18)</strong>. Даже цветки <em>разных видов</em> из одного букета ближе на <code>+0,011..+0,023</code> за счёт общего света, фона и упаковки.";
+      } else if (diagTab === "controls") {
+        titleEl.textContent = "Причинный эффект палитры: знакомый против незнакомого оттенка";
+        subEl.textContent = "Разница точности (п.п.) между верхней и нижней половиной по близости цвета к 3 ближайшим обучающим букетам того же вида (95% ДИ по букетам)";
+        const svg = el("svg", { class: "chart-svg", viewBox: "0 0 980 265", role: "img" });
+        stage.innerHTML = "";
+        stage.appendChild(svg);
+        const W = 980, H = 265, ml = 285, mr = 72, mt = 18, mb = 32;
+        const pw = W - ml - mr, ph = H - mt - mb;
+        const sx = (v) => ml + (v / 26) * pw;
+        [0, 5, 10, 15, 20, 25].forEach((t) => {
+          const x = sx(t);
+          el("line", { x1: x, y1: mt, x2: x, y2: mt + ph, stroke: t === 0 ? COLORS.navy : COLORS.grid }, svg);
+          el("text", { x, y: H - 10, "text-anchor": "middle", "font-size": 10.5, fill: COLORS.muted }, svg).textContent = t === 0 ? "0" : `+${t}`;
+        });
+        const items = D.controls.filter((c) => c.factors === 4).concat(D.controls.filter((c) => c.factors === 1));
+        const slot = ph / items.length;
+        items.forEach((c, i) => {
+          const cy = mt + i * slot + slot / 2;
+          const lbl = `${c.source === "standard" ? "Standard" : "New Bouquet"} · ${c.area === "center" ? "центр" : "край/фон"} (${c.factors === 4 ? "контроль 4 фактора" : "базовый"})`;
+          const col = c.source === "standard" ? COLORS.orange : COLORS.accent;
+          el("text", { x: ml - 12, y: cy + 3.5, "text-anchor": "end", "font-size": 11, "font-weight": c.factors === 4 ? 600 : 400, fill: COLORS.ink }, svg).textContent = lbl;
+          el("rect", { x: sx(0), y: cy - 8, width: Math.max(3, sx(c.diff) - sx(0)), height: 16, rx: 2, fill: col, opacity: c.factors === 4 ? 0.95 : 0.45 }, svg);
+          el("line", { x1: sx(c.lo), y1: cy, x2: sx(c.hi), y2: cy, stroke: COLORS.navy, "stroke-width": 1.5 }, svg);
+          el("text", { x: sx(c.hi) + 8, y: cy + 3.5, "font-size": 10.5, "font-weight": 600, fill: col }, svg).textContent = `+${fmt(c.diff, 2)} п.п.`;
+        });
+        insightEl.innerHTML = "<strong>Почему важна палитра:</strong> даже после жёсткого контроля по 4 факторам (вид, сложность, тип объекта, размер рамки) знакомый цвет центра даёт <strong>+16,27 п.п.</strong> на <code>standard</code> и <strong>+8,90 п.п.</strong> на <code>new_bouquet</code>. При этом грубые цветовые аугментации ухудшили модель (−2,15 п.п.) — здесь тонкий баланс между инвариантностью к свету и сохранением признаков вида.";
+      } else {
+        titleEl.textContent = "Портрет скрытого теста: на какой источник он похож?";
+        subEl.textContent = "Сравнение сходства с ближайшим train-букетом, доли соседей из standard, уверенности и реакции на ЧБ-возмущение";
+        const groups = [
+          { key: "new", title: "New Bouquet (val)", sub: "чистые ракурсы", cls: "" },
+          { key: "std", title: "Standard (val)", sub: "сложные букеты", cls: "" },
+          { key: "test", title: "Скрытый тест (676)", sub: "без меток", cls: "is-test" },
+        ];
+        const flipMap = { new: 44.8, std: 53.3, test: D.testFlips.gray || 50.9 };
+        stage.innerHTML = `<div class="diag-test-grid">${groups.map((g) => {
+          const dn = D.neighbors.find((n) => n.model === "dn121" && n.src === g.key);
+          const r18 = D.neighbors.find((n) => n.model === "r18" && n.src === g.key);
+          return `
+            <div class="diag-test-card ${g.cls}">
+              <div class="dt-head"><strong>${g.title}</strong><span>${g.sub}</span></div>
+              <div class="dt-metric">
+                <div class="dt-metric-head"><span>Сходство (DN121)</span><b>${fmt(dn.sim, 3)}</b></div>
+                <div class="meter-track thin"><div class="meter-fill" style="width:${Math.round((dn.sim - 0.85) / 0.1 * 100)}%;background:#28627b;"></div></div>
+              </div>
+              <div class="dt-metric">
+                <div class="dt-metric-head"><span>Доля standard-соседей</span><b>${fmt(dn.stdShare, 1)}% (R18: ${fmt(r18.stdShare, 1)}%)</b></div>
+                <div class="meter-track thin"><div class="meter-fill" style="width:${Math.round(dn.stdShare)}%;background:#ac6538;"></div></div>
+              </div>
+              <div class="dt-metric">
+                <div class="dt-metric-head"><span>Средняя уверенность</span><b>${fmt(dn.conf, 1)}%</b></div>
+                <div class="meter-track thin"><div class="meter-fill" style="width:${Math.round(dn.conf)}%;background:#274765;"></div></div>
+              </div>
+              <div class="dt-metric" style="margin-bottom:0;">
+                <div class="dt-metric-head"><span>Смена ответа при ЧБ</span><b>${fmt(flipMap[g.key], 1)}%</b></div>
+                <div class="meter-track thin"><div class="meter-fill" style="width:${Math.round(flipMap[g.key])}%;background:#c9772c;"></div></div>
+              </div>
+            </div>`;
+        }).join("")}</div>`;
+        insightEl.innerHTML = "<strong>Почему Private (~81%) ниже OOF (~84%):</strong> по всем трём индикаторам — сходству (<code>0,894</code> против <code>0,891</code>), доле соседей из <code>standard</code> (<code>45,4%</code> против <code>47,8%</code>) и средней уверенности (<code>69,1%</code> против <code>67,3%</code>) — тест гораздо ближе к сложному <code>standard</code>, чем к <code>new_bouquet</code>.";
+      }
+    }
+    renderDiag();
+    document.querySelectorAll("[data-diag-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-diag-tab]").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        diagTab = btn.dataset.diagTab;
+        renderDiag();
+      });
+    });
+  }
+
+  // ===== 22. v8: Evolution Timeline (8 Milestones / All 37 / Public Trap) =====
+  if (DATA.submissions && document.getElementById("chart-evolution")) {
+    const svg = document.getElementById("chart-evolution");
+    const titleEl = document.getElementById("evo-title");
+    const subEl = document.getElementById("evo-subtitle");
+    const legendEl = document.getElementById("evo-legend");
+    const noteEl = document.getElementById("evo-note");
+    let evoMode = "milestones";
+
+    function renderEvo() {
+      svg.innerHTML = "";
+      const W = 980, H = 340;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+      if (evoMode === "milestones") {
+        titleEl.textContent = "Путь от 36,03% до 81,26%: Local OOF против Public и Private";
+        subEl.textContent = "Восемь ключевых вех проекта — от первого ResNet-50 до пятифолдового третьего раунда";
+        legendEl.style.display = "flex";
+        const ms = DATA.submissions.filter((s) => s.milestone);
+        const ml = 62, mr = 58, mt = 24, mb = 64;
+        const pw = W - ml - mr, ph = H - mt - mb;
+        const minY = 32, maxY = 88;
+        const sy = (v) => mt + ph - ((v - minY) / (maxY - minY)) * ph;
+        const sx = (i) => ml + (i / (ms.length - 1)) * pw;
+
+        [40, 50, 60, 70, 80].forEach((t) => {
+          const y = sy(t);
+          el("line", { x1: ml, y1: y, x2: W - mr, y2: y, stroke: COLORS.grid }, svg);
+          el("text", { x: ml - 8, y: y + 3.5, "text-anchor": "end", "font-size": 10.5, fill: COLORS.muted }, svg).textContent = `${t}%`;
+        });
+        // Highlight divergence zone on last milestone
+        el("rect", { x: sx(ms.length - 1) - 34, y: mt, width: 68, height: ph, rx: 4, fill: "rgba(172,101,56,0.08)" }, svg);
+
+        const drawLine = (key, color, dash, sw) => {
+          const d = ms.map((s, i) => `${i === 0 ? "M" : "L"}${sx(i).toFixed(1)},${sy(s[key]).toFixed(1)}`).join(" ");
+          el("path", { d, fill: "none", stroke: color, "stroke-width": sw, "stroke-dasharray": dash || "" }, svg);
+        };
+        drawLine("pub", "#94a3ad", "5 4", 1.9);
+        drawLine("oof", COLORS.navy, "", 2.0);
+        drawLine("priv", COLORS.accent, "", 2.8);
+
+        ms.forEach((s, i) => {
+          const x = sx(i);
+          const g = el("g", { style: "cursor:pointer" }, svg);
+          el("circle", { cx: x, cy: sy(s.pub), r: 4, fill: "#fff", stroke: "#94a3ad", "stroke-width": 1.8 }, g);
+          el("circle", { cx: x, cy: sy(s.oof), r: 4, fill: COLORS.navy }, g);
+          el("circle", { cx: x, cy: sy(s.priv), r: i === ms.length - 1 ? 6.5 : 5, fill: i === ms.length - 1 ? COLORS.orange : COLORS.accent }, g);
+          el("text", { x, y: sy(s.priv) + (i === ms.length - 1 ? -11 : 18), "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: i === ms.length - 1 ? COLORS.orange : COLORS.accent }, g).textContent = `${fmt(s.priv, 1)}%`;
+          const msNames = ["ResNet-50 база", "Ансамбль R18", "Без MaxPool", "2×3×3 + 112 px", "AvgPool + 5 сем.", "3ф + рецепт", "5ф Раунд 2", "5ф Раунд 3"];
+          const shortLbl = msNames[i] || s.label.split("(")[0].trim();
+          const anchor = i === 0 ? "start" : i === ms.length - 1 ? "end" : "middle";
+          const tx = i === 0 ? Math.max(12, x - 20) : i === ms.length - 1 ? Math.min(W - 12, x + 20) : x;
+          el("text", { x: tx, y: H - 30, "text-anchor": anchor, "font-size": 9.3, fill: COLORS.ink }, g).textContent = shortLbl;
+          el("text", { x: tx, y: H - 16, "text-anchor": anchor, "font-size": 9, fill: COLORS.muted }, g).textContent = s.stage;
+          g.addEventListener("mousemove", (e) => showTip(e, s.label, `Private: <b>${fmt(s.priv, 2)}%</b><br/>Public: <b>${fmt(s.pub, 2)}%</b><br/>Local OOF: <b>${fmt(s.oof, 2)}%</b>`));
+          g.addEventListener("mouseleave", hideTip);
+        });
+        noteEl.innerHTML = "<strong>Итоговый рост:</strong> с <code>36,03%</code> до <code>81,26%</code> Private BA (<strong>+45,23 п.п.</strong> с нуля без предобученных весов). В последнем шаге (Раунд 3) Public просел с 80,34% до 79,23%, но и OOF (83,85% → 84,09%), и Private (79,33% → 81,26%) выросли.";
+      } else if (evoMode === "all37") {
+        titleEl.textContent = "Полная хронология всех 37 отправок";
+        subEl.textContent = "Наведите курсор на любую точку, чтобы увидеть состав и точные метрики Public/Private";
+        legendEl.style.display = "flex";
+        const subs = DATA.submissions;
+        const ml = 50, mr = 24, mt = 24, mb = 36;
+        const pw = W - ml - mr, ph = H - mt - mb;
+        const minY = 32, maxY = 85;
+        const sy = (v) => mt + ph - ((v - minY) / (maxY - minY)) * ph;
+        const sx = (i) => ml + (i / (subs.length - 1)) * pw;
+
+        [40, 50, 60, 70, 80].forEach((t) => {
+          const y = sy(t);
+          el("line", { x1: ml, y1: y, x2: W - mr, y2: y, stroke: COLORS.grid }, svg);
+          el("text", { x: ml - 8, y: y + 3.5, "text-anchor": "end", "font-size": 10.5, fill: COLORS.muted }, svg).textContent = `${t}%`;
+        });
+        const dPub = subs.map((s, i) => `${i === 0 ? "M" : "L"}${sx(i).toFixed(1)},${sy(s.pub).toFixed(1)}`).join(" ");
+        const dPriv = subs.map((s, i) => `${i === 0 ? "M" : "L"}${sx(i).toFixed(1)},${sy(s.priv).toFixed(1)}`).join(" ");
+        el("path", { d: dPub, fill: "none", stroke: "#94a3ad", "stroke-width": 1.6, "stroke-dasharray": "4 3" }, svg);
+        el("path", { d: dPriv, fill: "none", stroke: COLORS.accent, "stroke-width": 2.4 }, svg);
+
+        subs.forEach((s, i) => {
+          const x = sx(i);
+          const isBest = s.priv >= 81.2;
+          const g = el("g", { style: "cursor:pointer" }, svg);
+          el("circle", { cx: x, cy: sy(s.pub), r: 2.8, fill: "#fff", stroke: "#94a3ad", "stroke-width": 1.3 }, g);
+          el("circle", { cx: x, cy: sy(s.priv), r: isBest ? 6 : 3.8, fill: isBest ? COLORS.orange : COLORS.accent }, g);
+          if (i % 6 === 0 || i === subs.length - 1) {
+            el("text", { x, y: H - 12, "text-anchor": "middle", "font-size": 10, fill: COLORS.muted }, svg).textContent = `#${s.idx}`;
+          }
+          g.addEventListener("mousemove", (e) => showTip(e, `#${s.idx} · ${s.stage}`, `${s.label}<br/>Private: <b>${fmt(s.priv, 2)}%</b> · Public: <b>${fmt(s.pub, 2)}%</b>${s.oof ? `<br/>OOF: <b>${fmt(s.oof, 2)}%</b>` : ""}`));
+          g.addEventListener("mouseleave", hideTip);
+        });
+        noteEl.innerHTML = "<strong>37 отправок:</strong> видна фаза быстрого архитектурного роста (#1–#12: 36% → 75,6%), плато настройки ансамблей (#13–#33: 78–80%) и финальный рекорд 5-фолдового Раунда 3 (#34: <strong>81,26% Private</strong>).";
+      } else {
+        titleEl.textContent = "Ловушка Public LB: почему нельзя выбирать модель по 203 вырезкам";
+        subEl.textContent = "Наклонный график шести финальных кандидатов: Public LB слева, итоговый Private LB справа";
+        legendEl.style.display = "none";
+        const rows = DATA.publicTrap;
+        const leftX = 240, rightX = 630, mt = 38, mb = 32;
+        const ph = H - mt - mb;
+        const minY = 78.0, maxY = 81.8;
+        const sy = (v) => mt + ph - ((v - minY) / (maxY - minY)) * ph;
+
+        el("line", { x1: leftX, y1: mt - 10, x2: leftX, y2: H - mb + 8, stroke: COLORS.lineStrong, "stroke-width": 1.6 }, svg);
+        el("line", { x1: rightX, y1: mt - 10, x2: rightX, y2: H - mb + 8, stroke: COLORS.lineStrong, "stroke-width": 1.6 }, svg);
+        el("text", { x: leftX, y: 18, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: COLORS.muted }, svg).textContent = "Public LB (~203 вырезки)";
+        el("text", { x: rightX, y: 18, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: COLORS.inkStrong }, svg).textContent = "Private LB (итоговая оценка)";
+
+        rows.forEach((r) => {
+          const y1 = sy(r.pub), y2 = sy(r.priv);
+          const col = r.kind === "win" ? COLORS.orange : r.kind === "trap" ? "#c04949" : r.kind === "mid" ? "#7ea0ad" : COLORS.accent;
+          const sw = (r.kind === "win" || r.kind === "trap") ? 3.2 : 2.0;
+          el("line", { x1: leftX, y1, x2: rightX, y2, stroke: col, "stroke-width": sw, opacity: 0.92 }, svg);
+          el("circle", { cx: leftX, cy: y1, r: 5, fill: col }, svg);
+          el("circle", { cx: rightX, cy: y2, r: 5.5, fill: col }, svg);
+          el("text", { x: leftX - 12, y: y1 + 4, "text-anchor": "end", "font-size": 11, "font-weight": 600, fill: col }, svg).textContent = `${fmt(r.pub, 2)}%`;
+          el("text", { x: rightX + 12, y: y2 + 4, "font-size": 11, "font-weight": 600, fill: col }, svg).textContent = `${fmt(r.priv, 2)}%  ${r.name} (OOF ${r.oof})`;
+        });
+        noteEl.innerHTML = "<strong>Классическая инверсия:</strong> модель с максимальным Public (<code>80,67%</code>) упала на Private до <code>78,91%</code> (−1,76 п.п.), а 5-фолдовый Раунд 3 с более скромным Public (<code>79,23%</code>) поднялся до <strong>81,26%</strong> (+2,03 п.п.).";
+      }
+    }
+    renderEvo();
+    document.querySelectorAll("[data-evo-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-evo-mode]").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        evoMode = btn.dataset.evoMode;
+        renderEvo();
+      });
+    });
+  }
+
+  // ===== 23. v8: Searchable & Filterable Full Experiment Catalog (Tier 3) =====
+  if (DATA.experimentCatalog && document.getElementById("exp-catalog-body")) {
+    const items = DATA.experimentCatalog;
+    const themeSel = document.getElementById("exp-theme");
+    const searchInput = document.getElementById("exp-search");
+    const tbody = document.getElementById("exp-catalog-body");
+    const countEl = document.getElementById("exp-count");
+    let catTier = "all";
+    let catVerdict = "all";
+
+    const themes = [...new Set(items.map((x) => x.theme))];
+    themes.forEach((t) => {
+      const opt = document.createElement("option");
+      opt.value = t;
+      opt.textContent = t;
+      themeSel.appendChild(opt);
+    });
+
+    const vLabel = { win: "Сработало", part: "Частично", neg: "Отброшено", diag: "Диагностика" };
+    const tStars = { 1: "★★★", 2: "★★", 3: "★" };
+
+    function renderCatalog() {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      const th = themeSel.value;
+      const filtered = items.filter((r) => {
+        if (catTier !== "all" && String(r.tier) !== catTier) return false;
+        if (catVerdict !== "all" && r.verdict !== catVerdict) return false;
+        if (th !== "all" && r.theme !== th) return false;
+        if (q && !`${r.name} ${r.theme} ${r.note} ${r.metric} ${r.delta}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      countEl.textContent = `Показано: ${filtered.length} из ${items.length} сгруппированных записей (на основе 136+ запусков)`;
+      tbody.innerHTML = filtered.map((r) => `
+        <tr>
+          <td><span class="tier-badge t${r.tier}">${tStars[r.tier]}</span></td>
+          <td style="color:var(--muted); font-size:11.5px;">${r.theme}</td>
+          <td><strong>${r.name}</strong><span class="catalog-note">${r.note}</span></td>
+          <td class="num" style="white-space:nowrap;"><strong>${r.metric}</strong><span class="catalog-note">${r.delta}</span></td>
+          <td><span class="verdict-pill ${r.verdict}">${vLabel[r.verdict]}</span></td>
+        </tr>
+      `).join("");
+    }
+    renderCatalog();
+    searchInput.addEventListener("input", renderCatalog);
+    themeSel.addEventListener("change", renderCatalog);
+    document.querySelectorAll("[data-cat-tier]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-cat-tier]").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        catTier = btn.dataset.catTier;
+        renderCatalog();
+      });
+    });
+    document.querySelectorAll("[data-cat-verdict]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-cat-verdict]").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        catVerdict = btn.dataset.catVerdict;
+        renderCatalog();
+      });
+    });
+  }
 })();

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=5" />
+  <link rel="stylesheet" href="css/styles.css?v=9" />
 </head>
 <body>
   <div id="reading-progress" aria-hidden="true"></div>
@@ -20,11 +20,11 @@
       <span>Исследовательское эссе · Компьютерное зрение с нуля</span>
     </div>
     <nav class="masthead-right" aria-label="Разделы эссе">
-      <a href="#architectures">Активации</a>
-      <a href="#round3">Раунд 3</a>
-      <a href="#ablations">Абляции</a>
-      <a href="#diagnostics">Ошибки</a>
-      <a href="#appendix">Приложение</a>
+      <a href="#architectures">Архитектуры</a>
+      <a href="#self-training">Самообучение</a>
+      <a href="#embeddings">Эмбеддинги</a>
+      <a href="#final">Эволюция</a>
+      <a href="#catalog">Каталог</a>
     </nav>
   </header>
 
@@ -151,8 +151,8 @@
 
       <div class="kpi-strip" aria-label="Ключевые показатели проекта">
         <div class="kpi-cell">
-          <div class="kpi-val tnum">45,50%</div>
-          <div class="kpi-label">Базовый ResNet-50<br/>(ориентир, эпоха 58)</div>
+          <div class="kpi-val tnum">36,0 → 81,3%</div>
+          <div class="kpi-label">Приватный тест с нуля<br/>(+45,2 п.п. без претрейна)</div>
         </div>
         <div class="kpi-cell">
           <div class="kpi-val accent tnum">84,09%</div>
@@ -163,9 +163,15 @@
           <div class="kpi-label">Парный вклад псевдовырезок<br/>по всем 5 фолдам</div>
         </div>
         <div class="kpi-cell">
-          <div class="kpi-val tnum">81,26%</div>
-          <div class="kpi-label">Лучший приватный тест<br/>(третий раунд)</div>
+          <div class="kpi-val tnum">136+</div>
+          <div class="kpi-label">Проверенных гипотез<br/>и 37 отправок</div>
         </div>
+      </div>
+
+      <div class="tier-guide" aria-label="Уровни глубины разбора экспериментов">
+        <span class="tier-guide-item"><span class="tier-badge t1">★★★</span> Ключевые прорывы — разбор в глубину</span>
+        <span class="tier-guide-item"><span class="tier-badge t2">★★</span> Важные проверки — интерактивные графики</span>
+        <span class="tier-guide-item"><span class="tier-badge t3">★</span> Побочные опыты — полный каталог в конце</span>
       </div>
     </section>
 
@@ -231,6 +237,27 @@
           <strong>Рис. 1.</strong> Все вырезки одного букета находятся строго в одном фолде без пересечений между обучением и валидацией. В режиме «Дельта полноты от поправки» видно главный компромисс Balanced Accuracy: редкие виды заметно выигрывают (калла +7,4 п.п., протея +5,2 п.п.), а частые вроде розы и хризантемы слегка уступают.
         </figcaption>
       </figure>
+
+      <div class="early-facts-strip" aria-label="Ранние проверки данных">
+        <div class="early-fact-card">
+          <span class="tier-badge t2">★★ Базовые проверки</span>
+          <strong>RGB против оттенков серого</strong>
+          <div class="ef-val">+6,39 п.п.</div>
+          <p>На стартовом ResNet-50 цвет сразу дал 34,56% против 28,17% и устранил нулевые классы (<code>dF1: 0 → 0,21</code>).</p>
+        </div>
+        <div class="early-fact-card">
+          <span class="tier-badge t2">★★ Предобработка</span>
+          <strong>Растягивание без полей</strong>
+          <div class="ef-val bad">−20,90 п.п.</div>
+          <p>Искажение пропорций цветка (stretch resize вместо letterbox) обрушило ResNet-18 с 70,33% до 49,43%.</p>
+        </div>
+        <div class="early-fact-card">
+          <span class="tier-badge t2">★★ Аудит дублей</span>
+          <strong>Повторы одного вида в букете</strong>
+          <div class="ef-val">0 букетов ≥3</div>
+          <p>1 899 пар с 1 кропом, 766 с 2 кропами и 0 с ≥3; макс. доля одного букета в классе — 3,45%. Гипотеза перекоса опровергнута.</p>
+        </div>
+      </div>
 
       <h3>Предобработка и лаборатория чувствительности</h3>
       <p>
@@ -412,7 +439,54 @@
           </div>
         </div>
         <figcaption>
-          <strong>Рис. 3.</strong> Все карты посчитаны напрямую на реальных обученных весах ResNet-18 и DenseNet-121 (для DenseNet-121 показана чистая пара до/после переделки входа на одном и том же фолде 0: <strong>64,35% → 78,12% BA</strong>). В режиме «4 канала» отображаются четыре канала с наибольшей дисперсией отклика на выбранном слое.
+          <strong>Рис. 3.</strong> Все карты посчитаны напрямую на реальных обученных весах ResNet-18 и DenseNet-121 (для DenseNet-121 показана чистая пара до/после переделки входа на одном и том же фолде 0: <strong>73,28% → 78,12% BA, +4,84 п.п.</strong>). В режиме «4 канала» отображаются четыре канала с наибольшей пространственной связностью отклика на выбранном слое.
+        </figcaption>
+      </figure>
+
+      <h3>Пошаговая хирургия ResNet-18: от 51,45% до 79,24% <span class="tier-badge t1">★★★ Ключевой прорыв</span></h3>
+      <p>
+        Чтобы не гадать, что именно дало главный скачок, мы меняли ровно <strong>по одной детали за раз</strong> на одном и том же фолде 0 (seed 42). Нажмите на любую ступень лестницы ниже, чтобы увидеть размер финальной карты и точный вклад шага.
+      </p>
+
+      <figure class="figure-block wide">
+        <div class="figure-card white">
+          <div class="figure-header">
+            <div>
+              <h3 class="figure-title">Десять шагов пересборки ResNet-18 с нуля (+27,79 п.п.)</h3>
+              <p class="figure-subtitle">Одиночная модель, фолд 0, seed 42 · переход от стоковой сети 80×80 к финальному рецепту 112×112</p>
+            </div>
+          </div>
+          <svg id="chart-surgery-ladder" class="chart-svg" viewBox="0 0 980 280" role="img" aria-label="Ступенчатая диаграмма роста качества ResNet-18 по шагам переделки"></svg>
+          <div class="ablation-detail-bar" id="surgery-detail" style="margin-top:10px;"></div>
+        </div>
+        <figcaption>
+          <strong>Рис. 3б.</strong> Два самых мощных одиночных решения — удаление стартового <code>MaxPool</code> (<strong>+9,30 п.п.</strong>) и переход от блочного Dropout к высокому <code>weight decay = 0,20</code> в AdamW (<strong>+5,27 п.п.</strong>).
+        </figcaption>
+      </figure>
+
+      <h3>Зоопарк архитектур и микро-абляции с нуля <span class="tier-badge t2">★★ Сравнение 18+ сетей</span></h3>
+      <p>
+        Мы проверили 18 архитектур — от лёгких свёрточных сетей до современных трансформеров (<code>CCT</code>, <code>Looped-CCT</code>, <code>CoAtNet</code>) и <code>ConvNeXt</code> — полностью с нуля, а также разобрали десятки вариантов блоков и рецепта обучения.
+      </p>
+
+      <figure class="figure-block wide">
+        <div class="figure-card white">
+          <div class="figure-header">
+            <div>
+              <h3 class="figure-title" id="zoo-title">18 архитектур с нуля на 3 431 вырезке</h3>
+              <p class="figure-subtitle" id="zoo-subtitle">Нажмите на любую полосу, чтобы увидеть разбиение и причину успеха или провала</p>
+            </div>
+            <div class="segmented compact" role="tablist" aria-label="Разрез зоопарка гипотез">
+              <button type="button" class="is-active" data-zoo-tab="families">Семейства (18)</button>
+              <button type="button" data-zoo-tab="blocks">Блоки и стем (11)</button>
+              <button type="button" data-zoo-tab="recipe">Обучение и головы (10)</button>
+            </div>
+          </div>
+          <svg id="chart-arch-zoo" class="chart-svg" viewBox="0 0 980 430" role="img" aria-label="Сравнение архитектур и микро-абляций обучения с нуля"></svg>
+          <div class="ablation-detail-bar" id="zoo-detail" style="margin-top:10px;"></div>
+        </div>
+        <figcaption>
+          <strong>Рис. 3в.</strong> Без предобучения на миллионах изображений трансформеры и <code>ConvNeXt</code> стабильно проигрывают компактным CNN на 6–19 п.п., а замена <code>BatchNorm</code> на <code>LayerNorm</code> обваливает сходимость на 26 п.п. Победили простые и быстрые <code>ResNet-18</code> и <code>DenseNet-121</code> с пересобранным входом.
         </figcaption>
       </figure>
 
@@ -481,6 +555,20 @@
       <p>
         Поэтому генератор псевдовырезок работал строго внутри <strong>обучающей части каждого фолда</strong>: отложенные букеты не попадали в кандидаты ни в одном из фолдов (ни в 5-фолдовой, ни в 3-фолдовой схемах). Нажмите на этапы воронки ниже, чтобы шаг за шагом увидеть, как отсеивается шум.
       </p>
+
+      <div class="early-pseudo-card">
+        <div class="ep-head">
+          <div>
+            <span class="tier-badge t2">★★ Почему первые попытки не работали</span>
+            <strong>Урок раннего самообучения (80 px, ансамбль 5 семян)</strong>
+          </div>
+          <span class="ep-note">Отказ от наивного смешивания в пользу <code>MixedBatch 24+4</code> и порога уверенности</span>
+        </div>
+        <div class="mini-bar-list" id="early-pseudo-bars"></div>
+        <p class="ep-foot">
+          Позже на 112 px также не подтвердились <strong>равные квоты по классам</strong> (<code>69,11%</code> против <code>70,87%</code>, −1,76 п.п. из-за шумных редких кропов) и <strong>джиттер рамок вокруг ручных GT-вырезок</strong> (<code>76,86%</code> против <code>78,24%</code>, −1,38 п.п. — нужны именно новые цветки, а не копии старых).
+        </p>
+      </div>
 
       <figure class="figure-block wide">
         <div class="figure-card white">
@@ -691,7 +779,21 @@
           <div class="ablation-detail-bar" id="r3-paired-bar" style="margin-top:12px;"></div>
         </div>
         <figcaption>
-          <strong>Рис. 7.</strong> Пятифолдовый третий раунд увеличил объём псевдовырезок по всем 30 видам (лидеры по приросту: тюльпан, гвоздика, лилия, гортензия, дельфиниум). Наибольший рост полноты OOF получили <strong>гипсофила (+5,6 п.п.)</strong>, <strong>нарцисс (+4,4 п.п.)</strong>, <strong>пион (+3,5 п.п.)</strong>, <strong>дельфиниум (+3,4 п.п.)</strong> и <strong>ранункулюс (+3,1 п.п.)</strong>; на новых букетах BA выросла с 88,05% до <strong>89,50%</strong>. Общий OOF вырос с 83,85% до <strong>84,09%</strong>, а на приватном тесте третий раунд дал лучший результат проекта — <strong>81,26%</strong>.
+          <strong>Рис. 7.</strong> Пятифолдовый третий раунд увеличил объём псевдовырезок по всем 30 видам (лидеры по приросту: тюльпан, гвоздика, лилия, гортензия, дельфиниум). Наибольший рост полноты OOF получили <strong>гипсофила (+5,6 п.п.)</strong>, <strong>нарцисс (+4,4 п.п.)</strong>, <strong>пион (+3,5 п.п.)</strong>, <strong>дельфиниум (+3,4 п.п.)</strong> и <strong>ранункулюс (+3,1 п.п.)</strong>; на новых букетах BA выросла с 88,05% до <strong>89,50%</strong>. Общий OOF вырос с 83,85% до <strong>84,09%</strong>, а на приватном тесте третий раунд дал лучший результат проекта — <strong>81,26%</strong>. Аудит каталога показал <strong>1 084</strong> неразмеченные пары <code>(букет, вид)</code> в 544 букетах: второй раунд пропустил 605 из них, а третий закрыл ещё 224 (осталась 381).
+        </figcaption>
+      </figure>
+
+      <h3>Свой SSL-претрейн на тех же букетах против обучения с нуля <span class="tier-badge t2">★★ Проверка гипотезы</span></h3>
+      <p>
+        Отдельной веткой мы проверили, можно ли обогнать чистое самообучение с нуля через собственный претрейн без внешних данных — мультилейбл-классификацию целых букетов, ботанический <code>BYOL</code> и гибрид <code>MIL + BYOL</code> с долгим дообучением (3 840 шагов + 2 350 псевдовырезок).
+      </p>
+      <figure class="figure-block mid-wide">
+        <div class="figure-card white">
+          <p class="chart-panel-title">Сравнение с обучением с нуля на том же разбиении (фолд 0)</p>
+          <div class="mini-bar-list" id="ssl-bars"></div>
+        </div>
+        <figcaption>
+          <strong>Рис. 7б.</strong> Ни один из пяти вариантов внутреннего претрейна не превзошёл обучение с нуля. Более того, подмешивание 20% гибрида <code>MIL + BYOL</code> в 5-фолдовый ансамбль снижало OOF с 82,91% до 82,20% (<strong>−0,71 п.п.</strong>).
         </figcaption>
       </figure>
     </section>
@@ -775,6 +877,32 @@
         </figcaption>
       </figure>
 
+      <h3>Бесплатный буст без дообучения: пересчёт BatchNorm <span class="tier-badge t1">★★★ Находка</span></h3>
+      <p>
+        Во время обучения <code>Mixup</code> и <code>CutMix</code> сдвигают статистики нормализации <code>running_mean / running_var</code> относительно чистых фотографий. Один прямой проход без шагов градиента по чистым обучающим кропам фолда возвращает статистики в норму и стабильно поднимает <strong>каждую из 6 одиночных моделей</strong>.
+      </p>
+
+      <figure class="figure-block wide">
+        <div class="figure-card white">
+          <div class="figure-header">
+            <div>
+              <h3 class="figure-title">Пересчёт BatchNorm на 6 одиночных моделях ResNet-18 (3 фолда × 2 seed)</h3>
+              <p class="figure-subtitle">Уровень 78,87% — обычный 1-view инференс без дообучения; переключайте режимы ниже</p>
+            </div>
+            <div class="segmented compact" role="tablist" aria-label="Режим сравнения BN">
+              <button type="button" class="is-active" data-bn-mode="bn">Только BN (+0,94)</button>
+              <button type="button" data-bn-mode="bnPrior">BN + поправка (+1,32)</button>
+              <button type="button" data-bn-mode="tta4">4× TTA + поправка (+1,37)</button>
+            </div>
+          </div>
+          <svg id="chart-bn-recal" class="chart-svg" viewBox="0 0 980 240" role="img" aria-label="Эффект пересчёта статистик BatchNorm на 6 запусках"></svg>
+          <div class="ablation-detail-bar" id="bn-detail" style="margin-top:10px;"></div>
+        </div>
+        <figcaption>
+          <strong>Рис. 9б.</strong> Рост зафиксирован на <strong>6 из 6</strong> прогонов без единого шага обратного распространения. В третьем 5-фолдовом раунде дополнительный устойчивый штрих дало усреднение чекпоинтов <code>best + last</code> (50/50): <code>83,98% → 84,09%</code>.
+        </figcaption>
+      </figure>
+
       <h3>Какие гипотезы не подтвердились</h3>
       <p>
         Мы честно проверили альтернативы, которые выглядели логично на бумаге, но снизили OOF BA на всех 3 431 вырезках или на отложенном фолде 0:
@@ -796,9 +924,42 @@
       </figure>
     </section>
 
-    <!-- Section 6: Diagnostics & Error Structure -->
+    <!-- NEW Section 6: Mechanistic Embedding Diagnostics (Goodfire-style Flagship) -->
+    <section id="embeddings" class="section-divider">
+      <p class="section-kicker">Раздел 06 · Интерпретируемость</p>
+      <h2>Внутри эмбеддингов: механистическая диагностика <span class="tier-badge t1">★★★</span></h2>
+
+      <p>
+        Чтобы понять не просто <em>сколько процентов</em> набирает ансамбль, а <strong>что именно выучили скрытые представления</strong>, мы провели серию линейных проб, измерений «памяти букета», причинной регрессии по цветовой палитре и проверок переноса на сам скрытый тест.
+      </p>
+
+      <figure class="figure-block wide">
+        <div class="figure-card white" id="embed-lab">
+          <div class="figure-header">
+            <div>
+              <h3 class="figure-title" id="diag-title">Линейные пробы на эмбеддингах: есть ли сдвиг к тесту?</h3>
+              <p class="figure-subtitle" id="diag-subtitle">Логистическая регрессия (4-фолдная группировка по букетам) поверх нормированных признаков R18 и DN121</p>
+            </div>
+            <div class="segmented compact" role="tablist" aria-label="Раздел механистической диагностики">
+              <button type="button" class="is-active" data-diag-tab="probes">Линейные пробы</button>
+              <button type="button" data-diag-tab="pairs">Память букета</button>
+              <button type="button" data-diag-tab="controls">Палитра и фон</button>
+              <button type="button" data-diag-tab="test">Портрет теста</button>
+            </div>
+          </div>
+
+          <div id="diag-stage"></div>
+          <div class="ablation-detail-bar" id="diag-insight" style="margin-top:12px;"></div>
+        </div>
+        <figcaption>
+          <strong>Рис. 10б.</strong> Все четыре проверки согласованно объясняют поведение ансамбля: сдвига <code>val → test</code> почти нет (<code>AUC ≈ 0,555</code>), однако скрытый тест поближе к более сложному источнику <code>standard</code>, чем к <code>new_bouquet</code> — этим и объясняется разница ~3 п.п. между общим OOF и приватным тестом.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Section 7: Diagnostics & Error Structure -->
     <section id="diagnostics" class="section-divider">
-      <p class="section-kicker">Раздел 06</p>
+      <p class="section-kicker">Раздел 07</p>
       <h2>Карта ошибок и разница между источниками</h2>
 
       <p>
@@ -828,6 +989,17 @@
           <strong>Рис. 11.</strong> Почти на каждом виде <code>new_bouquet</code> заметно точнее <code>standard</code>, особенно у антирринума, маттиолы, пиона, ранункулюса и альстромерии. Редкие исключения — калла и лимониум.
         </figcaption>
       </figure>
+
+      <div class="early-pseudo-card" style="margin-top:22px;">
+        <div class="ep-head">
+          <div>
+            <span class="tier-badge t2">★★ Попытки закрыть разрыв</span>
+            <strong>Атаки на сложное подмножество <code>standard</code> (5 фолдов, фолд 0)</strong>
+          </div>
+          <span class="ep-note">Оценено против контрольных запусков Раунда 2 (81,41%) и Раунда 3 (82,19%)</span>
+        </div>
+        <div class="mini-bar-list" id="domain-mitigation-bars"></div>
+      </div>
 
       <figure class="figure-block wide">
         <div class="figure-card white">
@@ -883,10 +1055,40 @@
       </figure>
     </section>
 
-    <!-- Section 7: Final Inference & Main Lesson -->
+    <!-- Section 8: Evolution, Final Inference & Main Lesson -->
     <section id="final" class="section-divider">
-      <p class="section-kicker">Раздел 07</p>
-      <h2>Инференс, финальные схемы и главный урок</h2>
+      <p class="section-kicker">Раздел 08</p>
+      <h2>Эволюция 36,0% → 81,26%, инференс и главный урок</h2>
+
+      <p>
+        Здесь собрана <strong>полная история из 37 реальных отправок</strong> — от первого <code>ResNet-50</code> (<code>36,03%</code> Private) до пятифолдового третьего раунда (<code>81,26%</code> Private). Переключайтесь между тремя режимами, чтобы увидеть рост на ключевых вехах, всю хронологию и классическую «ловушку публичного теста».
+      </p>
+
+      <figure class="figure-block wide">
+        <div class="figure-card white">
+          <div class="figure-header">
+            <div>
+              <h3 class="figure-title" id="evo-title">Путь от 36,03% до 81,26%: Local OOF против Public и Private</h3>
+              <p class="figure-subtitle" id="evo-subtitle">Нажмите на вкладки справа, чтобы увидеть все 37 отправок или наклонный график «ловушки Public»</p>
+            </div>
+            <div class="segmented compact" role="tablist" aria-label="Режим графика эволюции">
+              <button type="button" class="is-active" data-evo-mode="milestones">Ключевые вехи (8)</button>
+              <button type="button" data-evo-mode="all37">Все 37 отправок</button>
+              <button type="button" data-evo-mode="trap">Ловушка Public</button>
+            </div>
+          </div>
+          <svg id="chart-evolution" class="chart-svg" viewBox="0 0 980 340" role="img" aria-label="Эволюция метрик на валидации, публичном и приватном тестах"></svg>
+          <div class="chart-legend" id="evo-legend" style="margin-top:8px;">
+            <span class="legend-item"><span class="legend-swatch round" style="background:#28627b"></span>Private LB (итоговая оценка)</span>
+            <span class="legend-item"><span class="legend-swatch round" style="background:#94a3ad"></span>Public LB (~203 вырезки)</span>
+            <span class="legend-item"><span class="legend-swatch round" style="background:#274765"></span>Local OOF / Val BA</span>
+          </div>
+          <div class="ablation-detail-bar" id="evo-note" style="margin-top:10px;"></div>
+        </div>
+        <figcaption>
+          <strong>Рис. 12б.</strong> В двух ключевых точках — при переходе к <code>Stage AvgPool + ансамблю</code> и в финальном <strong>третьем раунде</strong> — публичный тест просел вопреки росту локальной проверки, а приватный тест обновил максимум (+1,93 п.п. разницы между финальным выбором и Раундом 3).
+        </figcaption>
+      </figure>
 
       <p>
         На предсказании каждая вырезка проходит через <strong>шесть видов (TTA)</strong>, ансамблирование <code>ResNet-18 (60%) + DenseNet-121 (40%)</code>, мягкий бонус за совместимый тип объекта и логарифмическую поправку частот классов. Нажимайте на шаги конвейера ниже, чтобы увидеть вклад каждого этапа.
@@ -985,6 +1187,33 @@
         <strong>Главный урок выбора модели:</strong> ориентация на небольшой публичный тест (~203 вырезки, где шум выше шага улучшений) привела к просадке до <strong>79,33%</strong> на Private. При этом <strong>третий раунд</strong>, обновивший качество на полной проверке, дал <strong>81,26%</strong> на Private — лучший итоговый результат (а разнообразный ансамбль разных раундов — <strong>80,85%</strong>). Вывод: <em>выбирать финальную схему нужно по полной перекрёстной проверке по букетам, а не по малой публичной части теста.</em>
       </div>
 
+      <div class="eval-scorecard" aria-label="Честная оценка итогового решения">
+        <div class="eval-col is-good">
+          <div class="eval-tag">Сильные стороны</div>
+          <ul>
+            <li>Полная чистота без утечек: группировка по букетам, частоты и псевдовырезки строго внутри train фолда.</li>
+            <li>Выраженный вклад архитектуры (+27,8 п.п. с нуля), чистых псевдовырезок (+2,25 п.п., 5/5 фолдов) и поправки частот (+1,15 п.п.).</li>
+            <li>Высокая воспроизводимость и подтверждённый перенос: нет сдвига <code>val → test</code> (<code>AUC 0,555</code>).</li>
+          </ul>
+        </div>
+        <div class="eval-col is-warn">
+          <div class="eval-tag">Ограничения</div>
+          <ul>
+            <li>Сильная зависимость от цветовой палитры (<code>+16,3 п.п.</code> разрыв на знакомых/незнакомых оттенках <code>standard</code>).</li>
+            <li>Малый публичный тест (~203 вырезки) сбил финальный выбор модели, стоив <code>−1,93 п.п.</code> на привате.</li>
+            <li>Шум на морфологически близких видах: эустома (67,7%), калла (72,1%), альстромерия (74,3%).</li>
+          </ul>
+        </div>
+        <div class="eval-col is-next">
+          <div class="eval-tag">Следующие шаги</div>
+          <ul>
+            <li>Отбирать финальные отправки строго по полной 5-фолдовой проверке без подгонки под Public LB.</li>
+            <li>Добавить пересчёт статистик <code>BatchNorm</code> на целевом домене и мягкие цветовые аугментации.</li>
+            <li>Закрыть оставшиеся <code>381</code> пробел в разметке <code>(букет, вид)</code> и целенаправленно расширить выборку эустомы.</li>
+          </ul>
+        </div>
+      </div>
+
       <details class="editorial-details">
         <summary>Показать точную формулу постобработки логитов</summary>
         <div class="details-body">
@@ -997,6 +1226,51 @@ score(c | x) = log(p_adj(c | x) / Σ p_adj) − τ · log(n_c)
 # τ = 0,875 (сила поправки на частоту n_c из train)</pre>
         </div>
       </details>
+    </section>
+
+    <!-- Section 9: Full Experiment Catalog & Appendix -->
+    <section id="catalog" class="section-divider">
+      <p class="section-kicker">Раздел 09 · Полный реестр</p>
+      <h2>Каталог всех проверенных гипотез и экспериментов</h2>
+      <p>
+        Все исследования проекта отсортированы по <strong>уровню интересности</strong> (★★★ прорывы, ★★ значимые проверки, ★ побочные опыты), тематике и вердикту. Используйте фильтры и поиск, чтобы быстро найти любой эксперимент.
+      </p>
+
+      <div class="figure-card white" style="padding:18px 20px;">
+        <div class="catalog-controls">
+          <input type="search" id="exp-search" class="catalog-search" placeholder="Поиск по названию, методу или выводу…" aria-label="Поиск по каталогу экспериментов" />
+          <select id="exp-theme" class="catalog-select" aria-label="Фильтр по тематике">
+            <option value="all">Все тематики</option>
+          </select>
+          <div class="segmented compact" id="cat-tier-pills" role="tablist" aria-label="Фильтр по уровню интересности">
+            <button type="button" class="is-active" data-cat-tier="all">Все ★</button>
+            <button type="button" data-cat-tier="1">★★★</button>
+            <button type="button" data-cat-tier="2">★★</button>
+            <button type="button" data-cat-tier="3">★</button>
+          </div>
+          <div class="segmented compact" id="cat-verdict-pills" role="tablist" aria-label="Фильтр по вердикту">
+            <button type="button" class="is-active" data-cat-verdict="all">Все</button>
+            <button type="button" data-cat-verdict="win">Сработало</button>
+            <button type="button" data-cat-verdict="neg">Отброшено</button>
+            <button type="button" data-cat-verdict="diag">Диагностика</button>
+          </div>
+        </div>
+        <div class="catalog-meta"><span id="exp-count">Показано: —</span></div>
+        <div class="data-table-wrap" style="margin:8px 0 0; max-height:540px; overflow-y:auto;">
+          <table class="editorial-table catalog-table">
+            <thead>
+              <tr>
+                <th style="width:54px;">Ур.</th>
+                <th style="width:108px;">Тематика</th>
+                <th>Эксперимент и вывод</th>
+                <th style="width:128px;" class="num">Результат</th>
+                <th style="width:94px;">Вердикт</th>
+              </tr>
+            </thead>
+            <tbody id="exp-catalog-body"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- Appendix -->
@@ -1055,8 +1329,8 @@ score(c | x) = log(p_adj(c | x) / Σ p_adj) − τ · log(n_c)
   <div id="fn-pop" class="fn-pop" role="tooltip"></div>
   <div id="chart-tooltip" role="tooltip"></div>
 
-  <script src="js/data.js?v=6"></script>
+  <script src="js/data.js?v=8"></script>
   <script src="js/activations.js?v=4"></script>
-  <script src="js/charts.js?v=7"></script>
+  <script src="js/charts.js?v=10"></script>
 </body>
 </html>
